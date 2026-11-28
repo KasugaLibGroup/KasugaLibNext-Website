@@ -1,0 +1,80 @@
+@layer reset, base, theme, components, pages, utilities;
+
+@layer theme {
+  :root {
+    color-scheme: light;
+    --color-ink: #37352f;
+    --color-paper: #f7f6f3;
+    --color-hover-grey: #efedea;
+    --color-hairline: #e9e7e4;
+    --color-link-blue: #2eaadc;
+    --color-marker-red: #eb5757;
+
+    --bg-canvas: var(--color-paper);
+    --bg-subtle: var(--color-paper);
+    --bg-elevated: #fff;
+    --bg-muted: var(--color-hover-grey);
+    --bg-pressed: #e3e1db;
+    --text-primary: var(--color-ink);
+    --text-secondary: #53514a;
+    --text-muted: #6b6860;
+    /* Deeper text blue keeps small links readable on paper. */
+    --link-text: #176987;
+    --brand: var(--color-link-blue);
+    --border-subtle: var(--color-hairline);
+    --error-text: #a82727;
+
+    --code-bg: var(--bg-elevated);
+    --code-text: var(--text-primary);
+    --code-muted: var(--text-muted);
+    --overlay: rgb(55 53 47 / 0.28);
+    --shadow-popover: 0 8px 24px rgb(15 15 15 / 0.12);
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+    --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --text-display: 32px;
+    --text-heading: 24px;
+    --text-subheading: 20px;
+    --text-body-lg: 16px;
+    --text-body: 14px;
+    --text-label: 12px;
+    --header-height: 48px;
+    --container-max: 1280px;
+    --page-max: 708px;
+    --page-gutter: 24px;
+    --section-gap: 48px;
+    --radius: 4px;
+    --hover-transition: background-color 150ms ease;
+    accent-color: var(--link-text);
+  }
+
+  /* The existing theme menu also offers explicit Dark and System modes. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-ink: #ebe9e3;
+    --color-paper: #242320;
+    --color-hover-grey: #34322e;
+    --color-hairline: #403e38;
+    --bg-elevated: #2a2926;
+    --bg-pressed: #42403a;
+    --text-secondary: #cfcbc1;
+    --text-muted: #b4b0a5;
+    --link-text: #83d1ec;
+    --error-text: #ffa6a0;
+    --overlay: rgb(0 0 0 / 0.5);
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --color-ink: CanvasText;
+      --color-paper: Canvas;
+      --bg-elevated: Canvas;
+      --color-hairline: GrayText;
+      --color-hover-grey: ButtonFace;
+      --text-secondary: CanvasText;
+      --text-muted: GrayText;
+      --link-text: LinkText;
+      --color-link-blue: Highlight;
+    }
+  }
+}

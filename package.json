@@ -1,0 +1,27 @@
+{
+  "name": "kasugalibnext-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modern animated React introduction website and bilingual documentation hub for KasugaLibNext.",
+  "scripts": {
+    "sync-docs": "node scripts/sync-docs.mjs",
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender-routes.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^12.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

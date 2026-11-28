@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Cascadia Code";
+  src: url("../assets/fonts/CascadiaCode.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer theme {
+  :root {
+    --syntax-keyword: #7932a3;
+    --syntax-name: #0057b8;
+    --syntax-string: #24623b;
+    --syntax-number: #9b3329;
+    --syntax-function: #80510b;
+    --syntax-comment: #64615b;
+  }
+
+  :root[data-theme="dark"] {
+    --syntax-keyword: #d9b0fa;
+    --syntax-name: #92c5ff;
+    --syntax-string: #a1d6a8;
+    --syntax-number: #ffa694;
+    --syntax-function: #e8c07c;
+    --syntax-comment: #aaa79e;
+  }
+}
+
+@layer components {
+  .hljs :is(.hljs-keyword, .hljs-built_in, .hljs-meta, .hljs-selector-tag) {
+    color: var(--syntax-keyword);
+  }
+
+  .hljs :is(.hljs-type, .hljs-title.class_, .hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-tag, .hljs-name) {
+    color: var(--syntax-name);
+  }
+
+  .hljs :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+    color: var(--syntax-string);
+  }
+
+  .hljs :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-deletion) {
+    color: var(--syntax-number);
+  }
+
+  .hljs :is(.hljs-title, .hljs-section) {
+    color: var(--syntax-function);
+  }
+
+  .hljs :is(.hljs-comment, .hljs-quote) {
+    color: var(--syntax-comment);
+    font-style: italic;
+  }
+}

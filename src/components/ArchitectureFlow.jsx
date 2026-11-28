@@ -16,10 +16,10 @@ export function ArchitectureFlow({ lang }) {
   };
 
   const buttons = [
-    { key: "host", tag: "01 · GAME", name: isZh ? "Proxy 宿主适配" : "Proxy Host" },
-    { key: "scope", tag: "02 · LOGIC", name: isZh ? "动画域与物理" : "Scope & Physics" },
-    { key: "render", tag: "03 · GPU", name: isZh ? "渲染与 Shader DSL" : "Render & DSL" },
-    { key: "resources", tag: "04 · VFS", name: isZh ? "VFS 与脚本票据" : "VFS & Tickets" }
+    { key: "host", tag: "01", name: isZh ? "游戏对象" : "Game objects" },
+    { key: "scope", tag: "02", name: isZh ? "动画和物理" : "Animation and physics" },
+    { key: "render", tag: "03", name: isZh ? "绘制画面" : "Drawing a frame" },
+    { key: "resources", tag: "04", name: isZh ? "资源和脚本" : "Resources and scripts" }
   ];
 
   return (
@@ -102,7 +102,7 @@ export function ArchitectureFlow({ lang }) {
             </text>
           </svg>
 
-          <div className="arch-node-grid" role="group" aria-label={isZh ? "选择管线阶段" : "Select pipeline stage"}>
+          <div className="arch-node-grid" role="group" aria-label={isZh ? "选择要看的部分" : "Choose a topic"}>
             {buttons.map((b) => (
               <button
                 key={b.key}

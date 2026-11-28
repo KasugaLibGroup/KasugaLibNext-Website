@@ -112,25 +112,11 @@
     min-inline-size: 0;
   }
 
-  .swiss-home :is(.project-versions, .hero-stat-label, .arch-stage-label, .arch-node-tag, .module-side-badge, .docs-entry-count) {
+  .swiss-home :is(.hero-stat-label, .arch-stage-label, .arch-node-tag, .module-side-badge, .docs-entry-count) {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     line-height: 1.3;
-  }
-
-  .swiss-home .project-versions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .swiss-home .project-versions::before {
-    content: "";
-    inline-size: 24px;
-    block-size: 1px;
-    flex: none;
-    background: var(--text-primary);
   }
 
   .swiss-home .hero-lead {

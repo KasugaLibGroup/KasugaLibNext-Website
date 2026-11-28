@@ -83,12 +83,12 @@ export function Footer({ lang }) {
             <ul>
               <li>
                 <a href={SITE_META.repoUrl} target="_blank" rel="noopener noreferrer">
-                  GitHub · KasugaLibNext ↗
+                  KasugaLibNext on GitHub ↗
                 </a>
               </li>
               <li>
                 <a href={SITE_META.docsRepoUrl} target="_blank" rel="noopener noreferrer">
-                  GitHub · Documentation ↗
+                  {isZh ? "GitHub 上的文档 ↗" : "Documentation on GitHub ↗"}
                 </a>
               </li>
               <li>
@@ -108,8 +108,8 @@ export function Footer({ lang }) {
         <div className="footer-bottom">
           <span>
             {isZh
-              ? "KasugaLibGroup · 核心模组元数据声明 All Rights Reserved；Box3D JNI 遵循 LGPL-3.0-or-later；内嵌 Box3D / Caliko 遵循 MIT。"
-              : "KasugaLibGroup · Core mod metadata declares All Rights Reserved; Box3D JNI is LGPL-3.0-or-later; embedded Box3D & Caliko are MIT."}
+              ? "KasugaLibGroup。核心模组保留所有权利。Box3D JNI 使用 LGPL-3.0-or-later，内嵌的 Box3D 和 Caliko 使用 MIT。"
+              : "KasugaLibGroup. The core mod is All Rights Reserved. Box3D JNI uses LGPL-3.0-or-later, and the bundled Box3D and Caliko use MIT."}
           </span>
         </div>
       </div>

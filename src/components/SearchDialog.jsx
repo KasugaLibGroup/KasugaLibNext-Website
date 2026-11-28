@@ -147,7 +147,7 @@ export function SearchDialog({ lang, isOpen, onClose }) {
         terms: [],
         results: index.slice(0, 8).map((entry) => ({
           ...entry,
-          snippet: entry.headings?.slice(0, 4).join(" · ") || entry.summary?.slice(0, 150) || ""
+          snippet: entry.headings?.slice(0, 4).join(" / ") || entry.summary?.slice(0, 150) || ""
         }))
       };
     }

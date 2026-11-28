@@ -14,7 +14,6 @@
     gap: 16px;
   }
 
-  .project-versions,
   .hero-stat-label,
   .arch-stage-label,
   .arch-node-tag,
@@ -265,6 +264,10 @@
 
   .module-desc {
     color: var(--text-secondary);
+  }
+
+  .module-card {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bench-list,

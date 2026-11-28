@@ -95,54 +95,54 @@ export const PILLARS = {
   zh: [
     {
       id: "core-di",
-      title: "声明式注册树与 Micronaut 依赖注入",
-      body: "基于 Reg / RegistryGroup / Registry 的祖先优先修饰符传播，让方块、物品、流体、网络 Payload 与服务端配置共享命名空间与条件分发；搭配 Micronaut 4.9.10 编译期 DI 与 @BeanOnlyIn.Client 隔离，零反射启动开销。",
-      modules: ":modules:core · :modules:inject · :modules:generator",
+      title: "注册方块、物品和服务",
+      body: "用 RegistryGroup 把注册项放在一起，方块、流体和网络消息就能共用命名和注册规则。Micronaut 4.9.10 在编译时准备好组件之间的依赖，客户端组件可以用 @BeanOnlyIn.Client 单独加载。",
+      modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
       linkText: "阅读注册参考",
       icon: "tree"
     },
     {
       id: "rendering",
-      title: "类型化 Shader DSL、后处理图与世界光源",
-      body: "用 Java 或 GraalJS 构建类型安全的 Shader IR 并编译为 GLSL 150，配合托管 MRT 后处理图、多层天空体积云、动态点/面/体积 WorldLights、WBOIT 半透明合成与 GlobalModelBatcher 自动硬件实例化。",
-      modules: ":modules:shader · :modules:render-core · :modules:render-opengl",
+      title: "写着色器和加光源",
+      body: "用 Java 或 GraalJS 写着色器，编译时检查类型并生成 GLSL 150。可以在场景里放点光源、面光源和体积光，也可以用现成的后处理、体积云和半透明合成。重复的模型可以合在一起画。",
+      modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
       docSlug: "reference/effect-rendering",
       linkText: "探索渲染管线",
       icon: "prism"
     },
     {
       id: "modelling",
-      title: "多格式模型、骨骼物理与 Proxy Kernel",
-      body: "统一接入 .bbmodel、.gltf/.glb、.mmd.zip (PMX)、.obj、.geo.json 与 JE 模型；内置分层 FSM、Caliko IK、vendored Box3D C17 原生布娃娃物理，以及严格隔离 tick 与 frame 的 ProxySession 适配层。",
-      modules: ":modules:modelling · :modules:render-core",
+      title: "加载模型和做动画",
+      body: "支持 .bbmodel、.gltf/.glb、.mmd.zip（PMX）、.obj、.geo.json 和 Minecraft Java 版模型。用状态机切换动作，用 Caliko 根据目标位置计算骨骼姿势，也可以用 C17 版 Box3D 模拟布娃娃。",
+      modules: ":modules:modelling, :modules:render-core",
       docSlug: "reference/modelling/README",
       linkText: "查看模型与物理",
       icon: "cube"
     },
     {
       id: "datadriven",
-      title: "严格数据驱动 v2、事务 VFS 与资源平台",
-      body: "明确拆分启动注册期（on_register）与热重载期（on_reload），支持 CSG 几何形状编译与严格预检；底层由事务型 MountTableVfs、SHA-256 资源快照与非阻塞 ScriptTicket 驱动。",
-      modules: ":modules:data-driven · :modules:scripting · :modules:formula",
+      title: "用 JSON 配置内容",
+      body: "Data-Driven v2 会先检查 JSON，再按 on_register 和 on_reload 区分启动注册与热重载。形状可以用简单几何体组合。虚拟文件系统支持成组写入和回滚，脚本可以异步提交。",
+      modules: ":modules:data-driven, :modules:scripting, :modules:formula",
       docSlug: "reference/data-driven/README",
       linkText: "深入数据驱动 v2",
       icon: "layers"
     },
     {
       id: "world-ui",
-      title: "世界空间 UI、蓝图分层显示与多机位",
-      body: "把原版 Screen 或 LDLib2 / Compose 面板直接挂载到三维世界平面与移动结构上，提供自由光标反投影输入；支持 .litematic / .schem 蓝图逐层展开统计，以及独立多机位与 FBO 离屏输出。",
-      modules: ":modules:modelling · :external:uip:ldlib*",
+      title: "在游戏里放界面和蓝图",
+      body: "把原版 Screen 或 LDLib2 / Compose 面板放到场景里，也可以让它跟着移动结构走。鼠标可以直接点面板。支持逐层查看 .litematic 和 .schem 蓝图，也可以从不同机位单独输出画面。",
+      modules: ":modules:modelling, :external:uip:ldlib*",
       docSlug: "reference/world-ui-input",
       linkText: "了解世界 UI 与输出",
       icon: "viewport"
     },
     {
       id: "create",
-      title: "Create 6 铁路、转向架与移动宿主集成",
-      body: "专为 Create 6.0.11 与 Ponder/Flywheel 打造的轨道与转向架注册 DSL（TrackReg / BogeyGroupReg）、多转向架列车车厢、512 格 Contraption LOD，以及支持 Create 装配体与 Sable SubLevel 的 SceneHost。",
-      modules: ":modules:create · :modules:iris-compat",
+      title: "给 Create 加轨道和车厢",
+      body: "适配 Create 6.0.11 和 Ponder / Flywheel。用 TrackReg 和 BogeyGroupReg 注册轨道和转向架。一节车厢可以用多个转向架。服务端会同步 512 格内活动装配体的简化模型，用来显示远景。场景也能挂到 Sable 子世界里。",
+      modules: ":modules:create, :modules:iris-compat",
       docSlug: "reference/create-integration",
       linkText: "查看 Create 集成",
       icon: "rail"
@@ -151,54 +151,54 @@ export const PILLARS = {
   en: [
     {
       id: "core-di",
-      title: "Declarative Registry Tree & Micronaut DI",
-      body: "Ancestor-first modifier propagation via Reg, RegistryGroup, and Registry lets blocks, items, fluids, payloads, and configs share namespaces and conditional dispatch — backed by Micronaut 4.9.10 compile-time DI and @BeanOnlyIn.Client isolation.",
-      modules: ":modules:core · :modules:inject · :modules:generator",
+      title: "Register blocks, items, and services",
+      body: "Put related entries in a RegistryGroup so blocks, fluids, and network messages can share namespacing and registration rules. Micronaut 4.9.10 wires up components at compile time. Use @BeanOnlyIn.Client for code that only loads on the client.",
+      modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
       linkText: "Registration Reference",
       icon: "tree"
     },
     {
       id: "rendering",
-      title: "Typed Shader DSL, Post-FX Graphs & World Lights",
-      body: "Build typed Shader IR in Java or GraalJS compiled to GLSL 150, paired with managed MRT post-processing graphs, multi-layer volumetric clouds, dynamic point/area/volumetric WorldLights, WBOIT, and GlobalModelBatcher instancing.",
-      modules: ":modules:shader · :modules:render-core · :modules:render-opengl",
+      title: "Write shaders and add lighting",
+      body: "Write shaders in Java or GraalJS and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights to a scene. The renderer also handles post-processing, volumetric clouds, transparency, and drawing repeated models together.",
+      modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
       docSlug: "reference/effect-rendering",
       linkText: "Custom Rendering Spec",
       icon: "prism"
     },
     {
       id: "modelling",
-      title: "Multi-Format Models, Physics & Proxy Kernel",
-      body: "Load .bbmodel, .gltf/.glb, .mmd.zip (PMX), .obj, .geo.json, and JE models uniformly; animate with layered FSMs, Caliko IK, and vendored Box3D C17 ragdolls behind a strict tick/frame-separated ProxySession boundary.",
-      modules: ":modules:modelling · :modules:render-core",
+      title: "Load and animate models",
+      body: "Load .bbmodel, .gltf/.glb, .mmd.zip (PMX), .obj, .geo.json, or Minecraft Java Edition models. Use state machines to switch between animations, Caliko to pose bones from a target position, or the C17 build of Box3D for ragdoll physics.",
+      modules: ":modules:modelling, :modules:render-core",
       docSlug: "reference/modelling/README",
       linkText: "Modelling & Physics",
       icon: "cube"
     },
     {
       id: "datadriven",
-      title: "Strict Data-Driven v2, Transactional VFS & Scripting",
-      body: "Separates startup registration (on_register) from hot reload (on_reload) with CSG shape compilation and strict JSON preflight — powered by transactional MountTableVfs, SHA-256 ResourceSnapshots, and non-blocking ScriptTickets.",
-      modules: ":modules:data-driven · :modules:scripting · :modules:formula",
+      title: "Define content in JSON",
+      body: "Data-Driven v2 checks JSON before applying it. Use on_register for startup and on_reload for changes you can reload in-game. Combine simple shapes into more complex ones, group file changes so they can roll back together, and submit scripts to run in the background.",
+      modules: ":modules:data-driven, :modules:scripting, :modules:formula",
       docSlug: "reference/data-driven/README",
       linkText: "Data-Driven v2 Docs",
       icon: "layers"
     },
     {
       id: "world-ui",
-      title: "World-Space UI, Blueprint Display & Multi-Camera",
-      body: "Mount Minecraft Screens or LDLib2 / Compose panels in 3D space and moving contraptions with free-cursor ray unprojection, layer-by-layer .litematic/.schem previews, and isolated offscreen FBO camera outputs.",
-      modules: ":modules:modelling · :external:uip:ldlib*",
+      title: "Put panels and blueprints in the world",
+      body: "Place a Minecraft screen or an LDLib2 / Compose panel in a scene or on a moving structure. Players can click it directly. Preview .litematic and .schem blueprints one layer at a time, or render views from different cameras separately.",
+      modules: ":modules:modelling, :external:uip:ldlib*",
       docSlug: "reference/world-ui-input",
       linkText: "World UI & Output",
       icon: "viewport"
     },
     {
       id: "create",
-      title: "Create 6 Railways, Bogeys & Moving Scene Hosts",
-      body: "Dedicated DSLs for Create 6.0.11 tracks and bogeys (TrackReg / BogeyGroupReg), multi-bogey carriages, 512-block Contraption LOD, and SceneHosts bridging moving contraptions and Sable SubLevels.",
-      modules: ":modules:create · :modules:iris-compat",
+      title: "Build tracks and carriages for Create",
+      body: "Works with Create 6.0.11 and Ponder / Flywheel. Register tracks and bogeys with TrackReg and BogeyGroupReg. A carriage can have several bogeys. The server sends simplified models for active contraptions within 512 blocks so they can be drawn from a distance. Scenes can also attach to Sable SubLevels.",
+      modules: ":modules:create, :modules:iris-compat",
       docSlug: "reference/create-integration",
       linkText: "Create Integration",
       icon: "rail"
@@ -209,49 +209,49 @@ export const PILLARS = {
 export const ARCH_NODES = {
   zh: {
     host: {
-      badge: "Step 01 · Game Thread",
-      title: "Minecraft / Create 宿主与 ProxySession",
-      summary: "方块实体、Create 转向架或动态结构不直接拥有独立动画时钟或 FBO，而是通过 ProxyAdapter 向 ProxyRuntime 提交不可变输入并获得唯一 ProxySession。",
+      badge: "01 游戏线程",
+      title: "游戏对象怎么接入模型",
+      summary: "方块实体、Create 转向架和移动结构通过 ProxyAdapter 交给同一套动画系统处理。每个对象有自己的 ProxySession，用来跟踪模型和动画状态。",
       points: [
-        "ProxySessionHost 与 ProxyAttachToken 确保每个实例同时仅有一个活跃 Session",
-        "ModelPublicationCoordinator 严格封闭模型发布到游戏线程，跨线程读写使用不可变 Snapshot",
-        "只在 ManagedAnimationScope 提交成功后执行合法的宿主 writeback"
+        "每个对象同一时间只会有一个活动会话。",
+        "模型状态在游戏线程发布。其他线程读取的是只读快照。",
+        "动画更新成功提交后，结果才会写回游戏对象。"
       ],
       docSlug: "explanation/proxy/README",
       linkLabel: "阅读 Proxy 系统原理 →"
     },
     scope: {
-      badge: "Step 02 · Fixed Logic",
-      title: "ManagedAnimationScope 与原生物理屏障",
-      summary: "所有状态机转移、Formula 表达式、Caliko IK 与 Box3D 刚体求解在固定步长内按严格槽位顺序求值，彻底杜绝渲染帧推进逻辑时间。",
+      badge: "02 游戏逻辑",
+      title: "每个 Tick 怎么更新动画和物理",
+      summary: "游戏按固定步长处理动作切换、公式和物理。即使画面帧率变了，游戏逻辑还是按 Tick 更新。",
       points: [
-        "ModelTickLoop 按 kasuga:apply → kasuga:ik → kasuga:physics → kasuga:anchor 槽位执行",
-        "ModelTickLoop.tickSharedPhysics 为共享 Box3D 场景提供跨模型同步屏障",
-        "同代 TargetPublication 保证模型所有部件读到一致的 revision 结果"
+        "ModelTickLoop 先应用动画，再算骨骼姿势和物理，最后更新锚点。",
+        "共用 Box3D 场景的模型会一起推进物理。",
+        "一个模型的所有部件读到的是同一次更新的结果。"
       ],
       docSlug: "explanation/animation/animation-scope",
       linkLabel: "阅读 AnimationScope 原理 →"
     },
     render: {
-      badge: "Step 03 · Render Thread",
-      title: "RenderPipeline、Shader DSL 与 GlobalModelBatcher",
-      summary: "渲染线程通过 FrameSampleCache 对多机位去重采样，并在 GPU 上传环（GpuUploadRing / MacTboUploadDevice）保护下完成自动硬件实例化绘制。",
+      badge: "03 渲染线程",
+      title: "画面怎么交给 GPU",
+      summary: "同一帧里，不同机位可以共用算好的模型姿势。渲染线程再把矩阵传给 GPU，同类模型一起画。",
       points: [
-        "ShaderPreparationScheduler 在后台纯 CPU 将 Java/GraalJS DSL 编译为 GLSL 150",
-        "GlobalModelBatcher 按 BatchKey 分组并以 glDrawElementsInstanced 自动合批",
-        "WorldLights 与多层体积云复用受管 MRT 后处理图，兼容 Iris ABI 运行期探测"
+        "Java 或 GraalJS 写的着色器在后台由 CPU 编译成 GLSL 150。",
+        "GlobalModelBatcher 把能一起画的模型分组，减少单独发给 GPU 的绘制命令。",
+        "光源和体积云共用后处理流程。运行时会检查 Iris 接口是否兼容。"
       ],
       docSlug: "explanation/threads",
       linkLabel: "阅读线程模型与渲染环 →"
     },
     resources: {
-      badge: "Step 04 · VFS & Scripts",
-      title: "MountTableVfs、数据驱动 v2 与 ScriptTicket",
-      summary: "MountTableVfs 提供可回滚的跨挂载写入事务与 SHA-256 变更监听；V8/Javet 脚本运行在独占 ScriptThread，主线程通过有界 MPSC 环异步投递 ScriptTicket。",
+      badge: "04 资源和脚本",
+      title: "资源怎么更新，脚本怎么运行",
+      summary: "MountTableVfs 可以把多个挂载点的写入一起提交或回滚，并用 SHA-256 检查文件变化。主线程把脚本任务交给独立线程，由 V8/Javet 执行。",
       points: [
-        "DataDrivenBuildPipeline 在 STRICT 模式下执行拓扑预检与 JSON Pointer 精确定位",
-        "ScriptSubmissionRing（容量 1024）每批最多处理 64 请求 / 2 ms 预算，永不阻塞游戏线程",
-        "ResourceCoordinator 先在后台捕获不可变快照，再原子发布新代并退役旧代"
+        "严格模式会先检查依赖顺序，出错时指出 JSON 里的具体位置。",
+        "脚本队列能放 1024 个请求。每批最多处理 64 个，时间预算是 2 ms。游戏线程提交后可以继续运行。",
+        "ResourceCoordinator 在后台准备只读快照，准备好后整批替换旧资源。"
       ],
       docSlug: "reference/resource-platform",
       linkLabel: "阅读统一资源平台与 Ticket →"
@@ -259,49 +259,49 @@ export const ARCH_NODES = {
   },
   en: {
     host: {
-      badge: "Step 01 · Game Thread",
-      title: "Minecraft / Create Host & ProxySession",
-      summary: "Block entities, Create bogeys, and contraptions never spin up ad-hoc clocks or FBOs. Adapters submit typed inputs to ProxyRuntime and receive a single authoritative ProxySession.",
+      badge: "01 Game thread",
+      title: "How game objects connect to models",
+      summary: "Block entities, Create bogeys, and moving structures use a ProxyAdapter to connect to the animation system. A ProxySession tracks the model and animation state for each object.",
       points: [
-        "ProxySessionHost & ProxyAttachToken guarantee at most one live Session per host element",
-        "ModelPublicationCoordinator confines model lifecycle to the game thread with immutable Snapshots",
-        "Host writeback executes only after a successful ManagedAnimationScope commit"
+        "Each object can have one active session at a time.",
+        "The game thread publishes model state. Other threads read it from read-only snapshots.",
+        "Results go back to the game object after the animation update commits."
       ],
       docSlug: "explanation/proxy/README",
       linkLabel: "Read Proxy Architecture →"
     },
     scope: {
-      badge: "Step 02 · Fixed Logic",
-      title: "ManagedAnimationScope & Physics Barrier",
-      summary: "Layered FSM transitions, Formula expressions, Caliko IK, and Box3D ragdoll steps execute in deterministic slot order — rendering never advances logical clocks.",
+      badge: "02 Game logic",
+      title: "What happens during a game tick",
+      summary: "The game updates animation, formulas, and physics at fixed intervals. Game logic follows those ticks even when the frame rate changes.",
       points: [
-        "ModelTickLoop evaluates kasuga:apply → kasuga:ik → kasuga:physics → kasuga:anchor in fixed order",
-        "ModelTickLoop.tickSharedPhysics synchronizes shared Box3D worlds across multiple instances",
-        "Atomic TargetPublication ensures every model part samples the exact same revision"
+        "ModelTickLoop applies animation, solves bone poses and physics, then updates anchors.",
+        "Models in the same Box3D scene advance their physics together.",
+        "Every part of a model reads results from the same update."
       ],
       docSlug: "explanation/animation/animation-scope",
       linkLabel: "Read AnimationScope Design →"
     },
     render: {
-      badge: "Step 03 · Render Thread",
-      title: "RenderPipeline, Shader DSL & GlobalModelBatcher",
-      summary: "Render passes deduplicate pose sampling via FrameSampleCache and stream matrices into non-blocking GpuUploadRings (with macOS TBO orphaning) for instanced OpenGL draws.",
+      badge: "03 Render thread",
+      title: "How the GPU draws the scene",
+      summary: "Cameras can reuse the same model pose within a frame. The render thread sends matrices to the GPU and draws compatible models together.",
       points: [
-        "ShaderPreparationScheduler translates Java/GraalJS Shader IR to GLSL 150 on background CPU pools",
-        "GlobalModelBatcher groups compatible draws by BatchKey into glDrawElementsInstanced",
-        "WorldLights and volumetric clouds compose inside managed MRT graphs with runtime Iris ABI probing"
+        "The CPU compiles shaders written in Java or GraalJS to GLSL 150 in the background.",
+        "GlobalModelBatcher groups compatible models so the GPU gets fewer draw calls.",
+        "Lights and volumetric clouds share the post-processing pipeline. The library checks the Iris interfaces at runtime."
       ],
       docSlug: "explanation/threads",
       linkLabel: "Read Threading & Upload Rings →"
     },
     resources: {
-      badge: "Step 04 · VFS & Scripts",
-      title: "MountTableVfs, Data-Driven v2 & ScriptTickets",
-      summary: "MountTableVfs delivers atomic multi-mount write transactions and SHA-256 polling; V8/Javet engines run confined to ScriptThreads while game ticks submit non-blocking ScriptTickets.",
+      badge: "04 Resources and scripts",
+      title: "How resources reload and scripts run",
+      summary: "MountTableVfs can commit or roll back writes across multiple mounts together. It uses SHA-256 to check for file changes. The game thread queues scripts for V8/Javet to run on a separate thread.",
       points: [
-        "DataDrivenBuildPipeline runs STRICT topological validation with JSON Pointer error reporting",
-        "ScriptSubmissionRing (capacity 1024) drains up to 64 requests / 2 ms budget without blocking ticks",
-        "ResourceCoordinator prepares immutable ResourceSnapshots off-thread before atomic generation swap"
+        "Strict mode checks dependency order first and points to the exact location of errors in the JSON.",
+        "The script queue holds 1024 requests. Each batch handles up to 64 requests with a 2 ms budget. The game thread can keep going after it submits a request.",
+        "ResourceCoordinator prepares a read-only snapshot in the background and switches to it once it is ready."
       ],
       docSlug: "reference/resource-platform",
       linkLabel: "Read Resource Platform & Tickets →"
@@ -458,17 +458,17 @@ export const MODULES_CATALOG = [
 
 export const BENCHMARKS = {
   zh: [
-    { label: "VFS 10,000 文件树单次 1 KiB 事务", detail: "34.68 ms → 0.46 ms（Apple M3 Max / Java 21）", metric: "75× 加速", fill: "92%" },
-    { label: "VFS 64 MiB 分块写入堆分配", detail: "192 MiB → 0.069 MiB 峰值瞬态分配", metric: "99.96% ↓", fill: "98%" },
-    { label: "已挂载 10,000 文件 ZIP 重适配", detail: "11.91 ms → 0.0011 ms（同句柄共享索引）", metric: "10,800×", fill: "96%" },
-    { label: "模型组装热缓存查询（RibbonDress）", detail: "21,397 顶点 · 263 骨骼（已有请求 p50）", metric: "0.041 µs", fill: "95%" },
-    { label: "Nebula 曲速演示 4K60 MRT 管线", detail: "3× RGBA16F G-Buffer + 体积光散射 + 共享时钟", metric: "3840×2160@60", fill: "88%" }
+    { label: "VFS 在 10,000 个文件中提交一次 1 KiB 写入", detail: "34.68 ms → 0.46 ms（Apple M3 Max / Java 21）", metric: "75× 加速", fill: "92%" },
+    { label: "VFS 分块写入 64 MiB 时的临时内存", detail: "峰值从 192 MiB 降到 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
+    { label: "重新接入已挂载的 ZIP（10,000 个文件）", detail: "11.91 ms → 0.0011 ms（同句柄共享索引）", metric: "10,800×", fill: "96%" },
+    { label: "查询已缓存的 RibbonDress 模型", detail: "模型有 21,397 个顶点和 263 根骨骼。复用已有请求查缓存，只计查询时间，取中位数。", metric: "0.041 µs", fill: "95%" },
+    { label: "Nebula 曲速飞行演示（4K60）", detail: "使用 3 张 RGBA16F 渲染缓冲区、体积光散射和共享时钟。", metric: "3840×2160@60", fill: "88%" }
   ],
   en: [
-    { label: "VFS 10,000-file tree single 1 KiB tx", detail: "34.68 ms → 0.46 ms (Apple M3 Max / Java 21)", metric: "75× faster", fill: "92%" },
-    { label: "VFS 64 MiB chunked write heap alloc", detail: "192 MiB → 0.069 MiB transient allocation", metric: "99.96% ↓", fill: "98%" },
-    { label: "Mounted 10,000-file ZIP re-adaptation", detail: "11.91 ms → 0.0011 ms (shared ZipFile index)", metric: "10,800×", fill: "96%" },
-    { label: "Model assembly hot cache hit (RibbonDress)", detail: "21,397 vertices · 263 bones (median lookup)", metric: "0.041 µs", fill: "95%" },
-    { label: "Nebula Warp Demo 4K60 MRT Pipeline", detail: "3× RGBA16F G-Buffer + volume march + shared clock", metric: "3840×2160@60", fill: "88%" }
+    { label: "One 1 KiB VFS write in a tree of 10,000 files", detail: "34.68 ms → 0.46 ms (Apple M3 Max / Java 21)", metric: "75× faster", fill: "92%" },
+    { label: "Temporary memory for a 64 MiB chunked VFS write", detail: "Peak allocation fell from 192 MiB to 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
+    { label: "Reusing a mounted ZIP with 10,000 files", detail: "11.91 ms → 0.0011 ms (shared ZipFile index)", metric: "10,800×", fill: "96%" },
+    { label: "Looking up a cached RibbonDress model", detail: "The model has 21,397 vertices and 263 bones. This is the median lookup time when reusing the same request.", metric: "0.041 µs", fill: "95%" },
+    { label: "Nebula warp flight demo (4K60)", detail: "Uses 3 RGBA16F render buffers, volumetric lighting, and a shared clock.", metric: "3840×2160@60", fill: "88%" }
   ]
 };

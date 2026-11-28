@@ -4,7 +4,7 @@ import { CodeTabs } from "../components/CodeTabs.jsx";
 import { ModStarter } from "../components/ModStarter.jsx";
 import { NebulaBackground } from "../components/NebulaBackground.jsx";
 import { ModuleExplorer } from "../components/ModuleExplorer.jsx";
-import { BENCHMARKS, HERO_CODE_TABS, PILLARS, SITE_META } from "../data/site-content.mjs";
+import { BENCHMARKS, HERO_CODE_TABS, PILLARS } from "../data/site-content.mjs";
 import navData from "../generated/nav-data.json";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -14,8 +14,8 @@ export function HomePage({ lang }) {
 
   useEffect(() => {
     document.title = isZh
-      ? "KasugaLibNext — 面向 Minecraft 1.21.1 NeoForge 的模块化引擎"
-      : "KasugaLibNext — Modular Toolkit for Minecraft 1.21.1 NeoForge";
+      ? "KasugaLibNext | Minecraft 1.21.1 NeoForge 模组开发库"
+      : "KasugaLibNext | Modding library for Minecraft 1.21.1 NeoForge";
   }, [isZh]);
 
   const docsBase = isZh ? "/docs" : "/en/docs";
@@ -37,18 +37,18 @@ export function HomePage({ lang }) {
 
   const docsEntries = isZh
     ? [
-        { title: "入门与最小工程", count: `${docStats.gettingStarted} 篇`, desc: "依赖与运行环境、Composite Build 接入、最小 Mod 模板与部署说明。", slug: "getting-started/README" },
-        { title: "任务向实践指南", count: `${docStats.guides} 篇`, desc: "数据驱动上手、WorldLights、Nebula 4K60、蓝图显示、Proxy 接入与 Create 车厢。", slug: "guides/README" },
-        { title: "API Reference 全景", count: `${docStats.reference} 篇`, desc: "Core/Inject、Shader DSL、Modelling、物理 IK、VFS、ScriptTicket 与 Create 签名参考。", slug: "reference/README" },
-        { title: "原理与架构设计", count: `${docStats.explanation} 篇`, desc: "线程封闭模型、Proxy Kernel、AnimationScope、渲染后端边界与 Mermaid 流程图。", slug: "explanation/README" },
-        { title: "项目元数据与基线", count: `${docStats.meta} 篇`, desc: "版本兼容矩阵、Git 里程碑、许可证边界、已知限制、KuaYue 与性能基线。", slug: "meta/README" }
+        { title: "入门", count: `${docStats.gettingStarted} 篇`, desc: "准备开发环境，用 Gradle 接入 KasugaLibNext，跑起来一个最小模组。", slug: "getting-started/README" },
+        { title: "使用指南", count: `${docStats.guides} 篇`, desc: "跟着示例加光源、显示蓝图、接入 Proxy 或制作 Create 车厢。也可以试试 Nebula 4K60 演示。", slug: "guides/README" },
+        { title: "API 参考", count: `${docStats.reference} 篇`, desc: "查注册、着色器、模型、物理、资源文件、脚本和 Create 的接口。", slug: "reference/README" },
+        { title: "实现原理", count: `${docStats.explanation} 篇`, desc: "看游戏线程、动画和渲染怎么配合，以及 Proxy 如何接入模型。", slug: "explanation/README" },
+        { title: "项目说明", count: `${docStats.meta} 篇`, desc: "查版本兼容性、许可证、已知限制、测试结果和 KuaYue 的接入方式。", slug: "meta/README" }
       ]
     : [
-        { title: "Getting Started", count: `${docStats.gettingStarted} pages`, desc: "Toolchain baselines, Gradle Composite Build wiring, minimal example mod, and deployment.", slug: "getting-started/README" },
-        { title: "Task Guides", count: `${docStats.guides} pages`, desc: "Data-driven walkthroughs, WorldLights, Nebula 4K60, blueprints, Proxy, and Create carriages.", slug: "guides/README" },
-        { title: "API Reference", count: `${docStats.reference} pages`, desc: "Full signatures and schemas for Core, Inject, Shader DSL, Modelling, VFS, Scripting, and Create.", slug: "reference/README" },
-        { title: "Explanations & Design", count: `${docStats.explanation} pages`, desc: "Thread confinement, Proxy Kernel, AnimationScope, render backend boundaries, and diagrams.", slug: "explanation/README" },
-        { title: "Project & Metadata", count: `${docStats.meta} pages`, desc: "Compatibility matrix, changelog milestones, licensing, limitations, KuaYue, and benchmarks.", slug: "meta/README" }
+        { title: "Getting started", count: `${docStats.gettingStarted} pages`, desc: "Set up your tools, add KasugaLibNext in Gradle, and run a minimal mod.", slug: "getting-started/README" },
+        { title: "Guides", count: `${docStats.guides} pages`, desc: "Add lights, display blueprints, use Proxy, or build a Create carriage. You can also try the Nebula 4K60 demo.", slug: "guides/README" },
+        { title: "API reference", count: `${docStats.reference} pages`, desc: "Look up APIs for registration, shaders, models, physics, resources, scripts, and Create.", slug: "reference/README" },
+        { title: "How it works", count: `${docStats.explanation} pages`, desc: "See how the game thread, animation, and rendering work together, and how Proxy connects models to the game.", slug: "explanation/README" },
+        { title: "Project notes", count: `${docStats.meta} pages`, desc: "Check compatible versions, licenses, known limits, test results, and how KuaYue uses the library.", slug: "meta/README" }
       ];
 
   const onNavClick = (event, to) => {
@@ -62,15 +62,12 @@ export function HomePage({ lang }) {
       <section className="hero" aria-labelledby="hero-heading">
         <NebulaBackground isZh={isZh} guideHref={docsBase + "/guides/nebula-demo"} onNavigate={onNavClick}>
           <div className="container hero-content">
-            <p className="project-versions">
-              Minecraft {SITE_META.mcVersion} / NeoForge {SITE_META.neoVersion} / Java {SITE_META.javaVersion}
-            </p>
             <h1 id="hero-heading">KasugaLibNext</h1>
 
             <p className="hero-lead">
               {isZh
-                ? "KasugaLibNext 是一套面向 Minecraft 1.21.1 NeoForge 的基础设施套件而非强约束框架：你可以按需组合声明式注册树、Micronaut DI、Java/GraalJS Shader DSL、多格式骨骼物理、世界空间光源、数据驱动 v2 与 Create 6 铁路扩展。"
-                : "KasugaLibNext is an unopinionated, composable toolkit for Minecraft 1.21.1 NeoForge: pick declarative registry trees, Micronaut DI, Java/GraalJS Shader DSL, multi-format skeletal physics, world-space lights, strict Data-Driven v2, and Create 6 railway extensions."}
+                ? "KasugaLibNext 是一个 Minecraft 1.21.1 NeoForge 模组开发库。你可以用它注册方块和物品、加载模型、做动画和光照，也可以给 Create 6 加轨道和转向架。需要哪部分，就用哪部分。"
+                : "KasugaLibNext is a modding library for Minecraft 1.21.1 with NeoForge. Use it to register blocks and items, load and animate models, add lighting, or build tracks and bogeys for Create 6. Pick the parts your mod needs."}
             </p>
 
             <div className="hero-cta-group">
@@ -86,10 +83,10 @@ export function HomePage({ lang }) {
                 href={`${docsBase}/README`}
                 onClick={(e) => onNavClick(e, `${docsBase}/README`)}
               >
-                {isZh ? `浏览全站文档 (${docStats.total} 篇)` : `Explore Docs (${docStats.total} pages)`}
+                {isZh ? `看文档（${docStats.total} 篇）` : `Read the docs (${docStats.total} pages)`}
               </a>
               <a className="btn btn-secondary" href="#starter">
-                {isZh ? "生成 Gradle 配置" : "Mod Starter"}
+                {isZh ? "生成 Gradle 配置" : "Generate Gradle files"}
               </a>
             </div>
 
@@ -104,15 +101,15 @@ export function HomePage({ lang }) {
             <dd className="hero-stat-value">18+</dd>
           </div>
           <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "双语工程文档" : "Bilingual Docs"}</dt>
+            <dt className="hero-stat-label">{isZh ? "中英文文档" : "Chinese and English docs"}</dt>
             <dd className="hero-stat-value">{docStats.total} × 2</dd>
           </div>
           <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "原生格式管线" : "Model Pipelines"}</dt>
+            <dt className="hero-stat-label">{isZh ? "模型加载管线" : "Model pipelines"}</dt>
             <dd className="hero-stat-value">8+</dd>
           </div>
           <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "核心依赖注入" : "Compile-Time DI"}</dt>
+            <dt className="hero-stat-label">{isZh ? "依赖注入" : "Dependency injection"}</dt>
             <dd className="hero-stat-value">Micronaut 4.9</dd>
           </div>
         </dl>
@@ -130,11 +127,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="pillars-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="pillars-heading">{isZh ? "核心能力" : "Core capabilities"}</h2>
+            <h2 id="pillars-heading">{isZh ? "能用它做什么" : "What you can build"}</h2>
             <p className="section-sub">
               {isZh
-                ? "像 Eclipse Vert.x 一样只取所需：核心与渲染抽象保持零 MC 污染，物理、脚本、数据驱动和 Create 集成之间通过明确接口协作。"
-                : "Like Eclipse Vert.x, pick only the building blocks you need: pure JVM rendering & formula cores stay decoupled from Minecraft, bridged through explicit contracts."}
+                ? "渲染核心和公式计算都可以脱离 Minecraft 运行。模组可以通过各自的接口接入物理、脚本、数据驱动和 Create。"
+                : "The rendering core and formula evaluator can run outside Minecraft. Mods can use the APIs for physics, scripting, data-driven content, and Create integration."}
             </p>
           </header>
 
@@ -161,11 +158,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="arch-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="arch-heading">{isZh ? "从游戏 Tick 到 GPU 绘制" : "From game tick to GPU draw"}</h2>
+            <h2 id="arch-heading">{isZh ? "游戏是怎么画出这一帧的" : "How the game draws a frame"}</h2>
             <p className="section-sub">
               {isZh
-                ? "遵循线程封闭 + 有界无锁移交 + 分代原子发布三条原则，拒绝主线程卡顿与渲染帧污染逻辑状态。点击下方任意阶段查看源码级契约。"
-                : "Built on thread confinement, bounded non-blocking handoff, and atomic generation swaps. Click any stage below to inspect its exact invariants."}
+                ? "游戏线程按固定节奏更新动画和物理。渲染线程用这些结果绘制每一帧。脚本任务单独排队，在另一个线程运行。"
+                : "The game thread updates animation and physics at regular intervals. The render thread uses those results to draw each frame. Scripts run from a separate queue on their own thread."}
             </p>
           </header>
 
@@ -179,8 +176,8 @@ export function HomePage({ lang }) {
             <h2 id="starter-heading">{isZh ? "生成模组配置" : "Configure a mod"}</h2>
             <p className="section-sub">
               {isZh
-                ? "参考 start.vertx.io 的模块化选择体验：根据你的模组需要勾选能力，实时生成对齐当前仓库基线（MC 1.21.1 · NeoForge 21.1.268）的 settings.gradle、build.gradle 与主类。"
-                : "Inspired by start.vertx.io: choose your build strategy and capabilities to generate ready-to-run settings.gradle, build.gradle, and @Mod bootstrap code aligned with MC 1.21.1 / NeoForge 21.1.268."}
+                ? "填好模组 ID，选一下怎么接入 KasugaLibNext，再勾选要用的功能。生成的 settings.gradle、build.gradle 和 Java 入口类会跟着更新。示例面向 Minecraft 1.21.1 和 NeoForge 21.1.268。"
+                : "Enter your mod ID, choose how to add KasugaLibNext, and pick the features you want. The settings.gradle, build.gradle, and Java entry point update as you go. The examples target Minecraft 1.21.1 and NeoForge 21.1.268."}
             </p>
           </header>
 
@@ -191,11 +188,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="ecosystem-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="ecosystem-heading">{isZh ? "模块生态" : "Modules and integrations"}</h2>
+            <h2 id="ecosystem-heading">{isZh ? "模块列表" : "Modules"}</h2>
             <p className="section-sub">
               {isZh
-                ? "聚合产物 kasuga-library-*-all.jar 通过 builder.kasuga.monorepo 与 Shadow 重定位打包为单一模组层，同时允许纯 JVM 模块独立运行单测与验证。"
-                : "The unified kasuga-library-*-all.jar merges runtime modules cleanly via builder.kasuga.monorepo & Shadow relocation, while pure-JVM cores execute tests outside Minecraft."}
+                ? "发布时会把运行所需的模块打进同一个 kasuga-library-*-all.jar。只依赖 Java 的模块可以单独跑测试，省去启动游戏的步骤。"
+                : "The release packages the runtime modules into one kasuga-library-*-all.jar. Modules that only need Java can run their tests without starting Minecraft."}
             </p>
           </header>
 
@@ -206,17 +203,17 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="evidence-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="evidence-heading">{isZh ? "基准测试与下游项目" : "Benchmarks and downstream usage"}</h2>
+            <h2 id="evidence-heading">{isZh ? "测试结果和使用案例" : "Benchmarks and an example mod"}</h2>
             <p className="section-sub">
               {isZh
-                ? "每一项性能数据均取自仓库内可复现的基准脚本（scripts/benchmark-vfs.py、WardrobeExample、Nebula 4K60 烟测），不做空泛宣传。"
-                : "Every metric below comes from reproducible benchmark harnesses inside the repository — zero marketing fluff."}
+                ? "下面是虚拟文件系统（VFS）、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 KasugaLibNext 仓库里。"
+                : "These results come from tests of the virtual file system (VFS), the model cache, and the Nebula demo. The test scripts and examples are in the KasugaLibNext repository."}
             </p>
           </header>
 
           <div className="benchmarks-grid">
             <div className="bench-card">
-              <h3>{isZh ? "代表性子系统实测指标" : "Representative Subsystem Metrics"}</h3>
+              <h3>{isZh ? "性能测试" : "Performance tests"}</h3>
               <div className="bench-list">
                 {benchmarks.map((b) => (
                   <div key={b.label}>
@@ -238,22 +235,22 @@ export function HomePage({ lang }) {
             <article className="consumer-card">
               <h3>KuaYue（跨越）2.0.0</h3>
               <p className="muted" style={{ fontSize: "0.85rem", fontFamily: "var(--font-mono)", marginBlockStart: "0.25rem" }}>
-                cn.kycraft.kuayue · Minecraft 1.21.1 · NeoForge 21.1.268
+                cn.kycraft.kuayue / Minecraft 1.21.1 / NeoForge 21.1.268
               </p>
               <blockquote className="consumer-quote">
                 {isZh
-                  ? 'KuaYue 通过 Gradle includeBuild("../KasugaLibNext") 直接消费 KasugaLibNext 源码树，覆盖 core、decoration、train-parts、scheduling 与 ui 五大子模块。'
-                  : 'KuaYue consumes KasugaLibNext directly via Gradle composite build across its core, decoration, train-parts, scheduling, and ui subprojects.'}
+                  ? '跨越是一个铁路模组。它用 Gradle 的 includeBuild("../KasugaLibNext") 直接从源码构建 KasugaLibNext。'
+                  : 'KuaYue is a railway mod. It uses Gradle’s includeBuild("../KasugaLibNext") to build the library from source.'}
               </blockquote>
               <ul className="arch-inspector-list">
-                <li>ModApplicationContext + RegistryGroup / BlockReg / RpcApi / @BeanOnlyIn</li>
-                <li>DataDrivenRegistrationProviders v2 + {isZh ? "自定义 TrackTypeHandler" : "custom TrackTypeHandler"}</li>
-                <li>Create RailwayData / BogeySizeReg / ProxyBogeyVisual</li>
-                <li>BlueprintBlockRenderer {isZh ? "消费 BlockDimensions 与 BlockModelSource" : "consuming BlockDimensions & BlockModelSource"}</li>
+                <li>{isZh ? "注册方块和网络消息，分别加载客户端和服务端组件。" : "Registers blocks and network messages and loads client and server components separately."}</li>
+                <li>{isZh ? "用 Data-Driven v2 和自定义 TrackTypeHandler 从资源包读取轨道配置。" : "Loads track definitions from resource packs with Data-Driven v2 and a custom TrackTypeHandler."}</li>
+                <li>{isZh ? "用 Create 的铁路接口添加轨道和转向架。" : "Adds tracks and bogeys through Create’s railway APIs."}</li>
+                <li>{isZh ? "用模型和方块尺寸数据绘制蓝图预览。" : "Uses model and block dimensions to draw blueprint previews."}</li>
               </ul>
               <p style={{ marginBlockStart: "1.15rem" }}>
                 <a className="pillar-link" href={`${docsBase}/meta/users`} onClick={(e) => onNavClick(e, `${docsBase}/meta/users`)}>
-                  {isZh ? "查看完整集成证据 →" : "Inspect full consumer evidence →"}
+                  {isZh ? "看跨越怎么接入 →" : "See how KuaYue uses it →"}
                 </a>
               </p>
             </article>
@@ -265,12 +262,12 @@ export function HomePage({ lang }) {
         <div className="container">
           <header className="section-head">
             <h2 id="docs-portal-heading">
-              {isZh ? `${docStats.total} 篇技术文档，从入门到渲染原理` : `${docStats.total} Engineering Docs, From Quickstart to Internals`}
+              {isZh ? `${docStats.total} 篇开发文档` : `${docStats.total} developer docs`}
             </h2>
             <p className="section-sub">
               {isZh
-                ? "全站文档直接由 KasugaLibNext/doc 编译生成，内建跨页全文搜索（⌘K）、Mermaid 架构图渲染、代码高亮与中英文精确互跳。"
-                : "Compiled straight from KasugaLibNext/doc with instant modal search (⌘K), Mermaid diagrams, highlight.js syntax colors, and exact ZH/EN pairing."}
+                ? "文档来自 KasugaLibNext/doc，有代码示例和流程图。按 ⌘K 可以搜索全文，也可以在同一篇文档里切换中英文。"
+                : "The docs come from KasugaLibNext/doc and include code examples and diagrams. Press ⌘K to search, or switch languages to open the same page in Chinese or English."}
             </p>
           </header>
 

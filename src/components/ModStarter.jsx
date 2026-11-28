@@ -141,19 +141,19 @@ export function ModStarter({ lang }) {
   }, [rawModId, rawGroupId, buildMode, features]);
 
   const capabilityOptions = [
-    { id: "inject", name: "Micronaut 4.9.10 DI", desc: "@Context / @BeanOnlyIn / Saved<T>" },
-    { id: "world-lights", name: "WorldLights & Modelling", desc: isZh ? ".bbmodel / Box3D / 点面体积光" : ".bbmodel / Box3D / WorldLights" },
-    { id: "shader-graal", name: "Shader GraalJS DSL", desc: ":modules:shader-graal 24.1.2" },
-    { id: "data-driven", name: "Data-Driven v2", desc: "on_register / on_reload / shapes" },
-    { id: "create", name: "Create 6 & Bogeys", desc: "TrackReg / BogeyGroupReg" },
-    { id: "javet", name: "Javet V8 Scripting", desc: "kasuga_lib_javet + ScriptTicket" }
+    { id: "inject", name: "Micronaut 4.9.10", desc: isZh ? "自动把依赖传给组件。" : "Pass dependencies to components automatically." },
+    { id: "world-lights", name: isZh ? "场景光源" : "Scene lighting", desc: isZh ? "添加点光源、面光源或体积光。" : "Add point, area, or volumetric lights." },
+    { id: "shader-graal", name: "GraalJS 24.1.2", desc: isZh ? "用 JavaScript 写着色器。" : "Write shaders in JavaScript." },
+    { id: "data-driven", name: "Data-Driven v2", desc: isZh ? "用 JSON 配置模组内容。" : "Define mod content in JSON." },
+    { id: "create", name: "Create 6", desc: isZh ? "注册轨道和转向架。" : "Register tracks and bogeys." },
+    { id: "javet", name: "Javet V8", desc: isZh ? "通过 kasuga_lib_javet 运行 JavaScript。" : "Run JavaScript with kasuga_lib_javet." }
   ];
 
   return (
     <div className="starter-layout">
       <form className="starter-controls" onSubmit={(e) => e.preventDefault()}>
         <div>
-          <div className="starter-group-title">{isZh ? "模组标识" : "Mod Identity"}</div>
+          <div className="starter-group-title">{isZh ? "模组信息" : "Mod details"}</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))", gap: "0.75rem" }}>
             <label style={{ display: "flex", flexDirection: "column", gap: "0.35rem", fontSize: "0.84rem", fontWeight: 600 }}>
               <span>Mod ID</span>
@@ -177,7 +177,7 @@ export function ModStarter({ lang }) {
         </div>
 
         <div>
-          <div className="starter-group-title">{isZh ? "依赖接入方式" : "Dependency Mode"}</div>
+          <div className="starter-group-title">{isZh ? "怎么接入 KasugaLibNext" : "How to add KasugaLibNext"}</div>
           <div className="starter-radio-row">
             <label className="starter-chip-label">
               <input
@@ -187,7 +187,7 @@ export function ModStarter({ lang }) {
                 checked={buildMode === "composite"}
                 onChange={() => setBuildMode("composite")}
               />
-              <span>{isZh ? "Composite Build (includeBuild 推荐)" : "Composite Build (includeBuild)"}</span>
+              <span>{isZh ? "使用源码（includeBuild）" : "Build from source (includeBuild)"}</span>
             </label>
             <label className="starter-chip-label">
               <input
@@ -197,13 +197,13 @@ export function ModStarter({ lang }) {
                 checked={buildMode === "local"}
                 onChange={() => setBuildMode("local")}
               />
-              <span>{isZh ? "本地 Maven (publishToMavenLocal)" : "Local Maven Repo"}</span>
+              <span>{isZh ? "使用本地 Maven 包" : "Use a local Maven package"}</span>
             </label>
           </div>
         </div>
 
         <div>
-          <div className="starter-group-title">{isZh ? "选择模块能力" : "Capabilities"}</div>
+          <div className="starter-group-title">{isZh ? "选你要用的功能" : "Choose features"}</div>
           <div className="starter-feature-grid">
             {capabilityOptions.map((opt) => (
               <label key={opt.id} className="starter-feature-item">
@@ -223,8 +223,8 @@ export function ModStarter({ lang }) {
 
         <p className="muted" style={{ fontSize: "0.82rem" }}>
           {isZh
-            ? `当前已选 ${features.size} 项能力 · 目标环境：Java 21 + Minecraft 1.21.1 + NeoForge 21.1.268`
-            : `${features.size} capabilities selected · Target: Java 21 + Minecraft 1.21.1 + NeoForge 21.1.268`}
+            ? `已选 ${features.size} 项功能。需要 Java 21、Minecraft 1.21.1 和 NeoForge 21.1.268。`
+            : `${features.size} features selected. Requires Java 21, Minecraft 1.21.1, and NeoForge 21.1.268.`}
         </p>
       </form>
 

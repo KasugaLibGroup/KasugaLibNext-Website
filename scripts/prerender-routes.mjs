@@ -26,7 +26,7 @@ function writeRouteShell(routePath, { lang, title }) {
 
 writeRouteShell("/en", {
   lang: "en",
-  title: "KasugaLibNext — Modular Toolkit for Minecraft 1.21.1 NeoForge"
+  title: "KasugaLibNext | Modding library for Minecraft 1.21.1 NeoForge"
 });
 writeRouteShell("/modules", {
   lang: "zh-CN",

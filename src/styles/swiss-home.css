@@ -73,6 +73,7 @@
 
   .swiss-home > .site-header {
     align-self: start;
+    inline-size: 100%;
   }
 
   .swiss-home .hero :focus-visible {
@@ -153,14 +154,20 @@
     padding-block-end: 3px;
   }
 
-  .nebula-feature {
+  .swiss-home .hero .btn-primary {
+    padding-inline: 8px;
+    color: #101114;
+    background-color: #fff;
+  }
+
+  .showcase-feature {
     display: flex;
     flex-direction: column;
-    min-block-size: 100svh;
+    min-block-size: 88svh;
     padding-block-start: var(--header-height);
   }
 
-  .nebula-backdrop {
+  .showcase-backdrop {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -168,14 +175,14 @@
     pointer-events: none;
   }
 
-  .nebula-backdrop::after {
+  .showcase-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgb(0 0 0 / 0.58);
+    background-color: rgb(0 0 0 / 0.52);
   }
 
-  .nebula-backdrop > :is(img, video) {
+  .showcase-backdrop > :is(img, video) {
     position: absolute;
     inset: 0;
     inline-size: 100%;
@@ -183,7 +190,7 @@
     object-fit: cover;
   }
 
-  .nebula-caption {
+  .showcase-caption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

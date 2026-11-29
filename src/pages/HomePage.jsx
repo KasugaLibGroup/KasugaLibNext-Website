@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { ArchitectureFlow } from "../components/ArchitectureFlow.jsx";
 import { CodeTabs } from "../components/CodeTabs.jsx";
 import { ModStarter } from "../components/ModStarter.jsx";
-import { NebulaBackground } from "../components/NebulaBackground.jsx";
+import { ShowcaseBackground } from "../components/ShowcaseBackground.jsx";
 import { ModuleExplorer } from "../components/ModuleExplorer.jsx";
 import { BENCHMARKS, HERO_CODE_TABS, PILLARS } from "../data/site-content.mjs";
 import navData from "../generated/nav-data.json";
@@ -60,7 +60,7 @@ export function HomePage({ lang }) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-heading">
-        <NebulaBackground isZh={isZh} guideHref={docsBase + "/guides/nebula-demo"} onNavigate={onNavClick}>
+        <ShowcaseBackground lang={lang}>
           <div className="container hero-content">
             <h1 id="hero-heading">KasugaLibNext</h1>
 
@@ -91,7 +91,7 @@ export function HomePage({ lang }) {
             </div>
 
           </div>
-        </NebulaBackground>
+        </ShowcaseBackground>
       </section>
 
       <div className="container home-intro">

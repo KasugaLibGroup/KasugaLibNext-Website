@@ -25,6 +25,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   const docsPath = docsBase + "/README";
   const guidesPath = guidesBase + "/README";
   const modulesPath = isZh ? "/modules" : "/en/modules";
+  const showcasePath = isZh ? "/showcase" : "/en/showcase";
   const starterPath = `${homePath}#starter`;
 
   // Exact counterpart URL across languages
@@ -41,6 +42,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   const activeKey = (() => {
     const path = location.pathname.replace(/\/$/, "");
     if (path === modulesPath) return "modules";
+    if (path === showcasePath) return "showcase";
     if (path.startsWith(guidesBase + "/")) return "guides";
     if (path.startsWith(docsBase + "/")) return "docs";
     if (location.hash === "#starter") return "starter";
@@ -51,6 +53,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   const navItems = isZh
     ? [
         { key: "home", label: "概览", to: homePath },
+        { key: "showcase", label: "能力展示", to: showcasePath },
         { key: "docs", label: "文档", to: docsPath },
         { key: "guides", label: "指南", to: guidesPath },
         { key: "modules", label: "模块生态", to: modulesPath },
@@ -58,6 +61,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
       ]
     : [
         { key: "home", label: "Overview", to: homePath },
+        { key: "showcase", label: "Showcase", to: showcasePath },
         { key: "docs", label: "Docs", to: docsPath },
         { key: "guides", label: "Guides", to: guidesPath },
         { key: "modules", label: "Modules", to: modulesPath },

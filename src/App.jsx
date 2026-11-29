@@ -7,6 +7,7 @@ import { useColorScheme } from "./hooks/useColorScheme.js";
 import { DocsPage } from "./pages/DocsPage.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { ModulesPage } from "./pages/ModulesPage.jsx";
+import { ShowcasePage } from "./pages/ShowcasePage.jsx";
 
 export function App() {
   const location = useLocation();
@@ -80,12 +81,14 @@ export function App() {
           <Route path="/" element={<HomePage lang="zh" />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/modules" element={<ModulesPage lang="zh" />} />
+          <Route path="/showcase" element={<ShowcasePage lang="zh" />} />
           <Route path="/docs" element={<Navigate to="/docs/README" replace />} />
           <Route path="/docs/*" element={<DocsPage lang="zh" resolvedDark={colorScheme.resolvedDark} />} />
 
           <Route path="/en" element={<HomePage lang="en" />} />
           <Route path="/en/index.html" element={<Navigate to="/en" replace />} />
           <Route path="/en/modules" element={<ModulesPage lang="en" />} />
+          <Route path="/en/showcase" element={<ShowcasePage lang="en" />} />
           <Route path="/en/docs" element={<Navigate to="/en/docs/README" replace />} />
           <Route path="/en/docs/*" element={<DocsPage lang="en" resolvedDark={colorScheme.resolvedDark} />} />
 

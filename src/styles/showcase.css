@@ -1,0 +1,68 @@
+@layer pages {
+  .showcase-page {
+    padding-block: 56px 72px;
+  }
+
+  .showcase-heading {
+    margin-block-end: 32px;
+  }
+
+  .showcase-heading h1 {
+    font-size: var(--text-display);
+    line-height: 1.15;
+    margin-block-end: 12px;
+  }
+
+  .showcase-heading p,
+  .showcase-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 36px 24px;
+  }
+
+  .showcase-demo {
+    min-inline-size: 0;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .showcase-demo video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    background: #080a0d;
+    border-radius: var(--radius);
+  }
+
+  .showcase-details {
+    display: grid;
+    gap: 8px;
+    padding-block: 16px 24px;
+  }
+
+  .showcase-details h2 {
+    font-size: var(--text-heading);
+  }
+
+  .showcase-topics {
+    color: var(--text-muted);
+    font: 0.875rem var(--font-mono);
+  }
+
+  .showcase-details a {
+    justify-self: start;
+    margin-block-start: 4px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .showcase-page { padding-block: 32px 48px; }
+  }
+}

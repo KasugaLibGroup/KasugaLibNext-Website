@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SHOWCASE } from "../src/data/showcase.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(__dirname, "..");
@@ -36,6 +37,8 @@ writeRouteShell("/en/modules", {
   lang: "en",
   title: "Modules & Ecosystem — KasugaLibNext"
 });
+writeRouteShell("/showcase", { lang: "zh-CN", title: SHOWCASE.zh.pageTitle });
+writeRouteShell("/en/showcase", { lang: "en", title: SHOWCASE.en.pageTitle });
 writeRouteShell("/docs", {
   lang: "zh-CN",
   title: "KasugaLibNext 文档"
@@ -57,4 +60,4 @@ for (const doc of navData.slugs) {
 }
 
 fs.writeFileSync(path.join(distDir, "404.html"), baseHtml, "utf-8");
-console.log(`Prerendered ${navData.slugs.length * 2 + 5} static SPA route shells + 404.html.`);
+console.log(`Prerendered ${navData.slugs.length * 2 + 7} static SPA route shells + 404.html.`);

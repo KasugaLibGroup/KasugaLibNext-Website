@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { SITE_META } from "../data/site-content.mjs";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -55,6 +56,7 @@ export function Footer({ lang }) {
           <div className="footer-col">
             <h2>{isZh ? "核心生态" : "Ecosystem"}</h2>
             <ul>
+              <li><Link to={isZh ? "/showcase" : "/en/showcase"}>{isZh ? "能力展示" : "Showcase"}</Link></li>
               <li>
                 <a href={modulesPath} onClick={(e) => onNav(e, modulesPath)}>
                   {isZh ? "18+ 模块架构" : "18+ Module Stack"}

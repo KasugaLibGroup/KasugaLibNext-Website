@@ -137,6 +137,13 @@ export function renderMarkdown(mdSource, { currentRelPath, lang = "zh", copyImag
   // Wrap tables cleanly for responsive horizontal scrolling
   md.renderer.rules.table_open = () => `<div class="table-wrap"><table>`;
   md.renderer.rules.table_close = () => `</table></div>`;
+  if (currentRelPath === "README.md") {
+    // The index table switches to a grid on small screens. Keep column semantics explicit.
+    md.renderer.rules.th_open = (tokens, idx, options, env, self) => {
+      tokens[idx].attrSet("scope", "col");
+      return self.renderToken(tokens, idx, options);
+    };
+  }
 
   const renderImage = md.renderer.rules.image;
   md.renderer.rules.image = (tokens, idx, options, env, self) => {

@@ -258,7 +258,7 @@ export function DocsPage({ lang, resolvedDark }) {
 
               <div
                 ref={proseRef}
-                className="docs-prose"
+                className={currentSlug === "README" ? "docs-prose docs-index" : "docs-prose"}
                 onClick={handleProseClick}
                 dangerouslySetInnerHTML={{ __html: doc.html }}
               />

@@ -292,10 +292,6 @@
     color: var(--error-text);
   }
 
-  .docs-prose img {
-    border-radius: var(--radius);
-  }
-
   .docs-breadcrumbs {
     display: flex;
     flex-wrap: wrap;
@@ -322,8 +318,7 @@
   }
 
   .docs-prose img {
-    display: block;
-    max-inline-size: 100%;
+    border-radius: var(--radius);
     block-size: auto;
   }
 
@@ -445,6 +440,35 @@
 
   .docs-prose tbody tr:last-child td {
     border-block-end: 0;
+  }
+
+  .docs-index td:first-child a { white-space: nowrap; }
+
+  /* Keep the guide link and audience together above the summary on narrow screens. */
+  @media (max-width: 639px) {
+    .docs-index .table-wrap { border-inline: 0; background: none; }
+    .docs-index table, .docs-index tbody { display: block; }
+    .docs-index thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .docs-index tbody tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 6px 12px;
+      padding-block: 16px;
+    }
+
+    .docs-index tr + tr { border-block-start: 1px solid var(--border-subtle); }
+    .docs-index td { padding: 0; border: 0; }
+    .docs-index td:first-child { font-weight: 600; }
+    .docs-index td:nth-child(2) { color: var(--text-muted); text-align: end; }
+    .docs-index td:last-child { grid-column: 1 / -1; }
   }
 
   /* Doc code block figure */

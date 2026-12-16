@@ -225,7 +225,7 @@ export function DocsDrawer({ navTree, currentSlug, lang, openTriggerRef, drawerO
       <div ref={scrollerRef} className="docs-drawer-scroller">
         <nav ref={sheetRef} className="docs-drawer-sheet" aria-label={isZh ? "文档侧边目录" : "Documentation sidebar"}>
           <div className="drawer-head">
-            <strong>{isZh ? "KasugaLibNext 文档" : "Documentation"}</strong>
+            <strong>{isZh ? "Lattice 文档" : "Documentation"}</strong>
             <button
               ref={closeBtnRef}
               type="button"

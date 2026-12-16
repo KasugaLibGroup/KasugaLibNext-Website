@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="206 -26 220 220">
+  <title>Lattice</title>
+  <rect x="206" y="-26" width="220" height="220" rx="40" fill="#174fff"/>
+  <path fill="white" d="M234 42H254V9H283V42H335V9H364V42H398V66H364V116Q364 132 380 132H398V158H376Q335 158 335 118V66H283V116Q283 132 299 132H316V158H295Q254 158 254 118V66H234Z"/>
+</svg>

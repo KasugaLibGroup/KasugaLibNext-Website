@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KasugaLibNext Shared Components
+   Lattice Shared Components
    Header / Navbar, Native Modal Dialog, Popovers, Tabs, Buttons, Code Cards
    ========================================================================== */
 
@@ -13,8 +13,7 @@
     min-block-size: var(--header-height);
     display: flex;
     align-items: center;
-    background-color: var(--bg-canvas);
-    background-color: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
+    background-color: var(--bg-elevated);
     border-block-end: 1px solid var(--border-subtle);
   }
 
@@ -42,18 +41,18 @@
     transition: none;
   }
 
-  .site-wordmark {
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
+  .site-wordmark { display: flex; align-items: center; min-block-size: 44px; }
+
+  .wordmark {
+    display: block;
+    inline-size: 104px;
+    block-size: auto;
   }
 
-  @media (min-width: 640px) {
-    .site-wordmark {
-      font-size: 1.1rem;
-    }
+  :root[data-theme="dark"] .wordmark { filter: invert(1); }
+
+  @media (max-width: 639px) {
+    .site-wordmark .wordmark { inline-size: 86px; }
   }
 
   .site-nav {
@@ -143,10 +142,21 @@
   }
 
   .site-menu a[aria-current] {
-    color: var(--text-primary);
+    color: var(--link-text);
     background-color: var(--bg-muted);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+  }
+
+  .site-header.is-wide .site-menu a[aria-current] {
+    background: transparent;
+  }
+
+  .site-header.is-wide .site-menu a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.78rem;
+    inset-block-end: calc(50% - var(--header-height) / 2);
+    block-size: 3px;
+    background: var(--brand);
   }
 
   .site-header.is-wide .menu-button {

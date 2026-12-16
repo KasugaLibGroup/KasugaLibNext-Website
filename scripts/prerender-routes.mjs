@@ -17,7 +17,10 @@ function escapeAttr(str) {
 }
 
 function writeRouteShell(routePath, { lang, title }) {
-  const html = baseHtml
+  const shell = lang === "en"
+    ? baseHtml.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Build Minecraft 1.21.1 mods with Lattice for NeoForge. Explore the documentation, watch rendering demos and configure Gradle.">')
+    : baseHtml;
+  const html = shell
     .replace(/<html lang="[^"]*">/, `<html lang="${escapeAttr(lang)}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(title)}</title>`);
   const targetDir = path.join(distDir, routePath.replace(/^\/+/, ""));
@@ -27,35 +30,35 @@ function writeRouteShell(routePath, { lang, title }) {
 
 writeRouteShell("/en", {
   lang: "en",
-  title: "KasugaLibNext | Modding library for Minecraft 1.21.1 NeoForge"
+  title: "Lattice | Modding library for Minecraft 1.21.1 NeoForge"
 });
 writeRouteShell("/modules", {
   lang: "zh-CN",
-  title: "模块生态 — KasugaLibNext"
+  title: "模块生态 — Lattice"
 });
 writeRouteShell("/en/modules", {
   lang: "en",
-  title: "Modules & Ecosystem — KasugaLibNext"
+  title: "Modules & Ecosystem — Lattice"
 });
 writeRouteShell("/showcase", { lang: "zh-CN", title: SHOWCASE.zh.pageTitle });
 writeRouteShell("/en/showcase", { lang: "en", title: SHOWCASE.en.pageTitle });
 writeRouteShell("/docs", {
   lang: "zh-CN",
-  title: "KasugaLibNext 文档"
+  title: "Lattice 文档"
 });
 writeRouteShell("/en/docs", {
   lang: "en",
-  title: "KasugaLibNext Documentation"
+  title: "Lattice Documentation"
 });
 
 for (const doc of navData.slugs) {
   writeRouteShell(`/docs/${doc.slug}`, {
     lang: "zh-CN",
-    title: `${doc.titleZh} — KasugaLibNext 文档`
+    title: doc.slug === "README" ? doc.titleZh : `${doc.titleZh} — Lattice 文档`
   });
   writeRouteShell(`/en/docs/${doc.slug}`, {
     lang: "en",
-    title: `${doc.titleEn} — KasugaLibNext Documentation`
+    title: doc.slug === "README" ? doc.titleEn : `${doc.titleEn} — Lattice Documentation`
   });
 }
 

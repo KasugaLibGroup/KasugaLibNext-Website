@@ -19,7 +19,7 @@ export function Footer({ lang }) {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col">
-            <h2>KasugaLibNext</h2>
+            <h2><img className="wordmark" src="/lattice.svg" alt="Lattice" width="104" height="24" /></h2>
             <p>
               {isZh
                 ? `面向 Minecraft ${SITE_META.mcVersion} / NeoForge ${SITE_META.neoVersion}（Java ${SITE_META.javaVersion}）的模块化渲染、骨骼物理、数据驱动与 Create 集成基础库。`
@@ -85,13 +85,16 @@ export function Footer({ lang }) {
             <ul>
               <li>
                 <a href={SITE_META.repoUrl} target="_blank" rel="noopener noreferrer">
-                  KasugaLibNext on GitHub ↗
+                  Lattice on GitHub ↗
                 </a>
               </li>
               <li>
                 <a href={SITE_META.docsRepoUrl} target="_blank" rel="noopener noreferrer">
                   {isZh ? "GitHub 上的文档 ↗" : "Documentation on GitHub ↗"}
                 </a>
+              </li>
+              <li>
+                <Link to={`${docsBase}/meta/migration`}>{isZh ? "迁移到 Lattice" : "Migrate to Lattice"}</Link>
               </li>
               <li>
                 <a href={`${docsBase}/meta/compatibility`} onClick={(e) => onNav(e, `${docsBase}/meta/compatibility`)}>
@@ -110,8 +113,8 @@ export function Footer({ lang }) {
         <div className="footer-bottom">
           <span>
             {isZh
-              ? "KasugaLibGroup。核心模组保留所有权利。Box3D JNI 使用 LGPL-3.0-or-later，内嵌的 Box3D 和 Caliko 使用 MIT。"
-              : "KasugaLibGroup. The core mod is All Rights Reserved. Box3D JNI uses LGPL-3.0-or-later, and the bundled Box3D and Caliko use MIT."}
+              ? "Lattice 与 JNI 桥接代码采用 MIT 许可。Box3D 和 Caliko 各自保留独立的 MIT 许可。"
+              : "Lattice and its JNI bridge use the MIT License. Box3D and Caliko retain their own MIT licenses."}
           </span>
         </div>
       </div>

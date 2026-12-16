@@ -1,4 +1,4 @@
-// Compiles all bilingual KasugaLibNext/doc Markdown pages + Mermaid diagrams
+// Compiles bilingual Lattice Markdown pages + Mermaid diagrams
 // into chunked JSON payloads for the React SPA and search index.
 
 import fs from "node:fs";
@@ -13,7 +13,7 @@ const docRoot = path.resolve(process.argv[2] ?? path.join(websiteRoot, "../Kasug
 const mkdocsPath = path.resolve(process.argv[3] ?? path.join(websiteRoot, "../KasugaLib-Documentation/mkdocs.yml"));
 
 if (!fs.existsSync(path.join(docRoot, "README.md"))) {
-  throw new Error(`No KasugaLibNext documentation found in ${docRoot}. Pass the path to its doc directory.`);
+  throw new Error(`No Lattice documentation found in ${docRoot}. Pass the path to its doc directory.`);
 }
 
 const generatedDir = path.join(websiteRoot, "src", "generated");
@@ -26,6 +26,17 @@ fs.mkdirSync(path.join(publicDocsDir, "zh"), { recursive: true });
 fs.mkdirSync(path.join(publicDocsDir, "en"), { recursive: true });
 
 const navTree = loadNavTree(mkdocsPath, docRoot);
+// The external MkDocs navigation still uses earlier names in a few labels.
+// Keep repository paths, URL slugs and the translated page contents intact.
+function updateTitles(nodes) {
+  for (const node of nodes) {
+    for (const field of ["titleZh", "titleEn"]) {
+      node[field] = node[field].replace(/^Kasuga(?:Lib(?:Next)?)?(?=\s|$)/, "Lattice");
+    }
+    if (node.children) updateTitles(node.children);
+  }
+}
+updateTitles(navTree);
 const flatPages = flattenNav(navTree);
 
 // Collect any extra public doc pages not explicitly listed in navTree
@@ -78,6 +89,17 @@ function mapTreeSlugs(nodes) {
   });
 }
 
+// Only publish referenced illustrations, never a copy of the entire source directory.
+function copyImage(relative) {
+  if (relative.startsWith("../") || !/\.(?:jpe?g|png|webp|gif|svg)$/i.test(relative)) {
+    throw new Error(`Invalid documentation image: ${relative}`);
+  }
+  const target = path.join(publicDocsDir, "assets", relative);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(docRoot, relative), target);
+  return `/docs-data/assets/${relative}`;
+}
+
 const searchIndex = { zh: [], en: [] };
 
 for (const lang of ["zh", "en"]) {
@@ -86,13 +108,17 @@ for (const lang of ["zh", "en"]) {
     const slug = mdPathToSlug(entry.mdPath);
     const enCandidate = entry.mdPath.slice(0, -3) + ".en.md";
     const sourceFile = lang === "en" && fs.existsSync(path.join(docRoot, enCandidate)) ? enCandidate : entry.mdPath;
-    const rawMd = fs.readFileSync(path.join(docRoot, sourceFile), "utf-8");
+    // The brand changed, but the companion repositories kept their GitHub names.
+    const rawMd = fs.readFileSync(path.join(docRoot, sourceFile), "utf-8")
+      .replaceAll("github.com/KasugaLibGroup/Lattice-BlockBenchPlugin", "github.com/KasugaLibGroup/KasugaLib-BlockBenchPlugin")
+      .replaceAll("Lattice-Documentation", "KasugaLib-Documentation");
 
-    const parsed = renderMarkdown(rawMd, { currentRelPath: entry.mdPath, lang });
+    const parsed = renderMarkdown(rawMd, { currentRelPath: entry.mdPath, lang, copyImage });
     const navIdx = flatPages.findIndex((p) => p.mdPath === entry.mdPath);
     const prev = navIdx > 0 ? flatPages[navIdx - 1] : null;
     const next = navIdx >= 0 && navIdx < flatPages.length - 1 ? flatPages[navIdx + 1] : null;
     const displayTitle = parsed.title || (lang === "zh" ? entry.titleZh : entry.titleEn);
+    if (entry.unlisted) entry[lang === "zh" ? "titleZh" : "titleEn"] = displayTitle;
 
     const payload = {
       slug,

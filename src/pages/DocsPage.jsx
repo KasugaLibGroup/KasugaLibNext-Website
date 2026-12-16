@@ -40,13 +40,13 @@ export function DocsPage({ lang, resolvedDark }) {
       .then((data) => {
         if (!cancelled) {
           setDocumentResult({ key: documentKey, data });
-          document.title = `${data.title} — KasugaLibNext Docs`;
+          document.title = currentSlug === "README" ? data.title : `${data.title} — ${isZh ? "Lattice 文档" : "Lattice Documentation"}`;
         }
       })
       .catch(() => {
         if (!cancelled) {
           setDocumentResult({ key: documentKey, error: true });
-          document.title = isZh ? "文档未找到 — KasugaLibNext" : "Document Not Found — KasugaLibNext";
+          document.title = isZh ? "文档未找到 — Lattice" : "Document Not Found — Lattice";
         }
       });
     return () => {

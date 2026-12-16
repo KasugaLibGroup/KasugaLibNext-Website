@@ -38,9 +38,9 @@ export function ModStarter({ lang }) {
     const usesWorldLights = features.has("world-lights");
     const usesJavet = features.has("javet");
 
-    const subs = [`        substitute module('lib.kasuga:kasuga_lib') using project(':modules:library')`];
-    if (usesDi) subs.push(`        substitute module('lib.kasuga:inject') using project(':modules:inject')`);
-    if (usesShaderGraal) subs.push(`        substitute module('lib.kasuga:shader-graal') using project(':modules:shader-graal')`);
+    const subs = [`        substitute module('cn.kycraft.lattice:lattice') using project(':modules:library')`];
+    if (usesDi) subs.push(`        substitute module('cn.kycraft.lattice:inject') using project(':modules:inject')`);
+    if (usesShaderGraal) subs.push(`        substitute module('cn.kycraft.lattice:shader-graal') using project(':modules:shader-graal')`);
 
     const settingsText =
       buildMode === "composite"
@@ -51,7 +51,7 @@ export function ModStarter({ lang }) {
     if (usesDi) {
       extraDeps.push(
         `\n    // Micronaut 4.9.10 DI (optional, for @Context / @BeanOnlyIn / @Configurable)`,
-        `    implementation('lib.kasuga:inject:1.0.0') { transitive = false }`,
+        `    implementation('cn.kycraft.lattice:inject:1.0.0') { transitive = false }`,
         `    implementation('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
         `    additionalRuntimeClasspath('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
         `    additionalRuntimeClasspath('io.micronaut:micronaut-aop:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
@@ -59,14 +59,14 @@ export function ModStarter({ lang }) {
       );
     }
     if (usesShaderGraal) {
-      extraDeps.push(`\n    // GraalJS Shader DSL frontend (optional)`, `    implementation 'lib.kasuga:shader-graal:1.0.0'`);
+      extraDeps.push(`\n    // GraalJS Shader DSL frontend (optional)`, `    implementation 'cn.kycraft.lattice:shader-graal:1.0.0'`);
     }
     if (usesJavet) {
-      extraDeps.push(`\n    // Optional companion mod at runtime: kasuga_lib_javet (:external:slp:javet)`);
+      extraDeps.push(`\n    // Optional companion mod at runtime: lattice_javet (:external:slp:javet)`);
     }
 
     const repoNote = buildMode === "local" ? `    mavenLocal()\n` : "";
-    const buildText = `plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.107'\n}\n\nversion = '1.0.0'\ngroup = '${groupId}'\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\n\nrepositories {\n${repoNote}    mavenCentral()\n    maven { url = 'https://maven.createmod.net' }\n    maven { url = 'https://maven.ithundxr.dev/snapshots' }\n}\n\ndependencies {\n    implementation('lib.kasuga:kasuga_lib:1.0.0') {\n        attributes {\n            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.SHADOWED))\n        }\n        transitive = false\n    }\n\n    // Create 6 companion runtime (required by kasuga-library-all mixins)\n    implementation('com.simibubi.create:create-1.21.1:6.0.11-346') { transitive = false }\n    implementation('net.createmod.ponder:ponder-neoforge:1.0.92+mc1.21.1')\n    compileOnly('dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.7')\n    runtimeOnly('dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.7')\n    implementation('com.tterrag.registrate:Registrate:MC1.21-1.3.0+67')${extraDeps.join("\n")}\n}`;
+    const buildText = `plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.107'\n}\n\nversion = '1.0.0'\ngroup = '${groupId}'\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\n\nrepositories {\n${repoNote}    mavenCentral()\n    maven { url = 'https://maven.createmod.net' }\n    maven { url = 'https://maven.ithundxr.dev/snapshots' }\n}\n\ndependencies {\n    implementation('cn.kycraft.lattice:lattice:1.0.0') {\n        attributes {\n            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.SHADOWED))\n        }\n        transitive = false\n    }\n\n    // Create 6 companion runtime (required by lattice-library-all mixins)\n    implementation('com.simibubi.create:create-1.21.1:6.0.11-346') { transitive = false }\n    implementation('net.createmod.ponder:ponder-neoforge:1.0.92+mc1.21.1')\n    compileOnly('dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.7')\n    runtimeOnly('dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.7')\n    implementation('com.tterrag.registrate:Registrate:MC1.21-1.3.0+67')${extraDeps.join("\n")}\n}`;
 
     const className =
       modId
@@ -76,19 +76,19 @@ export function ModStarter({ lang }) {
         .join("") + "Mod";
 
     const imports = [
-      `import lib.kasuga.KasugaLibRegistry;`,
-      `import lib.kasuga.registration.Registry;`,
-      `import lib.kasuga.registration.minecraft.block.BlockReg;`,
-      `import lib.kasuga.registration.minecraft.item.ItemReg;`
+      `import cn.kycraft.lattice.LatticeRegistry;`,
+      `import cn.kycraft.lattice.registration.Registry;`,
+      `import cn.kycraft.lattice.registration.minecraft.block.BlockReg;`,
+      `import cn.kycraft.lattice.registration.minecraft.item.ItemReg;`
     ];
     if (usesDi) {
-      imports.push(`import io.micronaut.context.ApplicationContext;`, `import lib.kasuga.inject.ModApplicationContext;`);
+      imports.push(`import io.micronaut.context.ApplicationContext;`, `import cn.kycraft.lattice.inject.ModApplicationContext;`);
     }
     if (usesWorldLights) {
-      imports.push(`import lib.kasuga.rendering.effect.builtin.light.WorldLights;`, `import lib.kasuga.rendering.lighting.LightSource;`);
+      imports.push(`import cn.kycraft.lattice.rendering.effect.builtin.light.WorldLights;`, `import cn.kycraft.lattice.rendering.lighting.LightSource;`);
     }
     if (usesCreate) {
-      imports.push(`import lib.kasuga.create.registration.bogey.BogeySizeReg;`);
+      imports.push(`import cn.kycraft.lattice.create.registration.bogey.BogeySizeReg;`);
     }
     imports.push(
       `import net.minecraft.world.item.Item;`,
@@ -102,7 +102,7 @@ export function ModStarter({ lang }) {
 
     const fields = [
       `    public static final String MODID = "${modId}";`,
-      `    public static final Registry REGISTRY = KasugaLibRegistry.getRegistryOf(MODID);`
+      `    public static final Registry REGISTRY = LatticeRegistry.getRegistryOf(MODID);`
     ];
     if (usesDi) {
       fields.push(`    public static final ApplicationContext CONTEXT = ModApplicationContext.create(${className}.class);`);
@@ -120,7 +120,7 @@ export function ModStarter({ lang }) {
       : `        REGISTRY.register(modEventBus);\n        if (FMLEnvironment.dist == Dist.CLIENT) {\n            REGISTRY.registerClient(modEventBus);\n        }`;
 
     const hints = [];
-    if (usesDataDriven) hints.push(`    // Data-Driven v2 manifest: data/${modId}/kasuga_lib/data_driven/content.json`);
+    if (usesDataDriven) hints.push(`    // Data-Driven v2 manifest: data/${modId}/lattice/data_driven/content.json`);
     if (usesWorldLights) {
       hints.push(
         `    // Client WorldLight example: WorldLights.spawn(level, LightSource.point(0, 65, 0).temperature(2700).intensity(30).range(14).build());`
@@ -146,7 +146,7 @@ export function ModStarter({ lang }) {
     { id: "shader-graal", name: "GraalJS 24.1.2", desc: isZh ? "用 JavaScript 写着色器。" : "Write shaders in JavaScript." },
     { id: "data-driven", name: "Data-Driven v2", desc: isZh ? "用 JSON 配置模组内容。" : "Define mod content in JSON." },
     { id: "create", name: "Create 6", desc: isZh ? "注册轨道和转向架。" : "Register tracks and bogeys." },
-    { id: "javet", name: "Javet V8", desc: isZh ? "通过 kasuga_lib_javet 运行 JavaScript。" : "Run JavaScript with kasuga_lib_javet." }
+    { id: "javet", name: "Javet V8", desc: isZh ? "通过 lattice_javet 运行 JavaScript。" : "Run JavaScript with lattice_javet." }
   ];
 
   return (
@@ -177,7 +177,7 @@ export function ModStarter({ lang }) {
         </div>
 
         <div>
-          <div className="starter-group-title">{isZh ? "怎么接入 KasugaLibNext" : "How to add KasugaLibNext"}</div>
+          <div className="starter-group-title">{isZh ? "怎么接入 Lattice" : "How to add Lattice"}</div>
           <div className="starter-radio-row">
             <label className="starter-chip-label">
               <input

@@ -246,7 +246,7 @@ export function SearchDialog({ lang, isOpen, onClose }) {
       <div className="search-dialog-inner">
         <div className="search-dialog-head">
           <h1 id="search-dialog-title" className="visually-hidden">
-            {isZh ? "搜索 KasugaLibNext 文档" : "Search KasugaLibNext Documentation"}
+            {isZh ? "搜索 Lattice 文档" : "Search Lattice Documentation"}
           </h1>
           <search>
             <label htmlFor="search-input" className="visually-hidden">

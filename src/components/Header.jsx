@@ -189,7 +189,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     >
       <div ref={innerRef} className="header-inner">
         <a className="site-wordmark" href={homePath} onClick={(e) => handleLinkClick(e, homePath)}>
-          KasugaLibNext
+          <img className="wordmark" src="/lattice.svg" alt="Lattice" width="104" height="24" />
         </a>
 
         <nav className="site-nav" aria-label={isZh ? "主导航" : "Primary"}>

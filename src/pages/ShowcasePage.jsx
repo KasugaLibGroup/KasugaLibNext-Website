@@ -14,12 +14,12 @@ export function ShowcasePage({ lang }) {
 
   return (
     <section className="showcase-page container" aria-labelledby="showcase-heading">
-      <header className="showcase-heading">
+      <header className="page-heading">
         <h1 id="showcase-heading">{copy.title}</h1>
         <p>{copy.description}</p>
       </header>
       <div className="showcase-grid">
-        {SHOWCASE_DEMOS.map((demo) => {
+        {SHOWCASE_DEMOS.map((demo, index) => {
           const { id, guide, width, height } = demo;
           const { title, description, link, topics } = demo[lang];
           return (
@@ -36,10 +36,10 @@ export function ShowcasePage({ lang }) {
                 aria-describedby={id + "-description"}
               />
               <div className="showcase-details">
-                <p className="showcase-topics">{topics}</p>
+                <p className="showcase-topics"><span>{String(index + 1).padStart(2, "0")}</span>{topics}</p>
                 <h2 id={id}>{title}</h2>
                 <p id={id + "-description"} className="showcase-description">{description}</p>
-                <Link to={docsBase + "/" + guide}>{link}</Link>
+                <Link to={docsBase + "/" + guide}>{link} →</Link>
               </div>
             </article>
           );

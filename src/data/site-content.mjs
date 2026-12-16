@@ -1,4 +1,4 @@
-// Verified bilingual content & metadata for KasugaLibNext React website
+// Verified bilingual content & metadata for Lattice React website
 
 export const SITE_META = {
   repoUrl: "https://github.com/KasugaLibGroup/KasugaLibNext",
@@ -16,7 +16,7 @@ export const HERO_CODE_TABS = [
     label: { zh: "Registry DSL", en: "Registry DSL" },
     lang: "java",
     filename: "ExampleMod.java — modules/core",
-    code: `public static final Registry REGISTRY = KasugaLibRegistry.getRegistryOf(MODID);
+    code: `public static final Registry REGISTRY = LatticeRegistry.getRegistryOf(MODID);
 
 public static final CreativeTabReg TAB = new CreativeTabReg("main_tab")
         .title(Component.translatable("itemGroup.examplemod.main_tab"))
@@ -71,7 +71,7 @@ Shader.fullscreen("showcase:prism_scan", s => {
     id: "datadriven",
     label: { zh: "Data-Driven v2", en: "Data-Driven v2" },
     lang: "json",
-    filename: "data/<modid>/kasuga_lib_content/fsm_blocks.json",
+    filename: "data/<modid>/lattice_content/fsm_blocks.json",
     code: `{
   "blocks": [
     {
@@ -314,8 +314,8 @@ export const MODULES_CATALOG = [
     coord: ":modules:library",
     categories: ["core"],
     side: "COMMON + CLIENT",
-    zh: "聚合分发入口，将核心、注入、数据驱动、模型、渲染、Create 与脚本打包为单一 kasuga-library-*-all.jar。",
-    en: "Unified distribution bundle packaging core, inject, data-driven, modelling, rendering, Create, and scripting into kasuga-library-*-all.jar.",
+    zh: "聚合分发入口，将核心、注入、数据驱动、模型、渲染、Create 与脚本打包为单一 lattice-library-*-all.jar。",
+    en: "Unified distribution bundle packaging core, inject, data-driven, modelling, rendering, Create, and scripting into lattice-library-*-all.jar.",
     docSlug: "reference/library-packaging"
   },
   {
@@ -426,8 +426,8 @@ export const MODULES_CATALOG = [
     coord: ":modules:gradle-plugin",
     categories: ["tooling"],
     side: "GRADLE BUILD",
-    zh: "提供 builder.kasuga.monorepo / generator / resource-compiler / shader 四大构建插件与 Shadow 转换器。",
-    en: "Provides builder.kasuga.monorepo, generator, resource-compiler, and shader Gradle plugins plus Micronaut Shadow transformer.",
+    zh: "提供 builder.lattice.monorepo / generator / resource-compiler / shader 四大构建插件与 Shadow 转换器。",
+    en: "Provides builder.lattice.monorepo, generator, resource-compiler, and shader Gradle plugins plus Micronaut Shadow transformer.",
     docSlug: "reference/gradle-and-codegen"
   },
   {
@@ -442,8 +442,8 @@ export const MODULES_CATALOG = [
     coord: ":external:slp:javet",
     categories: ["data", "ecosystem"],
     side: "OPT MOD",
-    zh: "独立伴生模组 kasuga_lib_javet：接入 Javet 5.0.1 V8 JavaScript 引擎与按平台自动下载器。",
-    en: "Optional companion mod kasuga_lib_javet wiring Javet 5.0.1 V8 runtime with platform native library downloader.",
+    zh: "独立伴生模组 lattice_javet：接入 Javet 5.0.1 V8 JavaScript 引擎与按平台自动下载器。",
+    en: "Optional companion mod lattice_javet wiring Javet 5.0.1 V8 runtime with platform native library downloader.",
     docSlug: "reference/scripting"
   },
   {

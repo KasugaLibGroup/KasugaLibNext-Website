@@ -1,9 +1,9 @@
 {
-  "name": "kasugalibnext-website",
+  "name": "lattice-website",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Modern animated React introduction website and bilingual documentation hub for KasugaLibNext.",
+  "description": "Modern animated React introduction website and bilingual documentation hub for Lattice.",
   "scripts": {
     "sync-docs": "node scripts/sync-docs.mjs",
     "dev": "vite",

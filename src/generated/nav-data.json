@@ -11,8 +11,8 @@
     {
       "type": "page",
       "slug": "README",
-      "titleZh": "KasugaLibNext 文档",
-      "titleEn": "KasugaLibNext Documentation"
+      "titleZh": "Lattice 文档",
+      "titleEn": "Lattice Documentation"
     },
     {
       "type": "group",
@@ -311,8 +311,8 @@
             {
               "type": "page",
               "slug": "reference/effect-rendering",
-              "titleZh": "Kasuga 自定义渲染规范",
-              "titleEn": "Kasuga Custom Rendering Specification"
+              "titleZh": "Lattice 自定义渲染规范",
+              "titleEn": "Lattice Custom Rendering Specification"
             },
             {
               "type": "page",
@@ -371,8 +371,8 @@
             {
               "type": "page",
               "slug": "reference/pbr",
-              "titleZh": "KasugaLib PMX → PBR 转换",
-              "titleEn": "KasugaLib PMX → PBR Conversion"
+              "titleZh": "Lattice PMX → PBR 转换",
+              "titleEn": "Lattice PMX → PBR Conversion"
             },
             {
               "type": "page",
@@ -592,8 +592,8 @@
         },
         {
           "type": "group",
-          "titleZh": "KasugaLib 数据驱动系统",
-          "titleEn": "KasugaLib Data-Driven System",
+          "titleZh": "Lattice 数据驱动系统",
+          "titleEn": "Lattice Data-Driven System",
           "indexSlug": "explanation/data-driven/README",
           "children": [
             {
@@ -830,8 +830,8 @@
   "slugs": [
     {
       "slug": "README",
-      "titleZh": "KasugaLibNext 文档",
-      "titleEn": "KasugaLibNext Documentation",
+      "titleZh": "Lattice 文档",
+      "titleEn": "Lattice Documentation",
       "unlisted": false
     },
     {
@@ -1088,8 +1088,8 @@
     },
     {
       "slug": "reference/effect-rendering",
-      "titleZh": "Kasuga 自定义渲染规范",
-      "titleEn": "Kasuga Custom Rendering Specification",
+      "titleZh": "Lattice 自定义渲染规范",
+      "titleEn": "Lattice Custom Rendering Specification",
       "unlisted": false
     },
     {
@@ -1148,8 +1148,8 @@
     },
     {
       "slug": "reference/pbr",
-      "titleZh": "KasugaLib PMX → PBR 转换",
-      "titleEn": "KasugaLib PMX → PBR Conversion",
+      "titleZh": "Lattice PMX → PBR 转换",
+      "titleEn": "Lattice PMX → PBR Conversion",
       "unlisted": false
     },
     {
@@ -1340,8 +1340,8 @@
     },
     {
       "slug": "explanation/data-driven/README",
-      "titleZh": "KasugaLib 数据驱动系统",
-      "titleEn": "KasugaLib Data-Driven System",
+      "titleZh": "Lattice 数据驱动系统",
+      "titleEn": "Lattice Data-Driven System",
       "unlisted": false
     },
     {
@@ -1561,15 +1561,45 @@
       "unlisted": false
     },
     {
+      "slug": "explanation/testkit",
+      "titleZh": "Testkit：两种执行形态、线程桥与多人屏障",
+      "titleEn": "Testkit: two execution shapes, the thread bridge, and multiplayer barriers",
+      "unlisted": true
+    },
+    {
+      "slug": "guides/film-capture",
+      "titleZh": "影片录制（官网演示）",
+      "titleEn": "Film capture (website cinematics)",
+      "unlisted": true
+    },
+    {
+      "slug": "guides/testkit",
+      "titleZh": "Testkit 游戏内测试",
+      "titleEn": "Testkit in-game tests",
+      "unlisted": true
+    },
+    {
       "slug": "json-resource-bindings",
-      "titleZh": "json-resource-bindings.md",
-      "titleEn": "json-resource-bindings.md",
+      "titleZh": "JSON resource bindings",
+      "titleEn": "JSON Resource Bindings",
+      "unlisted": true
+    },
+    {
+      "slug": "reference/game-scripting",
+      "titleZh": "游戏脚本 API",
+      "titleEn": "游戏脚本 API",
       "unlisted": true
     },
     {
       "slug": "reference/minecraft-model-dimensions-design",
-      "titleZh": "reference/minecraft-model-dimensions-design.md",
-      "titleEn": "reference/minecraft-model-dimensions-design.md",
+      "titleZh": "3D 模型方块尺寸接口设计",
+      "titleEn": "3D Model Block Dimensions Interface Design",
+      "unlisted": true
+    },
+    {
+      "slug": "reference/testkit",
+      "titleZh": "Testkit 游戏内测试 API",
+      "titleEn": "Testkit In-Game Test API",
       "unlisted": true
     }
   ]

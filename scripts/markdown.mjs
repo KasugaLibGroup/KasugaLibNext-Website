@@ -1,6 +1,7 @@
 // Off-the-shelf Markdown compilation powered by markdown-it, markdown-it-anchor,
 // markdown-it-task-lists, and highlight.js, with Mermaid blocks preserved for official mermaid runtime.
 
+import path from "node:path";
 import MarkdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import markdownItTaskLists from "markdown-it-task-lists";
@@ -64,6 +65,11 @@ function resolveDocLink(href, currentRelPath, lang) {
     return `#${hashPart || ""}`;
   }
 
+  if (pathPart.endsWith(".json") && !pathPart.startsWith("../")) {
+    const file = path.posix.join("doc", path.posix.dirname(currentRelPath), pathPart);
+    return `https://github.com/KasugaLibGroup/KasugaLibNext/blob/master/${file}${hashPart ? "#" + hashPart : ""}`;
+  }
+
   if (
     pathPart.includes("../../examples/") ||
     pathPart.includes("../../../modules/") ||
@@ -103,7 +109,7 @@ function resolveDocLink(href, currentRelPath, lang) {
   return `${routePrefix}${resolved}${hashSuffix}`;
 }
 
-export function renderMarkdown(mdSource, { currentRelPath, lang = "zh" } = {}) {
+export function renderMarkdown(mdSource, { currentRelPath, lang = "zh", copyImage } = {}) {
   const toc = [];
   let pageTitle = "";
   const copyLabel = lang === "zh" ? "复制" : "Copy";
@@ -131,6 +137,17 @@ export function renderMarkdown(mdSource, { currentRelPath, lang = "zh" } = {}) {
   // Wrap tables cleanly for responsive horizontal scrolling
   md.renderer.rules.table_open = () => `<div class="table-wrap"><table>`;
   md.renderer.rules.table_close = () => `</table></div>`;
+
+  const renderImage = md.renderer.rules.image;
+  md.renderer.rules.image = (tokens, idx, options, env, self) => {
+    const image = tokens[idx];
+    const src = image.attrGet("src");
+    if (copyImage && src && !/^(?:[a-z]+:|\/|#)/i.test(src)) {
+      const relative = path.posix.join(path.posix.dirname(currentRelPath), src);
+      image.attrSet("src", copyImage(relative));
+    }
+    return renderImage(tokens, idx, options, env, self);
+  };
 
   // Rewrite cross-page links and external links
   const defaultLinkOpen =

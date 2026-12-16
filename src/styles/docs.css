@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KasugaLibNext Documentation Layout, Scrollspy, Swipeable Drawer & Prose
+   Lattice Documentation Layout, Scrollspy, Swipeable Drawer & Prose
    ========================================================================== */
 
 @property --drawer-backdrop {
@@ -321,7 +321,15 @@
     overflow-wrap: anywhere;
   }
 
+  .docs-prose img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
   .docs-prose > h1 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
     margin-block-end: 1.25rem;
     padding-block-end: 0.85rem;
     border-block-end: 1px solid var(--border-subtle);

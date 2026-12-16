@@ -14,8 +14,8 @@ export function HomePage({ lang }) {
 
   useEffect(() => {
     document.title = isZh
-      ? "KasugaLibNext | Minecraft 1.21.1 NeoForge 模组开发库"
-      : "KasugaLibNext | Modding library for Minecraft 1.21.1 NeoForge";
+      ? "Lattice | Minecraft 1.21.1 NeoForge 模组开发库"
+      : "Lattice | Modding library for Minecraft 1.21.1 NeoForge";
   }, [isZh]);
 
   const docsBase = isZh ? "/docs" : "/en/docs";
@@ -37,14 +37,14 @@ export function HomePage({ lang }) {
 
   const docsEntries = isZh
     ? [
-        { title: "入门", count: `${docStats.gettingStarted} 篇`, desc: "准备开发环境，用 Gradle 接入 KasugaLibNext，跑起来一个最小模组。", slug: "getting-started/README" },
+        { title: "入门", count: `${docStats.gettingStarted} 篇`, desc: "准备开发环境，用 Gradle 接入 Lattice，跑起来一个最小模组。", slug: "getting-started/README" },
         { title: "使用指南", count: `${docStats.guides} 篇`, desc: "跟着示例加光源、显示蓝图、接入 Proxy 或制作 Create 车厢。也可以试试 Nebula 4K60 演示。", slug: "guides/README" },
         { title: "API 参考", count: `${docStats.reference} 篇`, desc: "查注册、着色器、模型、物理、资源文件、脚本和 Create 的接口。", slug: "reference/README" },
         { title: "实现原理", count: `${docStats.explanation} 篇`, desc: "看游戏线程、动画和渲染怎么配合，以及 Proxy 如何接入模型。", slug: "explanation/README" },
         { title: "项目说明", count: `${docStats.meta} 篇`, desc: "查版本兼容性、许可证、已知限制、测试结果和 KuaYue 的接入方式。", slug: "meta/README" }
       ]
     : [
-        { title: "Getting started", count: `${docStats.gettingStarted} pages`, desc: "Set up your tools, add KasugaLibNext in Gradle, and run a minimal mod.", slug: "getting-started/README" },
+        { title: "Getting started", count: `${docStats.gettingStarted} pages`, desc: "Set up your tools, add Lattice in Gradle, and run a minimal mod.", slug: "getting-started/README" },
         { title: "Guides", count: `${docStats.guides} pages`, desc: "Add lights, display blueprints, use Proxy, or build a Create carriage. You can also try the Nebula 4K60 demo.", slug: "guides/README" },
         { title: "API reference", count: `${docStats.reference} pages`, desc: "Look up APIs for registration, shaders, models, physics, resources, scripts, and Create.", slug: "reference/README" },
         { title: "How it works", count: `${docStats.explanation} pages`, desc: "See how the game thread, animation, and rendering work together, and how Proxy connects models to the game.", slug: "explanation/README" },
@@ -62,34 +62,31 @@ export function HomePage({ lang }) {
       <section className="hero" aria-labelledby="hero-heading">
         <ShowcaseBackground lang={lang}>
           <div className="container hero-content">
-            <h1 id="hero-heading">KasugaLibNext</h1>
-
+            <h1 id="hero-heading">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/lattice.svg" width="690" height="160" />
+                <img src="/lattice-humanist-reveal.svg" width="718" height="188" alt="Lattice" fetchPriority="high" />
+              </picture>
+            </h1>
             <p className="hero-lead">
-              {isZh
-                ? "KasugaLibNext 是一个 Minecraft 1.21.1 NeoForge 模组开发库。你可以用它注册方块和物品、加载模型、做动画和光照，也可以给 Create 6 加轨道和转向架。需要哪部分，就用哪部分。"
-                : "KasugaLibNext is a modding library for Minecraft 1.21.1 with NeoForge. Use it to register blocks and items, load and animate models, add lighting, or build tracks and bogeys for Create 6. Pick the parts your mod needs."}
+              {isZh ? "为 Minecraft 1.21.1 打造的 NeoForge 模组开发库。" : "A modular library for Minecraft 1.21.1 on NeoForge."}
+              <span>{isZh ? "从方块注册到骨骼动画、实时光照与物理模拟。" : "Register blocks, animate models and bring scenes to life with real-time lighting and physics."}</span>
             </p>
-
             <div className="hero-cta-group">
               <a
                 className="btn btn-primary"
                 href={`${docsBase}/getting-started/minimal-example`}
                 onClick={(e) => onNavClick(e, `${docsBase}/getting-started/minimal-example`)}
               >
-                {isZh ? "快速开始" : "Get Started"}
+                {isZh ? "快速开始" : "Get started"}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
               </a>
-              <a
-                className="btn btn-secondary"
-                href={`${docsBase}/README`}
-                onClick={(e) => onNavClick(e, `${docsBase}/README`)}
-              >
-                {isZh ? `看文档（${docStats.total} 篇）` : `Read the docs (${docStats.total} pages)`}
+              <a className="btn btn-secondary" href={`${docsBase}/README`} onClick={(e) => onNavClick(e, `${docsBase}/README`)}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" /></svg>
+                {isZh ? "阅读文档" : "Read the docs"}
               </a>
-              <a className="btn btn-secondary" href="#starter">
-                {isZh ? "生成 Gradle 配置" : "Generate Gradle files"}
-              </a>
+              <a className="btn gradle-link" href="#starter">{isZh ? "配置 Gradle" : "Configure Gradle"} ↓</a>
             </div>
-
           </div>
         </ShowcaseBackground>
       </section>
@@ -118,7 +115,7 @@ export function HomePage({ lang }) {
           <h2 id="home-code-heading">{isZh ? "代码示例" : "Code examples"}</h2>
           <CodeTabs
             items={heroTabItems}
-            ariaLabel={isZh ? "KasugaLibNext 代码示例切换" : "KasugaLibNext code examples"}
+            ariaLabel={isZh ? "Lattice 代码示例切换" : "Lattice code examples"}
             isZh={isZh}
           />
         </section>
@@ -176,8 +173,8 @@ export function HomePage({ lang }) {
             <h2 id="starter-heading">{isZh ? "生成模组配置" : "Configure a mod"}</h2>
             <p className="section-sub">
               {isZh
-                ? "填好模组 ID，选一下怎么接入 KasugaLibNext，再勾选要用的功能。生成的 settings.gradle、build.gradle 和 Java 入口类会跟着更新。示例面向 Minecraft 1.21.1 和 NeoForge 21.1.268。"
-                : "Enter your mod ID, choose how to add KasugaLibNext, and pick the features you want. The settings.gradle, build.gradle, and Java entry point update as you go. The examples target Minecraft 1.21.1 and NeoForge 21.1.268."}
+                ? "填好模组 ID，选一下怎么接入 Lattice，再勾选要用的功能。生成的 settings.gradle、build.gradle 和 Java 入口类会跟着更新。示例面向 Minecraft 1.21.1 和 NeoForge 21.1.268。"
+                : "Enter your mod ID, choose how to add Lattice, and pick the features you want. The settings.gradle, build.gradle, and Java entry point update as you go. The examples target Minecraft 1.21.1 and NeoForge 21.1.268."}
             </p>
           </header>
 
@@ -191,8 +188,8 @@ export function HomePage({ lang }) {
             <h2 id="ecosystem-heading">{isZh ? "模块列表" : "Modules"}</h2>
             <p className="section-sub">
               {isZh
-                ? "发布时会把运行所需的模块打进同一个 kasuga-library-*-all.jar。只依赖 Java 的模块可以单独跑测试，省去启动游戏的步骤。"
-                : "The release packages the runtime modules into one kasuga-library-*-all.jar. Modules that only need Java can run their tests without starting Minecraft."}
+                ? "发布时会把运行所需的模块打进同一个 lattice-library-*-all.jar。只依赖 Java 的模块可以单独跑测试，省去启动游戏的步骤。"
+                : "The release packages the runtime modules into one lattice-library-*-all.jar. Modules that only need Java can run their tests without starting Minecraft."}
             </p>
           </header>
 
@@ -206,8 +203,8 @@ export function HomePage({ lang }) {
             <h2 id="evidence-heading">{isZh ? "测试结果和使用案例" : "Benchmarks and an example mod"}</h2>
             <p className="section-sub">
               {isZh
-                ? "下面是虚拟文件系统（VFS）、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 KasugaLibNext 仓库里。"
-                : "These results come from tests of the virtual file system (VFS), the model cache, and the Nebula demo. The test scripts and examples are in the KasugaLibNext repository."}
+                ? "下面是虚拟文件系统（VFS）、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 Lattice 仓库里。"
+                : "These results come from tests of the virtual file system (VFS), the model cache, and the Nebula demo. The test scripts and examples are in the Lattice repository."}
             </p>
           </header>
 
@@ -239,8 +236,8 @@ export function HomePage({ lang }) {
               </p>
               <blockquote className="consumer-quote">
                 {isZh
-                  ? '跨越是一个铁路模组。它用 Gradle 的 includeBuild("../KasugaLibNext") 直接从源码构建 KasugaLibNext。'
-                  : 'KuaYue is a railway mod. It uses Gradle’s includeBuild("../KasugaLibNext") to build the library from source.'}
+                  ? '铁路模组跨越通过 Gradle 复合构建，直接从源码接入 Lattice。'
+                  : 'The KuaYue railway mod uses a Gradle composite build to compile Lattice from source.'}
               </blockquote>
               <ul className="arch-inspector-list">
                 <li>{isZh ? "注册方块和网络消息，分别加载客户端和服务端组件。" : "Registers blocks and network messages and loads client and server components separately."}</li>
@@ -266,8 +263,8 @@ export function HomePage({ lang }) {
             </h2>
             <p className="section-sub">
               {isZh
-                ? "文档来自 KasugaLibNext/doc，有代码示例和流程图。按 ⌘K 可以搜索全文，也可以在同一篇文档里切换中英文。"
-                : "The docs come from KasugaLibNext/doc and include code examples and diagrams. Press ⌘K to search, or switch languages to open the same page in Chinese or English."}
+                ? "Lattice 文档包含代码示例和流程图。按 ⌘K 可以搜索全文，也可以在同一篇文档里切换中英文。"
+                : "The Lattice docs include code examples and diagrams. Press ⌘K to search, or switch languages to open the same page in Chinese or English."}
             </p>
           </header>
 

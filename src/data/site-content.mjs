@@ -99,52 +99,52 @@ export const PILLARS = {
       body: "用 RegistryGroup 把注册项放在一起，方块、流体和网络消息就能共用命名和注册规则。客户端和服务端的代码各自加载，不会互相干扰，不需要自己写加载判断。",
       modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
-      linkText: "阅读注册参考",
+      linkText: "文档",
       icon: "tree"
     },
     {
       id: "rendering",
       title: "写着色器和加光源",
-      body: "用 Java 或 GraalJS 写着色器，编译时检查类型并生成 GLSL 150。可以在场景里放点光源、面光源和体积光，也可以用现成的后处理、体积云和半透明合成。重复的模型可以合在一起画。",
+      body: "用 Java 写着色器，编译时检查类型。场景里可以放点光源、面光源和体积光，支持后处理、体积云和半透明合成。",
       modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
       docSlug: "reference/effect-rendering",
-      linkText: "探索渲染管线",
+      linkText: "文档",
       icon: "prism"
     },
     {
       id: "modelling",
       title: "加载模型和做动画",
-      body: "支持 .bbmodel、.gltf/.glb、.mmd.zip（PMX）、.obj、.geo.json 和 Minecraft Java 版模型。用状态机切换动作，用 Caliko 根据目标位置计算骨骼姿势，也可以用 C17 版 Box3D 模拟布娃娃。",
+      body: "支持六种格式：.bbmodel、.gltf、.mmd（PMX）、.obj、.geo.json 和 Minecraft 原版。用状态机切换动作，支持 IK 解算和布娃娃物理。",
       modules: ":modules:modelling, :modules:render-core",
       docSlug: "reference/modelling/README",
-      linkText: "查看模型与物理",
+      linkText: "文档",
       icon: "cube"
     },
     {
       id: "datadriven",
       title: "用 JSON 配置内容",
-      body: "Data-Driven v2 会先检查 JSON，再按 on_register 和 on_reload 区分启动注册与热重载。形状可以用简单几何体组合。虚拟文件系统支持成组写入和回滚，脚本可以异步提交。",
+      body: "内容用 JSON 定义，游戏运行时可以 /reload 重新加载，不需要重启。支持形状组合、批量文件写入和脚本异步提交。",
       modules: ":modules:data-driven, :modules:scripting, :modules:formula",
       docSlug: "reference/data-driven/README",
-      linkText: "深入数据驱动 v2",
+      linkText: "文档",
       icon: "layers"
     },
     {
       id: "world-ui",
       title: "在游戏里放界面和蓝图",
-      body: "把原版 Screen 或 LDLib2 / Compose 面板放到场景里，也可以让它跟着移动结构走。鼠标可以直接点面板。支持逐层查看 .litematic 和 .schem 蓝图，也可以从不同机位单独输出画面。",
+      body: "把原版界面或 LDLib2 面板放进游戏场景，可以直接点击。支持逐层查看蓝图，或从多个机位单独输出画面。",
       modules: ":modules:modelling, :external:uip:ldlib*",
       docSlug: "reference/world-ui-input",
-      linkText: "了解世界 UI 与输出",
+      linkText: "文档",
       icon: "viewport"
     },
     {
       id: "create",
       title: "给 Create 加轨道和车厢",
-      body: "适配 Create 6.0.11 和 Ponder / Flywheel。用 TrackReg 和 BogeyGroupReg 注册轨道和转向架。一节车厢可以用多个转向架。服务端会同步 512 格内活动装配体的简化模型，用来显示远景。场景也能挂到 Sable 子世界里。",
+      body: "适配 Create 6，注册轨道和转向架，支持多转向架车厢。服务端会同步远处装配体的简化模型，用来显示远景。",
       modules: ":modules:create, :modules:iris-compat",
       docSlug: "reference/create-integration",
-      linkText: "查看 Create 集成",
+      linkText: "文档",
       icon: "rail"
     }
   ],
@@ -155,52 +155,52 @@ export const PILLARS = {
       body: "Put related entries in a RegistryGroup so blocks, fluids, and network messages can share namespacing and registration rules. Client and server code load separately without manual checks.",
       modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
-      linkText: "Registration Reference",
+      linkText: "Docs",
       icon: "tree"
     },
     {
       id: "rendering",
       title: "Write shaders and add lighting",
-      body: "Write shaders in Java or GraalJS and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights to a scene. The renderer also handles post-processing, volumetric clouds, transparency, and drawing repeated models together.",
+      body: "Write shaders in Java or GraalJS and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights. The renderer handles post-processing, volumetric clouds, and transparency.",
       modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
       docSlug: "reference/effect-rendering",
-      linkText: "Custom Rendering Spec",
+      linkText: "Docs",
       icon: "prism"
     },
     {
       id: "modelling",
       title: "Load and animate models",
-      body: "Load .bbmodel, .gltf/.glb, .mmd.zip (PMX), .obj, .geo.json, or Minecraft Java Edition models. Use state machines to switch between animations, Caliko to pose bones from a target position, or the C17 build of Box3D for ragdoll physics.",
+      body: "Load .bbmodel, .gltf, .mmd (PMX), .obj, .geo.json, or Minecraft models. Switch animations with state machines, pose bones with IK, or run ragdoll physics.",
       modules: ":modules:modelling, :modules:render-core",
       docSlug: "reference/modelling/README",
-      linkText: "Modelling & Physics",
+      linkText: "Docs",
       icon: "cube"
     },
     {
       id: "datadriven",
       title: "Define content in JSON",
-      body: "Data-Driven v2 checks JSON before applying it. Use on_register for startup and on_reload for changes you can reload in-game. Combine simple shapes into more complex ones, group file changes so they can roll back together, and submit scripts to run in the background.",
+      body: "Define content in JSON and reload it in-game without restarting. Compose shapes, batch file writes with rollback, and submit scripts asynchronously.",
       modules: ":modules:data-driven, :modules:scripting, :modules:formula",
       docSlug: "reference/data-driven/README",
-      linkText: "Data-Driven v2 Docs",
+      linkText: "Docs",
       icon: "layers"
     },
     {
       id: "world-ui",
       title: "Put panels and blueprints in the world",
-      body: "Place a Minecraft screen or an LDLib2 / Compose panel in a scene or on a moving structure. Players can click it directly. Preview .litematic and .schem blueprints one layer at a time, or render views from different cameras separately.",
+      body: "Place a Minecraft screen or an LDLib2 panel in a scene or on a moving structure. Players can click it. Preview blueprints layer by layer, or render from multiple cameras.",
       modules: ":modules:modelling, :external:uip:ldlib*",
       docSlug: "reference/world-ui-input",
-      linkText: "World UI & Output",
+      linkText: "Docs",
       icon: "viewport"
     },
     {
       id: "create",
       title: "Build tracks and carriages for Create",
-      body: "Works with Create 6.0.11 and Ponder / Flywheel. Register tracks and bogeys with TrackReg and BogeyGroupReg. A carriage can have several bogeys. The server sends simplified models for active contraptions within 512 blocks so they can be drawn from a distance. Scenes can also attach to Sable SubLevels.",
+      body: "Works with Create 6. Register tracks and bogeys with multi-bogey carriage support. The server streams simplified models for distant contraptions.",
       modules: ":modules:create, :modules:iris-compat",
       docSlug: "reference/create-integration",
-      linkText: "Create Integration",
+      linkText: "Docs",
       icon: "rail"
     }
   ]

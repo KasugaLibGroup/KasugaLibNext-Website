@@ -111,8 +111,7 @@ export function HomePage({ lang }) {
           </div>
         </dl>
 
-        <section className="home-code" aria-labelledby="home-code-heading">
-          <h2 id="home-code-heading">{isZh ? "代码示例" : "Code examples"}</h2>
+        <section className="home-code" aria-label={isZh ? "Lattice 代码示例" : "Lattice code examples"}>
           <CodeTabs
             items={heroTabItems}
             ariaLabel={isZh ? "Lattice 代码示例切换" : "Lattice code examples"}
@@ -125,11 +124,6 @@ export function HomePage({ lang }) {
         <div className="container">
           <header className="section-head">
             <h2 id="pillars-heading">{isZh ? "能用它做什么" : "What you can build"}</h2>
-            <p className="section-sub">
-              {isZh
-                ? "渲染核心和公式计算都可以脱离 Minecraft 运行。模组可以通过各自的接口接入物理、脚本、数据驱动和 Create。"
-                : "The rendering core and formula evaluator can run outside Minecraft. Mods can use the APIs for physics, scripting, data-driven content, and Create integration."}
-            </p>
           </header>
 
           <div className="pillars-grid">
@@ -139,12 +133,9 @@ export function HomePage({ lang }) {
                 <article key={p.id} className="pillar-card">
                   <h3>{p.title}</h3>
                   <p className="muted">{p.body}</p>
-                  <div className="pillar-meta">
-                    <span className="pillar-modules">{p.modules}</span>
-                    <a className="pillar-link" href={href} onClick={(e) => onNavClick(e, href)}>
-                      {p.linkText} →
-                    </a>
-                  </div>
+                  <a className="pillar-link" href={href} onClick={(e) => onNavClick(e, href)}>
+                    {p.linkText} →
+                  </a>
                 </article>
               );
             })}
@@ -155,12 +146,7 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="arch-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="arch-heading">{isZh ? "游戏是怎么画出这一帧的" : "How the game draws a frame"}</h2>
-            <p className="section-sub">
-              {isZh
-                ? "游戏线程按固定节奏更新动画和物理。渲染线程用这些结果绘制每一帧。脚本任务单独排队，在另一个线程运行。"
-                : "The game thread updates animation and physics at regular intervals. The render thread uses those results to draw each frame. Scripts run from a separate queue on their own thread."}
-            </p>
+            <h2 id="arch-heading">{isZh ? "一帧是如何渲染的" : "How a frame is drawn"}</h2>
           </header>
 
           <ArchitectureFlow lang={lang} />
@@ -170,11 +156,11 @@ export function HomePage({ lang }) {
       <section id="starter" className="home-section" tabIndex={-1} aria-labelledby="starter-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="starter-heading">{isZh ? "生成模组配置" : "Configure a mod"}</h2>
+            <h2 id="starter-heading">{isZh ? "快速接入" : "Get started"}</h2>
             <p className="section-sub">
               {isZh
-                ? "填好模组 ID，选一下怎么接入 Lattice，再勾选要用的功能。生成的 settings.gradle、build.gradle 和 Java 入口类会跟着更新。示例面向 Minecraft 1.21.1 和 NeoForge 21.1.268。"
-                : "Enter your mod ID, choose how to add Lattice, and pick the features you want. The settings.gradle, build.gradle, and Java entry point update as you go. The examples target Minecraft 1.21.1 and NeoForge 21.1.268."}
+                ? "填好模组 ID，选一下怎么接入 Lattice，再勾选要用的功能。生成的配置文件和入口类会跟着更新。"
+                : "Enter your mod ID, pick how to add Lattice, and choose the features you need. The config files and entry point update as you go."}
             </p>
           </header>
 
@@ -185,11 +171,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="ecosystem-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="ecosystem-heading">{isZh ? "模块列表" : "Modules"}</h2>
+            <h2 id="ecosystem-heading">{isZh ? "模块" : "Modules"}</h2>
             <p className="section-sub">
               {isZh
-                ? "发布时会把运行所需的模块打进同一个 lattice-library-*-all.jar。只依赖 Java 的模块可以单独跑测试，省去启动游戏的步骤。"
-                : "The release packages the runtime modules into one lattice-library-*-all.jar. Modules that only need Java can run their tests without starting Minecraft."}
+                ? "纯 Java 模块可以不启动游戏单独跑测试。发布时打入同一个 jar。"
+                : "Pure-Java modules can run tests without starting Minecraft. The release bundles them into one jar."}
             </p>
           </header>
 
@@ -200,17 +186,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="evidence-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="evidence-heading">{isZh ? "测试结果和使用案例" : "Benchmarks and an example mod"}</h2>
-            <p className="section-sub">
-              {isZh
-                ? "下面是资源包文件系统、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 Lattice 仓库里。"
-                : "These results come from tests of the resource file system, model cache, and the Nebula demo. The test scripts and examples are in the Lattice repository."}
-            </p>
+            <h2 id="evidence-heading">{isZh ? "性能与案例" : "Performance and usage"}</h2>
           </header>
 
           <div className="benchmarks-grid">
             <div className="bench-card">
-              <h3>{isZh ? "性能测试" : "Performance tests"}</h3>
               <div className="bench-list">
                 {benchmarks.map((b) => (
                   <div key={b.label}>
@@ -230,19 +210,11 @@ export function HomePage({ lang }) {
             </div>
 
             <article className="consumer-card">
-              <h3>KuaYue（跨越）2.0.0</h3>
-              <p className="muted" style={{ fontSize: "0.85rem", fontFamily: "var(--font-mono)", marginBlockStart: "0.25rem" }}>
-                cn.kycraft.kuayue / Minecraft 1.21.1 / NeoForge 21.1.268
-              </p>
-              <blockquote className="consumer-quote">
-                {isZh
-                  ? '铁路模组跨越通过 Gradle 复合构建，直接从源码接入 Lattice。'
-                  : 'The KuaYue railway mod uses a Gradle composite build to compile Lattice from source.'}
-              </blockquote>
+              <h3>KuaYue（跨越）</h3>
               <ul className="arch-inspector-list">
                 <li>{isZh ? "注册方块和网络消息，分别加载客户端和服务端组件。" : "Registers blocks and network messages and loads client and server components separately."}</li>
-                <li>{isZh ? "用 Data-Driven v2 和自定义 TrackTypeHandler 从资源包读取轨道配置。" : "Loads track definitions from resource packs with Data-Driven v2 and a custom TrackTypeHandler."}</li>
-                <li>{isZh ? "用 Create 的铁路接口添加轨道和转向架。" : "Adds tracks and bogeys through Create’s railway APIs."}</li>
+                <li>{isZh ? "从资源包读取轨道配置，支持热重载。" : "Loads track definitions from resource packs with hot reload support."}</li>
+                <li>{isZh ? "通过 Create 铁路接口添加轨道和转向架。" : "Adds tracks and bogeys through Create’s railway APIs."}</li>
                 <li>{isZh ? "用模型和方块尺寸数据绘制蓝图预览。" : "Uses model and block dimensions to draw blueprint previews."}</li>
               </ul>
               <p style={{ marginBlockStart: "1.15rem" }}>
@@ -258,13 +230,11 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="docs-portal-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="docs-portal-heading">
-              {isZh ? `${docStats.total} 篇开发文档` : `${docStats.total} developer docs`}
-            </h2>
+            <h2 id="docs-portal-heading">{isZh ? "文档" : "Docs"}</h2>
             <p className="section-sub">
               {isZh
-                ? "Lattice 文档包含代码示例和流程图。按 ⌘K 可以搜索全文，也可以在同一篇文档里切换中英文。"
-                : "The Lattice docs include code examples and diagrams. Press ⌘K to search, or switch languages to open the same page in Chinese or English."}
+                ? `${docStats.total} 篇，中英双语。按 ⌘K 搜索，或在同一篇文档里切换语言。`
+                : `${docStats.total} pages in Chinese and English. Press ⌘K to search, or switch languages on any page.`}
             </p>
           </header>
 
@@ -273,7 +243,6 @@ export function HomePage({ lang }) {
               const href = `${docsBase}/${d.slug}`;
               return (
                 <a key={d.slug} className="docs-entry-card" href={href} onClick={(e) => onNavClick(e, href)}>
-                  <span className="docs-entry-count">{d.count}</span>
                   <h3>{d.title}</h3>
                   <p className="muted" style={{ fontSize: "0.9rem" }}>
                     {d.desc}

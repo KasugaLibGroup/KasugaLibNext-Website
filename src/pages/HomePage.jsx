@@ -4,7 +4,7 @@ import { CodeTabs } from "../components/CodeTabs.jsx";
 import { ModStarter } from "../components/ModStarter.jsx";
 import { ShowcaseBackground } from "../components/ShowcaseBackground.jsx";
 import { ModuleExplorer } from "../components/ModuleExplorer.jsx";
-import { BENCHMARKS, HERO_CODE_TABS, PILLARS } from "../data/site-content.mjs";
+import { HERO_CODE_TABS, PILLARS } from "../data/site-content.mjs";
 import navData from "../generated/nav-data.json";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -21,7 +21,6 @@ export function HomePage({ lang }) {
   const docsBase = isZh ? "/docs" : "/en/docs";
   const docStats = navData.stats;
   const pillars = PILLARS[lang];
-  const benchmarks = BENCHMARKS[lang];
 
   const heroTabItems = useMemo(
     () =>
@@ -92,25 +91,6 @@ export function HomePage({ lang }) {
       </section>
 
       <div className="container home-intro">
-        <dl className="hero-stats">
-          <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "Gradle 子模块" : "Gradle Modules"}</dt>
-            <dd className="hero-stat-value">18+</dd>
-          </div>
-          <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "中英文文档" : "Chinese and English docs"}</dt>
-            <dd className="hero-stat-value">{docStats.total} × 2</dd>
-          </div>
-          <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "模型加载管线" : "Model pipelines"}</dt>
-            <dd className="hero-stat-value">8+</dd>
-          </div>
-          <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "支持的模型格式" : "Model formats"}</dt>
-            <dd className="hero-stat-value">6</dd>
-          </div>
-        </dl>
-
         <section className="home-code" aria-label={isZh ? "Lattice 代码示例" : "Lattice code examples"}>
           <CodeTabs
             items={heroTabItems}
@@ -186,44 +166,23 @@ export function HomePage({ lang }) {
       <section className="home-section" aria-labelledby="evidence-heading">
         <div className="container">
           <header className="section-head">
-            <h2 id="evidence-heading">{isZh ? "性能与案例" : "Performance and usage"}</h2>
+            <h2 id="evidence-heading">{isZh ? "使用案例" : "In the wild"}</h2>
           </header>
 
-          <div className="benchmarks-grid">
-            <div className="bench-card">
-              <div className="bench-list">
-                {benchmarks.map((b) => (
-                  <div key={b.label}>
-                    <div className="bench-row-top">
-                      <span>{b.label}</span>
-                      <span className="bench-metric">{b.metric}</span>
-                    </div>
-                    <div className="bench-track" aria-hidden="true">
-                      <div className="bench-fill" style={{ "--fill": b.fill }} />
-                    </div>
-                    <p className="muted" style={{ fontSize: "0.8rem", marginBlockStart: "0.28rem" }}>
-                      {b.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <article className="consumer-card">
-              <h3>KuaYue（跨越）</h3>
-              <ul className="arch-inspector-list">
-                <li>{isZh ? "注册方块和网络消息，分别加载客户端和服务端组件。" : "Registers blocks and network messages and loads client and server components separately."}</li>
-                <li>{isZh ? "从资源包读取轨道配置，支持热重载。" : "Loads track definitions from resource packs with hot reload support."}</li>
-                <li>{isZh ? "通过 Create 铁路接口添加轨道和转向架。" : "Adds tracks and bogeys through Create’s railway APIs."}</li>
-                <li>{isZh ? "用模型和方块尺寸数据绘制蓝图预览。" : "Uses model and block dimensions to draw blueprint previews."}</li>
-              </ul>
-              <p style={{ marginBlockStart: "1.15rem" }}>
-                <a className="pillar-link" href={`${docsBase}/meta/users`} onClick={(e) => onNavClick(e, `${docsBase}/meta/users`)}>
-                  {isZh ? "看跨越怎么接入 →" : "See how KuaYue uses it →"}
-                </a>
-              </p>
-            </article>
-          </div>
+          <article className="consumer-card">
+            <h3>KuaYue（跨越）</h3>
+            <ul className="arch-inspector-list">
+              <li>{isZh ? "注册方块和网络消息，分别加载客户端和服务端组件。" : "Registers blocks and network messages and loads client and server components separately."}</li>
+              <li>{isZh ? "从资源包读取轨道配置，支持热重载。" : "Loads track definitions from resource packs with hot reload support."}</li>
+              <li>{isZh ? "通过 Create 铁路接口添加轨道和转向架。" : "Adds tracks and bogeys through Create’s railway APIs."}</li>
+              <li>{isZh ? "用模型和方块尺寸数据绘制蓝图预览。" : "Uses model and block dimensions to draw blueprint previews."}</li>
+            </ul>
+            <p style={{ marginBlockStart: "1.15rem" }}>
+              <a className="pillar-link" href={`${docsBase}/meta/users`} onClick={(e) => onNavClick(e, `${docsBase}/meta/users`)}>
+                {isZh ? "看跨越怎么接入 →" : "See how KuaYue uses it →"}
+              </a>
+            </p>
+          </article>
         </div>
       </section>
 

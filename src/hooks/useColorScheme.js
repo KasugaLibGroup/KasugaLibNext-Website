@@ -29,7 +29,7 @@ export function useColorScheme() {
   useEffect(() => {
     const theme = resolvedDark ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = resolvedDark ? "#0c0e11" : "#eff1f4";
+    document.querySelector('meta[name="theme-color"]').content = "#090b0e";
     document.querySelector('meta[name="color-scheme"]').content = theme;
   }, [resolvedDark]);
 

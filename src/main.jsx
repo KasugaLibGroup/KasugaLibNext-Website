@@ -10,7 +10,6 @@ import "./styles/code.css";
 import "./styles/home.css";
 import "./styles/docs.css";
 import "./styles/javadoc.css";
-import "./styles/swiss-home.css";
 import "./styles/showcase.css";
 
 createRoot(document.getElementById("root")).render(

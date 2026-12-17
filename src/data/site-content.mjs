@@ -98,7 +98,7 @@ export const PILLARS = {
       title: "注册方块、物品和服务",
       body: "用 RegistryGroup 把注册项放在一起，方块、流体和网络消息就能共用命名和注册规则。客户端和服务端的代码各自加载，不会互相干扰，不需要自己写加载判断。",
       modules: ":modules:core, :modules:inject, :modules:generator",
-      docSlug: "reference/core-registration",
+      docSlug: "reference/README?type=cn.kycraft.lattice.registration.Reg",
       linkText: "文档",
       icon: "tree"
     },
@@ -107,7 +107,7 @@ export const PILLARS = {
       title: "写着色器和加光源",
       body: "用 Java 写着色器，编译时检查类型。场景里可以放点光源、面光源和体积光，支持后处理、体积云和半透明合成。",
       modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
-      docSlug: "reference/effect-rendering",
+      docSlug: "guides/world-lights",
       linkText: "文档",
       icon: "prism"
     },
@@ -116,7 +116,7 @@ export const PILLARS = {
       title: "加载模型和做动画",
       body: "支持六种格式：.bbmodel、.gltf、.mmd（PMX）、.obj、.geo.json 和 Minecraft 原版。用状态机切换动作，支持 IK 解算和布娃娃物理。",
       modules: ":modules:modelling, :modules:render-core",
-      docSlug: "reference/modelling/README",
+      docSlug: "guides/modelling",
       linkText: "文档",
       icon: "cube"
     },
@@ -125,7 +125,7 @@ export const PILLARS = {
       title: "用 JSON 配置内容",
       body: "内容用 JSON 定义，游戏运行时可以 /reload 重新加载，不需要重启。支持形状组合、批量文件写入和脚本异步提交。",
       modules: ":modules:data-driven, :modules:scripting, :modules:formula",
-      docSlug: "reference/data-driven/README",
+      docSlug: "guides/data-driven/intro",
       linkText: "文档",
       icon: "layers"
     },
@@ -134,7 +134,7 @@ export const PILLARS = {
       title: "在游戏里放界面和蓝图",
       body: "把原版界面或 LDLib2 面板放进游戏场景，可以直接点击。支持逐层查看蓝图，或从多个机位单独输出画面。",
       modules: ":modules:modelling, :external:uip:ldlib*",
-      docSlug: "reference/world-ui-input",
+      docSlug: "explanation/world-ui-input",
       linkText: "文档",
       icon: "viewport"
     },
@@ -143,7 +143,7 @@ export const PILLARS = {
       title: "给 Create 加轨道和车厢",
       body: "适配 Create 6，注册轨道和转向架，支持多转向架车厢。服务端会同步远处装配体的简化模型，用来显示远景。",
       modules: ":modules:create, :modules:iris-compat",
-      docSlug: "reference/create-integration",
+      docSlug: "guides/create/multi-bogey-carriage",
       linkText: "文档",
       icon: "rail"
     }
@@ -154,7 +154,7 @@ export const PILLARS = {
       title: "Register blocks, items, and services",
       body: "Put related entries in a RegistryGroup so blocks, fluids, and network messages can share namespacing and registration rules. Client and server code load separately without manual checks.",
       modules: ":modules:core, :modules:inject, :modules:generator",
-      docSlug: "reference/core-registration",
+      docSlug: "reference/README?type=cn.kycraft.lattice.registration.Reg",
       linkText: "Docs",
       icon: "tree"
     },
@@ -163,7 +163,7 @@ export const PILLARS = {
       title: "Write shaders and add lighting",
       body: "Write shaders in Java or GraalJS and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights. The renderer handles post-processing, volumetric clouds, and transparency.",
       modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
-      docSlug: "reference/effect-rendering",
+      docSlug: "guides/world-lights",
       linkText: "Docs",
       icon: "prism"
     },
@@ -172,7 +172,7 @@ export const PILLARS = {
       title: "Load and animate models",
       body: "Load .bbmodel, .gltf, .mmd (PMX), .obj, .geo.json, or Minecraft models. Switch animations with state machines, pose bones with IK, or run ragdoll physics.",
       modules: ":modules:modelling, :modules:render-core",
-      docSlug: "reference/modelling/README",
+      docSlug: "guides/modelling",
       linkText: "Docs",
       icon: "cube"
     },
@@ -181,7 +181,7 @@ export const PILLARS = {
       title: "Define content in JSON",
       body: "Define content in JSON and reload it in-game without restarting. Compose shapes, batch file writes with rollback, and submit scripts asynchronously.",
       modules: ":modules:data-driven, :modules:scripting, :modules:formula",
-      docSlug: "reference/data-driven/README",
+      docSlug: "guides/data-driven/intro",
       linkText: "Docs",
       icon: "layers"
     },
@@ -190,7 +190,7 @@ export const PILLARS = {
       title: "Put panels and blueprints in the world",
       body: "Place a Minecraft screen or an LDLib2 panel in a scene or on a moving structure. Players can click it. Preview blueprints layer by layer, or render from multiple cameras.",
       modules: ":modules:modelling, :external:uip:ldlib*",
-      docSlug: "reference/world-ui-input",
+      docSlug: "explanation/world-ui-input",
       linkText: "Docs",
       icon: "viewport"
     },
@@ -199,7 +199,7 @@ export const PILLARS = {
       title: "Build tracks and carriages for Create",
       body: "Works with Create 6. Register tracks and bogeys with multi-bogey carriage support. The server streams simplified models for distant contraptions.",
       modules: ":modules:create, :modules:iris-compat",
-      docSlug: "reference/create-integration",
+      docSlug: "guides/create/multi-bogey-carriage",
       linkText: "Docs",
       icon: "rail"
     }
@@ -249,7 +249,7 @@ export const ARCH_NODES = {
         "脚本队列能放 1024 个请求。每批最多处理 64 个，时间预算是 2 ms。游戏线程提交后可以继续运行。",
         "ResourceCoordinator 在后台准备只读快照，准备好后整批替换旧资源。"
       ],
-      docSlug: "reference/resource-platform",
+      docSlug: "explanation/data-driven/README",
       linkLabel: "阅读统一资源平台与 Ticket →"
     }
   },
@@ -295,7 +295,7 @@ export const ARCH_NODES = {
         "The script queue holds 1024 requests. Each batch handles up to 64 requests with a 2 ms budget. The game thread can keep going after it submits a request.",
         "ResourceCoordinator prepares a read-only snapshot in the background and switches to it once it is ready."
       ],
-      docSlug: "reference/resource-platform",
+      docSlug: "explanation/data-driven/README",
       linkLabel: "Read Resource Platform & Tickets →"
     }
   }
@@ -309,7 +309,7 @@ export const MODULES_CATALOG = [
     side: "COMMON + CLIENT",
     zh: "聚合分发入口，将核心、注入、数据驱动、模型、渲染、Create 与脚本打包为单一 lattice-library-*-all.jar。",
     en: "Unified distribution bundle packaging core, inject, data-driven, modelling, rendering, Create, and scripting into lattice-library-*-all.jar.",
-    docSlug: "reference/library-packaging"
+    docSlug: "getting-started/library-packaging"
   },
   {
     coord: ":modules:core",
@@ -317,7 +317,7 @@ export const MODULES_CATALOG = [
     side: "COMMON + CLIENT",
     zh: "提供 Reg / RegistryGroup 声明式注册树、网络 RPC、SavedSystem、事务型 VFS、ResourceSystem 与内容子系统。",
     en: "Declarative Reg / RegistryGroup registration tree, network RPC, SavedSystem, transactional VFS, ResourceSystem, and content subsystems.",
-    docSlug: "reference/core-registration"
+    docSlug: "reference/README?type=cn.kycraft.lattice.registration.Reg"
   },
   {
     coord: ":modules:inject",
@@ -325,7 +325,7 @@ export const MODULES_CATALOG = [
     side: "COMMON",
     zh: "封装 Micronaut 4.9.10 编译期 DI、@BeanOnlyIn 物理端隔离、Configurable 自动配置与按维度 Saved<T> 注入。",
     en: "Micronaut 4.9.10 compile-time DI, @BeanOnlyIn physical side isolation, Configurable wiring, and per-dimension Saved<T> injection.",
-    docSlug: "reference/inject"
+    docSlug: "reference/README?type=cn.kycraft.lattice.inject.ModApplicationContext"
   },
   {
     coord: ":modules:utils",
@@ -333,7 +333,7 @@ export const MODULES_CATALOG = [
     side: "JVM",
     zh: "纯基础工具库：条件 Mixin 门控、代码生成标记注解、LazyRecomputable、Glob 路径匹配与 Gson 绑定。",
     en: "Core utility belt: conditional Mixin gating, codegen annotations, LazyRecomputable, Glob matchers, and GsonBindings.",
-    docSlug: "reference/utils"
+    docSlug: "reference/README"
   },
   {
     coord: ":modules:data-driven",
@@ -341,7 +341,7 @@ export const MODULES_CATALOG = [
     side: "COMMON",
     zh: "JSON 数据驱动注册与 /reload 管线，支持 STRICT 多来源预检、TypeHandler、CSG 几何编译与 proxy_model 工厂。",
     en: "JSON data-driven registration & /reload pipeline with STRICT multi-source preflight, TypeHandlers, CSG shapes, and proxy_model factories.",
-    docSlug: "reference/data-driven/README"
+    docSlug: "guides/data-driven/intro"
   },
   {
     coord: ":modules:modelling",
@@ -349,7 +349,7 @@ export const MODULES_CATALOG = [
     side: "CLIENT + COLLISION",
     zh: "多格式模型加载（.bbmodel/.gltf/.mmd.zip/.obj/.geo.json）、FSM、Box3D 物理、WorldLights、体积云、世界 UI 与多机位输出。",
     en: "Multi-format model loaders, FSM, Box3D physics, WorldLights, volumetric clouds, world UI, blueprint display, and multi-camera outputs.",
-    docSlug: "reference/modelling/README"
+    docSlug: "guides/modelling"
   },
   {
     coord: ":modules:render-core",
@@ -357,7 +357,7 @@ export const MODULES_CATALOG = [
     side: "PURE JVM",
     zh: "图形 API 无关核心（严格零 MC/LWJGL 依赖）：UML 模型/骨骼图、Caliko 1.3.8 IK、Proxy Kernel 与 ManagedAnimationScope。",
     en: "Graphics-API-agnostic core (enforced zero MC/LWJGL deps): UML models, Caliko 1.3.8 IK, Proxy Kernel, and ManagedAnimationScope.",
-    docSlug: "reference/uml-render-framework"
+    docSlug: "explanation/uml-render-framework"
   },
   {
     coord: ":modules:render-opengl",
@@ -365,7 +365,7 @@ export const MODULES_CATALOG = [
     side: "LWJGL 3.3.3",
     zh: "基于 LWJGL OpenGL 的渲染后端实现与非阻塞 GPU 上传环（含 macOS TBO orphan 特化与独立 headless GL 回归）。",
     en: "LWJGL OpenGL backend implementation with non-blocking GPU upload rings, macOS TBO orphaning, and headless GL harness.",
-    docSlug: "reference/rendering-backends"
+    docSlug: "explanation/rendering-backends"
   },
   {
     coord: ":modules:shader",
@@ -373,7 +373,7 @@ export const MODULES_CATALOG = [
     side: "PURE JVM",
     zh: "类型化 Java Shader DSL 与 IR 编译器，输出 GLSL 150 与 MC core-shader JSON，支持跨阶段校验与 ShaderParameter。",
     en: "Typed Java Shader DSL and IR compiler targeting GLSL 150 + MC core-shader JSON with stage validation and ShaderParameters.",
-    docSlug: "reference/shader-dsl"
+    docSlug: "guides/shader-dsl"
   },
   {
     coord: ":modules:shader-graal",
@@ -381,7 +381,7 @@ export const MODULES_CATALOG = [
     side: "JVM + GRAALJS",
     zh: "可选 GraalJS 24.1.2 脚本化 Shader 前端，在沙箱执行预算内构建完全一致的类型化 ShaderProgram。",
     en: "Optional GraalJS 24.1.2 Shader DSL frontend compiling JavaScript shader definitions with statement-budget sandboxing.",
-    docSlug: "reference/shader-dsl"
+    docSlug: "guides/shader-dsl"
   },
   {
     coord: ":modules:iris-compat",
@@ -389,7 +389,7 @@ export const MODULES_CATALOG = [
     side: "CLIENT OPT",
     zh: "隔离的 Iris 1.8.14 / Sodium 0.8.14 兼容层，启动期通过 ASM 字节码探测门控并在不兼容时优雅降级。",
     en: "Isolated Iris 1.8.14 / Sodium 0.8.14 adapter using startup ASM ABI probing with graceful fallback when shaders mismatch.",
-    docSlug: "reference/iris-compat"
+    docSlug: "guides/builtin-effects"
   },
   {
     coord: ":modules:create",
@@ -397,7 +397,7 @@ export const MODULES_CATALOG = [
     side: "COMMON + CLIENT",
     zh: "Create 6 轨道与转向架注册 DSL、多转向架列车车厢、垂直姿态、Contraption 宿主与 Sable SubLevel 适配。",
     en: "Create 6 track & bogey DSLs, multi-bogey train carriages, posture control, Contraption hosts, and Sable SubLevel integration.",
-    docSlug: "reference/create-integration"
+    docSlug: "guides/create/multi-bogey-carriage"
   },
   {
     coord: ":modules:scripting",
@@ -405,7 +405,7 @@ export const MODULES_CATALOG = [
     side: "COMMON",
     zh: "引擎无关脚本运行时：package.toml 包发现、独占 ScriptThread 事件循环、Timer 与非阻塞 ScriptTicket。",
     en: "Engine-agnostic scripting host: package.toml discovery, thread-confined ScriptThreads, timers, and non-blocking ScriptTickets.",
-    docSlug: "reference/scripting"
+    docSlug: "guides/game-scripting"
   },
   {
     coord: ":modules:formula",
@@ -413,7 +413,7 @@ export const MODULES_CATALOG = [
     side: "PURE JVM",
     zh: "零 Minecraft 依赖的算术与布尔逻辑表达式求值引擎，驱动 Blockbench data_points 与动画条件表达式。",
     en: "Zero-dependency arithmetic and boolean formula evaluator powering Blockbench data_points and animation conditions.",
-    docSlug: "reference/formula/README"
+    docSlug: "reference/README"
   },
   {
     coord: ":modules:gradle-plugin",
@@ -421,7 +421,7 @@ export const MODULES_CATALOG = [
     side: "GRADLE BUILD",
     zh: "提供 builder.lattice.monorepo / generator / resource-compiler / shader 四大构建插件与 Shadow 转换器。",
     en: "Provides builder.lattice.monorepo, generator, resource-compiler, and shader Gradle plugins plus Micronaut Shadow transformer.",
-    docSlug: "reference/gradle-and-codegen"
+    docSlug: "getting-started/build-and-codegen"
   },
   {
     coord: ":modules:generator",
@@ -429,7 +429,7 @@ export const MODULES_CATALOG = [
     side: "BUILD TIME",
     zh: "基于 JavaParser 3.27.1 的代码生成器，展开 @RegGenerator 修饰器链与 RpcV0-V10 / RpcR0-R10 接口。",
     en: "JavaParser 3.27.1 code generator expanding @RegGenerator fluent modifier chains and RpcV0-V10 / RpcR0-R10 stubs.",
-    docSlug: "reference/gradle-and-codegen"
+    docSlug: "getting-started/build-and-codegen"
   },
   {
     coord: ":external:slp:javet",
@@ -437,7 +437,7 @@ export const MODULES_CATALOG = [
     side: "OPT MOD",
     zh: "独立伴生模组 lattice_javet：接入 Javet 5.0.1 V8 JavaScript 引擎与按平台自动下载器。",
     en: "Optional companion mod lattice_javet wiring Javet 5.0.1 V8 runtime with platform native library downloader.",
-    docSlug: "reference/scripting"
+    docSlug: "guides/game-scripting"
   },
   {
     coord: ":external:uip:ldlib*",
@@ -445,7 +445,7 @@ export const MODULES_CATALOG = [
     side: "CLIENT OPT",
     zh: "LDLib2 2.2.44、LDLib2 Compose（Kotlin 2.1）与 ModernUI 的世界空间面板与模型预览适配模组。",
     en: "World-space panel and model preview adapters for LDLib2 2.2.44, LDLib2 Compose (Kotlin 2.1), and ModernUI.",
-    docSlug: "reference/ldlib-compose"
+    docSlug: "explanation/world-ui-input"
   }
 ];
 

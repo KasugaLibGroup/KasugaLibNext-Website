@@ -27,15 +27,20 @@ function SidebarNodes({ nodes, currentSlug, docsBase, isZh, onLinkNavigate }) {
     }
 
     const reference = node.indexSlug === "reference/README";
-    const label = reference ? (isZh ? "专题参考" : "Topic Guides") : (isZh ? node.titleZh : node.titleEn);
-    const isOpen = treeContainsSlug(node, currentSlug) || node.indexSlug === "getting-started/README";
     const indexHref = node.indexSlug ? `${docsBase}/${node.indexSlug}` : null;
+    if (reference) {
+      return (
+        <li key={`javadoc-${idx}`}>
+          <a className="docs-nav-link" href={indexHref} onClick={(e) => onLinkNavigate(e, indexHref)}>Javadoc</a>
+        </li>
+      );
+    }
+
+    const label = isZh ? node.titleZh : node.titleEn;
+    const isOpen = treeContainsSlug(node, currentSlug) || node.indexSlug === "getting-started/README";
 
     return (
       <li key={`${label}-${idx}`} className="docs-nav-section">
-        {reference && (
-          <a className="docs-nav-link" href={indexHref} onClick={(e) => onLinkNavigate(e, indexHref)}>Javadoc</a>
-        )}
         <details className="docs-nav-details" open={isOpen}>
           <summary>{label}</summary>
           <ul className="docs-nav-list">

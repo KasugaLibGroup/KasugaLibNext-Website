@@ -14,7 +14,6 @@ export function App() {
   const location = useLocation();
   const isEn = location.pathname === "/en" || location.pathname.startsWith("/en/");
   const lang = isEn ? "en" : "zh";
-  const isHome = location.pathname === "/" || location.pathname.replace(/\/$/, "") === "/en";
   const colorScheme = useColorScheme();
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -70,7 +69,7 @@ export function App() {
   }, [searchOpen]);
 
   return (
-    <div className={isHome ? "site-layout swiss-home" : "site-layout"}>
+    <div className="site-layout">
       <a href="#main-content" className="skip-link visually-hidden">
         {lang === "zh" ? "跳到主要内容" : "Skip to main content"}
       </a>

@@ -1,10 +1,10 @@
 {
   "stats": {
-    "total": 122,
-    "gettingStarted": 4,
-    "guides": 15,
-    "reference": 58,
-    "explanation": 34,
+    "total": 85,
+    "gettingStarted": 7,
+    "guides": 28,
+    "reference": 1,
+    "explanation": 38,
     "meta": 10
   },
   "tree": [
@@ -22,6 +22,18 @@
       "children": [
         {
           "type": "page",
+          "slug": "getting-started/build-and-codegen",
+          "titleZh": "Gradle 插件、代码生成与资源编译参考",
+          "titleEn": "Gradle Plugins, Codegen, and Resource Compiler Reference"
+        },
+        {
+          "type": "page",
+          "slug": "getting-started/configuration",
+          "titleZh": "配置项",
+          "titleEn": "Configuration Options"
+        },
+        {
+          "type": "page",
           "slug": "getting-started/dependencies",
           "titleZh": "依赖与运行环境",
           "titleEn": "Dependencies and Runtime Environment"
@@ -31,6 +43,12 @@
           "slug": "getting-started/installation",
           "titleZh": "安装与部署",
           "titleEn": "Installation and Deployment"
+        },
+        {
+          "type": "page",
+          "slug": "getting-started/library-packaging",
+          "titleZh": "库打包、阴影重定位与多版本结构参考",
+          "titleEn": "Library Packaging, Shade Relocation, and Multiversion Structure Reference"
         },
         {
           "type": "page",
@@ -48,15 +66,41 @@
       "children": [
         {
           "type": "group",
+          "titleZh": "Create 集成",
+          "titleEn": "Create Integration",
+          "indexSlug": null,
+          "children": [
+            {
+              "type": "page",
+              "slug": "guides/create/carriage-posture",
+              "titleZh": "车厢垂直姿态",
+              "titleEn": "Carriage Vertical Posture"
+            },
+            {
+              "type": "page",
+              "slug": "guides/create/multi-bogey-carriage",
+              "titleZh": "多转向架列车车厢",
+              "titleEn": "Multi-Bogey Train Carriages"
+            }
+          ]
+        },
+        {
+          "type": "group",
           "titleZh": "数据驱动指南",
           "titleEn": "Data-Driven Guides",
           "indexSlug": null,
           "children": [
             {
               "type": "page",
-              "slug": "guides/data-driven/intro",
-              "titleZh": "数据驱动上手：从空目录到方块动起来",
-              "titleEn": "Data-driven getting started: from an empty directory to a moving block"
+              "slug": "guides/data-driven/block-state-properties",
+              "titleZh": "数据驱动方块状态属性",
+              "titleEn": "Data-driven block-state properties"
+            },
+            {
+              "type": "page",
+              "slug": "guides/data-driven/fsm",
+              "titleZh": "状态机与动画剪辑 JSON 参考",
+              "titleEn": "State Machine and Animation Clip JSON Reference"
             },
             {
               "type": "page",
@@ -69,8 +113,56 @@
               "slug": "guides/data-driven/guide-extension",
               "titleZh": "扩展指南：写 Java 才能做到的事（How-to）",
               "titleEn": "Extension guide: what you have to write Java for (How-to)"
+            },
+            {
+              "type": "page",
+              "slug": "guides/data-driven/intro",
+              "titleZh": "数据驱动上手：从空目录到方块动起来",
+              "titleEn": "Data-driven getting started: from an empty directory to a moving block"
+            },
+            {
+              "type": "page",
+              "slug": "guides/data-driven/schema",
+              "titleZh": "数据驱动 JSON 格式规范（schema）",
+              "titleEn": "Data-driven JSON format specification (schema)"
+            },
+            {
+              "type": "page",
+              "slug": "guides/data-driven/shapes",
+              "titleZh": "数据驱动形状",
+              "titleEn": "Data-Driven Shapes"
             }
           ]
+        },
+        {
+          "type": "page",
+          "slug": "guides/builtin-effects",
+          "titleZh": "内置效果、水体仿真与空间音频参考",
+          "titleEn": "Built-in Effects, Water Simulation, and Spatial Audio Reference"
+        },
+        {
+          "type": "page",
+          "slug": "guides/film-capture",
+          "titleZh": "影片录制（官网演示）",
+          "titleEn": "Film capture (website cinematics)"
+        },
+        {
+          "type": "page",
+          "slug": "guides/game-scripting",
+          "titleZh": "游戏脚本 API",
+          "titleEn": "Game Scripting API"
+        },
+        {
+          "type": "page",
+          "slug": "guides/mc-model-components",
+          "titleZh": "Minecraft 模型附加组件 v1",
+          "titleEn": "Minecraft Model Components v1"
+        },
+        {
+          "type": "page",
+          "slug": "guides/mmd-ragdoll",
+          "titleZh": "PMX 与 glTF 布娃娃配置",
+          "titleEn": "PMX and glTF Ragdoll Configuration"
         },
         {
           "type": "page",
@@ -80,9 +172,57 @@
         },
         {
           "type": "page",
+          "slug": "guides/modelling",
+          "titleZh": "Modelling 模块",
+          "titleEn": "Modelling Module"
+        },
+        {
+          "type": "page",
+          "slug": "guides/nebula-demo",
+          "titleZh": "Nebula 曲速飞行 demo",
+          "titleEn": "Nebula Warp Flight Demo"
+        },
+        {
+          "type": "page",
+          "slug": "guides/offline-rendering",
+          "titleZh": "离屏输出与多机位渲染",
+          "titleEn": "Offscreen Output and Multi-Camera Rendering"
+        },
+        {
+          "type": "page",
+          "slug": "guides/pbr",
+          "titleZh": "Lattice PMX → PBR 转换",
+          "titleEn": "Lattice PMX → PBR Conversion"
+        },
+        {
+          "type": "page",
           "slug": "guides/proxy-integration",
           "titleZh": "把内容接入 Proxy Kernel",
           "titleEn": "Integrating Content With the Proxy Kernel"
+        },
+        {
+          "type": "page",
+          "slug": "guides/shader-dsl",
+          "titleZh": "Java Shader DSL 参考",
+          "titleEn": "Java Shader DSL Reference"
+        },
+        {
+          "type": "page",
+          "slug": "guides/testkit",
+          "titleZh": "Testkit 游戏内测试",
+          "titleEn": "Testkit in-game tests"
+        },
+        {
+          "type": "page",
+          "slug": "guides/verification",
+          "titleZh": "构建与验证入口",
+          "titleEn": "Build and Verification Entries"
+        },
+        {
+          "type": "page",
+          "slug": "guides/wardrobe-example",
+          "titleZh": "真实素材换装与 MC 装备示例",
+          "titleEn": "Real-Asset Wardrobe Swap and MC Equipment Example"
         },
         {
           "type": "page",
@@ -101,444 +241,15 @@
           "slug": "guides/world-model-collision-and-lod",
           "titleZh": "模型碰撞、区块生命周期与远景",
           "titleEn": "Model Collision, Chunk Lifecycle, and Distant Rendering"
-        },
-        {
-          "type": "page",
-          "slug": "guides/offline-rendering",
-          "titleZh": "离屏输出与多机位渲染",
-          "titleEn": "Offscreen Output and Multi-Camera Rendering"
-        },
-        {
-          "type": "page",
-          "slug": "guides/nebula-demo",
-          "titleZh": "Nebula 曲速飞行 demo",
-          "titleEn": "Nebula Warp Flight Demo"
-        },
-        {
-          "type": "page",
-          "slug": "guides/wardrobe-example",
-          "titleZh": "真实素材换装与 MC 装备示例",
-          "titleEn": "Real-Asset Wardrobe Swap and MC Equipment Example"
-        },
-        {
-          "type": "page",
-          "slug": "guides/verification",
-          "titleZh": "构建与验证入口",
-          "titleEn": "Build and Verification Entries"
-        },
-        {
-          "type": "group",
-          "titleZh": "Create 集成",
-          "titleEn": "Create Integration",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "guides/create/multi-bogey-carriage",
-              "titleZh": "多转向架列车车厢",
-              "titleEn": "Multi-Bogey Train Carriages"
-            },
-            {
-              "type": "page",
-              "slug": "guides/create/carriage-posture",
-              "titleZh": "车厢垂直姿态",
-              "titleEn": "Carriage Vertical Posture"
-            }
-          ]
         }
       ]
     },
     {
       "type": "group",
-      "titleZh": "API Reference",
-      "titleEn": "API Reference",
+      "titleZh": "Javadoc",
+      "titleEn": "Javadoc",
       "indexSlug": "reference/README",
-      "children": [
-        {
-          "type": "group",
-          "titleZh": "核心、注入与构建",
-          "titleEn": "Core, Injection, and Build",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "reference/core-registration",
-              "titleZh": "Core 模组入口与注册系统（modules/core）",
-              "titleEn": "Core Mod Entry and Registration System (modules/core)"
-            },
-            {
-              "type": "page",
-              "slug": "reference/core-runtime",
-              "titleZh": "Core 运行时基础设施与内容子系统（modules/core）",
-              "titleEn": "Core Runtime Infrastructure and Content Subsystems (modules/core)"
-            },
-            {
-              "type": "page",
-              "slug": "reference/inject",
-              "titleZh": "Inject 依赖注入与环境装配（modules/inject）",
-              "titleEn": "Inject Dependency Injection and Environment Wiring (modules/inject)"
-            },
-            {
-              "type": "page",
-              "slug": "reference/utils",
-              "titleZh": "Utils 工具模块（modules/utils）",
-              "titleEn": "Utils Module (modules/utils)"
-            },
-            {
-              "type": "page",
-              "slug": "reference/lifecycle",
-              "titleZh": "生命周期与初始化顺序",
-              "titleEn": "Lifecycle and Initialization Order"
-            },
-            {
-              "type": "page",
-              "slug": "reference/configuration",
-              "titleZh": "配置项",
-              "titleEn": "Configuration Options"
-            },
-            {
-              "type": "page",
-              "slug": "reference/extensions",
-              "titleZh": "扩展点目录",
-              "titleEn": "Extension Point Catalog"
-            },
-            {
-              "type": "page",
-              "slug": "reference/sidedness",
-              "titleZh": "侧边模型",
-              "titleEn": "Sidedness Model"
-            },
-            {
-              "type": "page",
-              "slug": "reference/gradle-and-codegen",
-              "titleZh": "Gradle 插件、代码生成与资源编译参考",
-              "titleEn": "Gradle Plugins, Codegen, and Resource Compiler Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/library-packaging",
-              "titleZh": "库打包、阴影重定位与多版本结构参考",
-              "titleEn": "Library Packaging, Shade Relocation, and Multiversion Structure Reference"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "titleZh": "模型、骨骼与动画",
-          "titleEn": "Models, Skeletons, and Animation",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "reference/modelling/README",
-              "titleZh": "Modelling 模块",
-              "titleEn": "Modelling Module"
-            },
-            {
-              "type": "page",
-              "slug": "reference/model-posing",
-              "titleZh": "通用模型姿态与动画 API",
-              "titleEn": "Generic model posing and animation API"
-            },
-            {
-              "type": "page",
-              "slug": "reference/model-assembly",
-              "titleZh": "Model 组装与穿搭缓存 API",
-              "titleEn": "Model assembly and outfit cache API"
-            },
-            {
-              "type": "page",
-              "slug": "reference/minecraft-model-assembly",
-              "titleZh": "Minecraft 穿搭资源与实例切换 API",
-              "titleEn": "Minecraft outfit resources and instance switching API"
-            },
-            {
-              "type": "page",
-              "slug": "reference/mc-model-components",
-              "titleZh": "Minecraft 模型附加组件 v1",
-              "titleEn": "Minecraft Model Components v1"
-            },
-            {
-              "type": "page",
-              "slug": "reference/anchors",
-              "titleZh": "Anchor 与 Minecraft 装备挂接",
-              "titleEn": "Anchor and Minecraft equipment attachment"
-            },
-            {
-              "type": "page",
-              "slug": "reference/skeleton-dynamics",
-              "titleZh": "Skeleton Dynamics API Reference",
-              "titleEn": "Skeleton Dynamics API Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/physics",
-              "titleZh": "Physics、IK 与 ModelTickLoop API",
-              "titleEn": "Physics, IK, and ModelTickLoop API"
-            },
-            {
-              "type": "page",
-              "slug": "reference/mmd-ragdoll",
-              "titleZh": "PMX 与 glTF 布娃娃配置",
-              "titleEn": "PMX and glTF Ragdoll Configuration"
-            },
-            {
-              "type": "page",
-              "slug": "reference/camera-animation",
-              "titleZh": "摄像机控制与动画轨道",
-              "titleEn": "Camera Control and Animation Tracks"
-            },
-            {
-              "type": "page",
-              "slug": "reference/fsm",
-              "titleZh": "状态机与动画剪辑 JSON 参考",
-              "titleEn": "State Machine and Animation Clip JSON Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/multiplexer",
-              "titleZh": "模型变体选择（Multiplexer）参考",
-              "titleEn": "Model Variant Selection (Multiplexer) Reference"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "titleZh": "渲染、预览与世界 UI",
-          "titleEn": "Rendering, Previews, and World UI",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "reference/effect-rendering",
-              "titleZh": "Lattice 自定义渲染规范",
-              "titleEn": "Lattice Custom Rendering Specification"
-            },
-            {
-              "type": "page",
-              "slug": "reference/shader-dsl",
-              "titleZh": "Java Shader DSL 参考",
-              "titleEn": "Java Shader DSL Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/effects-and-postfx",
-              "titleZh": "托管效果与后处理",
-              "titleEn": "Managed Effects and Post-Processing"
-            },
-            {
-              "type": "page",
-              "slug": "reference/builtin-effects-and-audio",
-              "titleZh": "内置效果、水体仿真与空间音频参考",
-              "titleEn": "Built-in Effects, Water Simulation, and Spatial Audio Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/volumetric-clouds",
-              "titleZh": "天空体积云与积雨云实例",
-              "titleEn": "Sky Volumetric Clouds and Cumulonimbus Instances"
-            },
-            {
-              "type": "page",
-              "slug": "reference/uml-render-framework",
-              "titleZh": "UML 渲染 framework 与后端接口",
-              "titleEn": "UML rendering framework and backend interfaces"
-            },
-            {
-              "type": "page",
-              "slug": "reference/rendering-backends",
-              "titleZh": "渲染后端接入参考",
-              "titleEn": "Rendering backend integration reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/iris-compat",
-              "titleZh": "Iris 兼容层参考",
-              "titleEn": "Iris Compatibility Layer Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/render-scheduling",
-              "titleZh": "模型渲染调度（Render Scheduling）",
-              "titleEn": "Model render scheduling (Render Scheduling)"
-            },
-            {
-              "type": "page",
-              "slug": "reference/render-alpha-passes",
-              "titleZh": "模型材质 Alpha 渲染参考",
-              "titleEn": "Model Material Alpha Rendering Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/pbr",
-              "titleZh": "Lattice PMX → PBR 转换",
-              "titleEn": "Lattice PMX → PBR Conversion"
-            },
-            {
-              "type": "page",
-              "slug": "reference/model-depth-bias",
-              "titleZh": "模型深度偏移",
-              "titleEn": "Model Depth Bias"
-            },
-            {
-              "type": "page",
-              "slug": "reference/item-model-renderers",
-              "titleZh": "ItemModelRenderers / ItemModelRenderer",
-              "titleEn": "ItemModelRenderers / ItemModelRenderer"
-            },
-            {
-              "type": "page",
-              "slug": "reference/frame-output",
-              "titleZh": "MC 最终画面离屏输出",
-              "titleEn": "MC final frame offscreen output"
-            },
-            {
-              "type": "page",
-              "slug": "reference/cameras",
-              "titleZh": "Player / Free / Fixed Camera",
-              "titleEn": "Player / Free / Fixed Camera"
-            },
-            {
-              "type": "page",
-              "slug": "reference/multi-camera-output",
-              "titleZh": "多机位输出契约",
-              "titleEn": "Multi-camera output contract"
-            },
-            {
-              "type": "page",
-              "slug": "reference/minecraft-model-preview",
-              "titleZh": "Minecraft 结构与 Create 模型预览",
-              "titleEn": "Minecraft structures and Create model previews"
-            },
-            {
-              "type": "page",
-              "slug": "reference/ui-model-preview",
-              "titleZh": "UI 模型预览",
-              "titleEn": "UI model previews"
-            },
-            {
-              "type": "page",
-              "slug": "reference/world-ui-input",
-              "titleZh": "世界空间 UI 与自由光标输入",
-              "titleEn": "World UI and Free-Cursor Input"
-            },
-            {
-              "type": "page",
-              "slug": "reference/ldlib-compose",
-              "titleZh": "LDLib2 Compose 接入",
-              "titleEn": "LDLib2 Compose Integration"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "titleZh": "数据驱动、资源与脚本",
-          "titleEn": "Data-Driven, Resources, and Scripting",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "group",
-              "titleZh": "数据驱动注册专题",
-              "titleEn": "Data-Driven Registration",
-              "indexSlug": "reference/data-driven/README",
-              "children": [
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/schema",
-                  "titleZh": "数据驱动 JSON 格式规范（schema）",
-                  "titleEn": "Data-driven JSON format specification (schema)"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/block-state-properties",
-                  "titleZh": "数据驱动方块状态属性",
-                  "titleEn": "Data-driven block-state properties"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/shapes",
-                  "titleZh": "数据驱动形状（shapes）",
-                  "titleEn": "Data-Driven Shapes"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/api-registration",
-                  "titleZh": "数据驱动注册期 API（JsonTreeBuilder、索引与内容分派）",
-                  "titleEn": "Data-driven registration-phase API (JsonTreeBuilder, index, and content dispatch)"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/api-extension",
-                  "titleZh": "数据驱动扩展 API（TypeHandler、BuildContext 与属性解析器）",
-                  "titleEn": "Data-driven extension API (TypeHandler, BuildContext, and property parsers)"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/api-diagnostics",
-                  "titleZh": "数据驱动诊断 API（Diagnostics、命令与错误分类）",
-                  "titleEn": "Data-Driven Diagnostics API (Diagnostics, Commands, and Error Classification)"
-                },
-                {
-                  "type": "page",
-                  "slug": "reference/data-driven/api-reload",
-                  "titleZh": "数据驱动重载 API（含可断言的纯函数面与调用示例）",
-                  "titleEn": "Data-Driven Reload API (Including the Assertable Pure-Function Surface and Call Examples)"
-                }
-              ]
-            },
-            {
-              "type": "page",
-              "slug": "reference/resource-platform",
-              "titleZh": "统一资源平台与 Script Ticket",
-              "titleEn": "Unified Resource Platform and Script Tickets"
-            },
-            {
-              "type": "page",
-              "slug": "reference/vfs",
-              "titleZh": "虚拟文件系统（VFS）",
-              "titleEn": "Virtual file systems"
-            },
-            {
-              "type": "page",
-              "slug": "reference/scripting",
-              "titleZh": "Scripting 与 Javet 运行时参考",
-              "titleEn": "Scripting and Javet Runtime Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/formula/README",
-              "titleZh": "Formula 模块",
-              "titleEn": "Formula Module"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "titleZh": "Create 与移动宿主",
-          "titleEn": "Create and Moving Hosts",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "reference/create-integration",
-              "titleZh": "Create 模块集成参考",
-              "titleEn": "Create Module Integration Reference"
-            },
-            {
-              "type": "page",
-              "slug": "reference/moving-scene-hosts",
-              "titleZh": "移动结构上的场景与 UI",
-              "titleEn": "Scenes and UI on moving structures"
-            },
-            {
-              "type": "page",
-              "slug": "reference/sable-scene-hosts",
-              "titleZh": "航空学 / Sable 的场景宿主",
-              "titleEn": "Aeronautics / Sable scene hosts"
-            }
-          ]
-        }
-      ]
+      "children": []
     },
     {
       "type": "group",
@@ -546,18 +257,6 @@
       "titleEn": "Explanations and Design",
       "indexSlug": "explanation/README",
       "children": [
-        {
-          "type": "page",
-          "slug": "explanation/threads",
-          "titleZh": "线程模型",
-          "titleEn": "Threading Model"
-        },
-        {
-          "type": "page",
-          "slug": "explanation/proxy/README",
-          "titleZh": "Proxy：Minecraft 元素与动画系统之间的适配层",
-          "titleEn": "Proxy: An Adapter Between Minecraft Elements and Animation"
-        },
         {
           "type": "group",
           "titleZh": "动画作用域与目标",
@@ -579,21 +278,29 @@
           ]
         },
         {
-          "type": "page",
-          "slug": "explanation/camera-animation",
-          "titleZh": "摄像机与共享动画时间轴原理",
-          "titleEn": "How cameras and the shared animation timeline work"
-        },
-        {
-          "type": "page",
-          "slug": "explanation/data-driven-registration",
-          "titleZh": "数据驱动注册原理",
-          "titleEn": "How data-driven registration works"
+          "type": "group",
+          "titleZh": "Create 集成",
+          "titleEn": "Create Integration",
+          "indexSlug": null,
+          "children": [
+            {
+              "type": "page",
+              "slug": "explanation/create/carriage-posture",
+              "titleZh": "车厢垂直姿态原理",
+              "titleEn": "How Carriage Posture Works"
+            },
+            {
+              "type": "page",
+              "slug": "explanation/create/multi-bogey-carriage",
+              "titleZh": "多转向架车厢原理",
+              "titleEn": "How Multi-Bogey Carriages Work"
+            }
+          ]
         },
         {
           "type": "group",
-          "titleZh": "Lattice 数据驱动系统",
-          "titleEn": "Lattice Data-Driven System",
+          "titleZh": "数据驱动系统",
+          "titleEn": "Data-Driven System",
           "indexSlug": "explanation/data-driven/README",
           "children": [
             {
@@ -647,10 +354,35 @@
           ]
         },
         {
+          "type": "group",
+          "titleZh": "Proxy",
+          "titleEn": "Proxy",
+          "indexSlug": "explanation/proxy/README",
+          "children": []
+        },
+        {
+          "type": "page",
+          "slug": "explanation/camera-animation",
+          "titleZh": "摄像机与共享动画时间轴原理",
+          "titleEn": "How cameras and the shared animation timeline work"
+        },
+        {
+          "type": "page",
+          "slug": "explanation/data-driven-registration",
+          "titleZh": "数据驱动注册原理",
+          "titleEn": "How data-driven registration works"
+        },
+        {
           "type": "page",
           "slug": "explanation/effect-rendering",
           "titleZh": "自定义渲染管线原理",
           "titleEn": "How custom render pipelines work"
+        },
+        {
+          "type": "page",
+          "slug": "explanation/extensions",
+          "titleZh": "扩展点目录",
+          "titleEn": "Extension Point Catalog"
         },
         {
           "type": "page",
@@ -663,6 +395,12 @@
           "slug": "explanation/fsm",
           "titleZh": "分层动画状态机原理",
           "titleEn": "How the layered animation state machine works"
+        },
+        {
+          "type": "page",
+          "slug": "explanation/lifecycle",
+          "titleZh": "生命周期与初始化顺序",
+          "titleEn": "Lifecycle and Initialization Order"
         },
         {
           "type": "page",
@@ -720,9 +458,27 @@
         },
         {
           "type": "page",
+          "slug": "explanation/sidedness",
+          "titleZh": "侧边模型",
+          "titleEn": "Sidedness Model"
+        },
+        {
+          "type": "page",
           "slug": "explanation/skeleton-dynamics",
           "titleZh": "通用骨骼物理、IK 与闭环约束原理",
           "titleEn": "How generic skeleton physics, IK, and closure constraints work"
+        },
+        {
+          "type": "page",
+          "slug": "explanation/testkit",
+          "titleZh": "Testkit：两种执行形态、线程桥与多人屏障",
+          "titleEn": "Testkit: two execution shapes, the thread bridge, and multiplayer barriers"
+        },
+        {
+          "type": "page",
+          "slug": "explanation/threads",
+          "titleZh": "线程模型",
+          "titleEn": "Threading Model"
         },
         {
           "type": "page",
@@ -741,26 +497,6 @@
           "slug": "explanation/world-ui-input",
           "titleZh": "世界空间 UI 输入设计",
           "titleEn": "World UI Input Design"
-        },
-        {
-          "type": "group",
-          "titleZh": "Create 集成",
-          "titleEn": "Create Integration",
-          "indexSlug": null,
-          "children": [
-            {
-              "type": "page",
-              "slug": "explanation/create/multi-bogey-carriage",
-              "titleZh": "多转向架车厢原理",
-              "titleEn": "How Multi-Bogey Carriages Work"
-            },
-            {
-              "type": "page",
-              "slug": "explanation/create/carriage-posture",
-              "titleZh": "车厢垂直姿态原理",
-              "titleEn": "How Carriage Posture Works"
-            }
-          ]
         }
       ]
     },
@@ -841,6 +577,18 @@
       "unlisted": false
     },
     {
+      "slug": "getting-started/build-and-codegen",
+      "titleZh": "Gradle 插件、代码生成与资源编译参考",
+      "titleEn": "Gradle Plugins, Codegen, and Resource Compiler Reference",
+      "unlisted": false
+    },
+    {
+      "slug": "getting-started/configuration",
+      "titleZh": "配置项",
+      "titleEn": "Configuration Options",
+      "unlisted": false
+    },
+    {
       "slug": "getting-started/dependencies",
       "titleZh": "依赖与运行环境",
       "titleEn": "Dependencies and Runtime Environment",
@@ -850,6 +598,12 @@
       "slug": "getting-started/installation",
       "titleZh": "安装与部署",
       "titleEn": "Installation and Deployment",
+      "unlisted": false
+    },
+    {
+      "slug": "getting-started/library-packaging",
+      "titleZh": "库打包、阴影重定位与多版本结构参考",
+      "titleEn": "Library Packaging, Shade Relocation, and Multiversion Structure Reference",
       "unlisted": false
     },
     {
@@ -865,9 +619,27 @@
       "unlisted": false
     },
     {
-      "slug": "guides/data-driven/intro",
-      "titleZh": "数据驱动上手：从空目录到方块动起来",
-      "titleEn": "Data-driven getting started: from an empty directory to a moving block",
+      "slug": "guides/create/carriage-posture",
+      "titleZh": "车厢垂直姿态",
+      "titleEn": "Carriage Vertical Posture",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/create/multi-bogey-carriage",
+      "titleZh": "多转向架列车车厢",
+      "titleEn": "Multi-Bogey Train Carriages",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/data-driven/block-state-properties",
+      "titleZh": "数据驱动方块状态属性",
+      "titleEn": "Data-driven block-state properties",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/data-driven/fsm",
+      "titleZh": "状态机与动画剪辑 JSON 参考",
+      "titleEn": "State Machine and Animation Clip JSON Reference",
       "unlisted": false
     },
     {
@@ -883,15 +655,111 @@
       "unlisted": false
     },
     {
+      "slug": "guides/data-driven/intro",
+      "titleZh": "数据驱动上手：从空目录到方块动起来",
+      "titleEn": "Data-driven getting started: from an empty directory to a moving block",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/data-driven/schema",
+      "titleZh": "数据驱动 JSON 格式规范（schema）",
+      "titleEn": "Data-driven JSON format specification (schema)",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/data-driven/shapes",
+      "titleZh": "数据驱动形状",
+      "titleEn": "Data-Driven Shapes",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/builtin-effects",
+      "titleZh": "内置效果、水体仿真与空间音频参考",
+      "titleEn": "Built-in Effects, Water Simulation, and Spatial Audio Reference",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/film-capture",
+      "titleZh": "影片录制（官网演示）",
+      "titleEn": "Film capture (website cinematics)",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/game-scripting",
+      "titleZh": "游戏脚本 API",
+      "titleEn": "Game Scripting API",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/mc-model-components",
+      "titleZh": "Minecraft 模型附加组件 v1",
+      "titleEn": "Minecraft Model Components v1",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/mmd-ragdoll",
+      "titleZh": "PMX 与 glTF 布娃娃配置",
+      "titleEn": "PMX and glTF Ragdoll Configuration",
+      "unlisted": false
+    },
+    {
       "slug": "guides/model-content",
       "titleZh": "内容接入：方块与物品的模型资源",
       "titleEn": "Content Integration: Block and Item Model Resources",
       "unlisted": false
     },
     {
+      "slug": "guides/modelling",
+      "titleZh": "Modelling 模块",
+      "titleEn": "Modelling Module",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/nebula-demo",
+      "titleZh": "Nebula 曲速飞行 demo",
+      "titleEn": "Nebula Warp Flight Demo",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/offline-rendering",
+      "titleZh": "离屏输出与多机位渲染",
+      "titleEn": "Offscreen Output and Multi-Camera Rendering",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/pbr",
+      "titleZh": "Lattice PMX → PBR 转换",
+      "titleEn": "Lattice PMX → PBR Conversion",
+      "unlisted": false
+    },
+    {
       "slug": "guides/proxy-integration",
       "titleZh": "把内容接入 Proxy Kernel",
       "titleEn": "Integrating Content With the Proxy Kernel",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/shader-dsl",
+      "titleZh": "Java Shader DSL 参考",
+      "titleEn": "Java Shader DSL Reference",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/testkit",
+      "titleZh": "Testkit 游戏内测试",
+      "titleEn": "Testkit in-game tests",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/verification",
+      "titleZh": "构建与验证入口",
+      "titleEn": "Build and Verification Entries",
+      "unlisted": false
+    },
+    {
+      "slug": "guides/wardrobe-example",
+      "titleZh": "真实素材换装与 MC 装备示例",
+      "titleEn": "Real-Asset Wardrobe Swap and MC Equipment Example",
       "unlisted": false
     },
     {
@@ -913,405 +781,15 @@
       "unlisted": false
     },
     {
-      "slug": "guides/offline-rendering",
-      "titleZh": "离屏输出与多机位渲染",
-      "titleEn": "Offscreen Output and Multi-Camera Rendering",
-      "unlisted": false
-    },
-    {
-      "slug": "guides/nebula-demo",
-      "titleZh": "Nebula 曲速飞行 demo",
-      "titleEn": "Nebula Warp Flight Demo",
-      "unlisted": false
-    },
-    {
-      "slug": "guides/wardrobe-example",
-      "titleZh": "真实素材换装与 MC 装备示例",
-      "titleEn": "Real-Asset Wardrobe Swap and MC Equipment Example",
-      "unlisted": false
-    },
-    {
-      "slug": "guides/verification",
-      "titleZh": "构建与验证入口",
-      "titleEn": "Build and Verification Entries",
-      "unlisted": false
-    },
-    {
-      "slug": "guides/create/multi-bogey-carriage",
-      "titleZh": "多转向架列车车厢",
-      "titleEn": "Multi-Bogey Train Carriages",
-      "unlisted": false
-    },
-    {
-      "slug": "guides/create/carriage-posture",
-      "titleZh": "车厢垂直姿态",
-      "titleEn": "Carriage Vertical Posture",
-      "unlisted": false
-    },
-    {
       "slug": "reference/README",
-      "titleZh": "API Reference",
-      "titleEn": "API Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/core-registration",
-      "titleZh": "Core 模组入口与注册系统（modules/core）",
-      "titleEn": "Core Mod Entry and Registration System (modules/core)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/core-runtime",
-      "titleZh": "Core 运行时基础设施与内容子系统（modules/core）",
-      "titleEn": "Core Runtime Infrastructure and Content Subsystems (modules/core)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/inject",
-      "titleZh": "Inject 依赖注入与环境装配（modules/inject）",
-      "titleEn": "Inject Dependency Injection and Environment Wiring (modules/inject)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/utils",
-      "titleZh": "Utils 工具模块（modules/utils）",
-      "titleEn": "Utils Module (modules/utils)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/lifecycle",
-      "titleZh": "生命周期与初始化顺序",
-      "titleEn": "Lifecycle and Initialization Order",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/configuration",
-      "titleZh": "配置项",
-      "titleEn": "Configuration Options",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/extensions",
-      "titleZh": "扩展点目录",
-      "titleEn": "Extension Point Catalog",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/sidedness",
-      "titleZh": "侧边模型",
-      "titleEn": "Sidedness Model",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/gradle-and-codegen",
-      "titleZh": "Gradle 插件、代码生成与资源编译参考",
-      "titleEn": "Gradle Plugins, Codegen, and Resource Compiler Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/library-packaging",
-      "titleZh": "库打包、阴影重定位与多版本结构参考",
-      "titleEn": "Library Packaging, Shade Relocation, and Multiversion Structure Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/modelling/README",
-      "titleZh": "Modelling 模块",
-      "titleEn": "Modelling Module",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/model-posing",
-      "titleZh": "通用模型姿态与动画 API",
-      "titleEn": "Generic model posing and animation API",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/model-assembly",
-      "titleZh": "Model 组装与穿搭缓存 API",
-      "titleEn": "Model assembly and outfit cache API",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/minecraft-model-assembly",
-      "titleZh": "Minecraft 穿搭资源与实例切换 API",
-      "titleEn": "Minecraft outfit resources and instance switching API",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/mc-model-components",
-      "titleZh": "Minecraft 模型附加组件 v1",
-      "titleEn": "Minecraft Model Components v1",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/anchors",
-      "titleZh": "Anchor 与 Minecraft 装备挂接",
-      "titleEn": "Anchor and Minecraft equipment attachment",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/skeleton-dynamics",
-      "titleZh": "Skeleton Dynamics API Reference",
-      "titleEn": "Skeleton Dynamics API Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/physics",
-      "titleZh": "Physics、IK 与 ModelTickLoop API",
-      "titleEn": "Physics, IK, and ModelTickLoop API",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/mmd-ragdoll",
-      "titleZh": "PMX 与 glTF 布娃娃配置",
-      "titleEn": "PMX and glTF Ragdoll Configuration",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/camera-animation",
-      "titleZh": "摄像机控制与动画轨道",
-      "titleEn": "Camera Control and Animation Tracks",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/fsm",
-      "titleZh": "状态机与动画剪辑 JSON 参考",
-      "titleEn": "State Machine and Animation Clip JSON Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/multiplexer",
-      "titleZh": "模型变体选择（Multiplexer）参考",
-      "titleEn": "Model Variant Selection (Multiplexer) Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/effect-rendering",
-      "titleZh": "Lattice 自定义渲染规范",
-      "titleEn": "Lattice Custom Rendering Specification",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/shader-dsl",
-      "titleZh": "Java Shader DSL 参考",
-      "titleEn": "Java Shader DSL Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/effects-and-postfx",
-      "titleZh": "托管效果与后处理",
-      "titleEn": "Managed Effects and Post-Processing",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/builtin-effects-and-audio",
-      "titleZh": "内置效果、水体仿真与空间音频参考",
-      "titleEn": "Built-in Effects, Water Simulation, and Spatial Audio Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/volumetric-clouds",
-      "titleZh": "天空体积云与积雨云实例",
-      "titleEn": "Sky Volumetric Clouds and Cumulonimbus Instances",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/uml-render-framework",
-      "titleZh": "UML 渲染 framework 与后端接口",
-      "titleEn": "UML rendering framework and backend interfaces",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/rendering-backends",
-      "titleZh": "渲染后端接入参考",
-      "titleEn": "Rendering backend integration reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/iris-compat",
-      "titleZh": "Iris 兼容层参考",
-      "titleEn": "Iris Compatibility Layer Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/render-scheduling",
-      "titleZh": "模型渲染调度（Render Scheduling）",
-      "titleEn": "Model render scheduling (Render Scheduling)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/render-alpha-passes",
-      "titleZh": "模型材质 Alpha 渲染参考",
-      "titleEn": "Model Material Alpha Rendering Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/pbr",
-      "titleZh": "Lattice PMX → PBR 转换",
-      "titleEn": "Lattice PMX → PBR Conversion",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/model-depth-bias",
-      "titleZh": "模型深度偏移",
-      "titleEn": "Model Depth Bias",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/item-model-renderers",
-      "titleZh": "ItemModelRenderers / ItemModelRenderer",
-      "titleEn": "ItemModelRenderers / ItemModelRenderer",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/frame-output",
-      "titleZh": "MC 最终画面离屏输出",
-      "titleEn": "MC final frame offscreen output",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/cameras",
-      "titleZh": "Player / Free / Fixed Camera",
-      "titleEn": "Player / Free / Fixed Camera",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/multi-camera-output",
-      "titleZh": "多机位输出契约",
-      "titleEn": "Multi-camera output contract",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/minecraft-model-preview",
-      "titleZh": "Minecraft 结构与 Create 模型预览",
-      "titleEn": "Minecraft structures and Create model previews",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/ui-model-preview",
-      "titleZh": "UI 模型预览",
-      "titleEn": "UI model previews",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/world-ui-input",
-      "titleZh": "世界空间 UI 与自由光标输入",
-      "titleEn": "World UI and Free-Cursor Input",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/ldlib-compose",
-      "titleZh": "LDLib2 Compose 接入",
-      "titleEn": "LDLib2 Compose Integration",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/README",
-      "titleZh": "数据驱动注册专题",
-      "titleEn": "Data-Driven Registration",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/schema",
-      "titleZh": "数据驱动 JSON 格式规范（schema）",
-      "titleEn": "Data-driven JSON format specification (schema)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/block-state-properties",
-      "titleZh": "数据驱动方块状态属性",
-      "titleEn": "Data-driven block-state properties",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/shapes",
-      "titleZh": "数据驱动形状（shapes）",
-      "titleEn": "Data-Driven Shapes",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/api-registration",
-      "titleZh": "数据驱动注册期 API（JsonTreeBuilder、索引与内容分派）",
-      "titleEn": "Data-driven registration-phase API (JsonTreeBuilder, index, and content dispatch)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/api-extension",
-      "titleZh": "数据驱动扩展 API（TypeHandler、BuildContext 与属性解析器）",
-      "titleEn": "Data-driven extension API (TypeHandler, BuildContext, and property parsers)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/api-diagnostics",
-      "titleZh": "数据驱动诊断 API（Diagnostics、命令与错误分类）",
-      "titleEn": "Data-Driven Diagnostics API (Diagnostics, Commands, and Error Classification)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/data-driven/api-reload",
-      "titleZh": "数据驱动重载 API（含可断言的纯函数面与调用示例）",
-      "titleEn": "Data-Driven Reload API (Including the Assertable Pure-Function Surface and Call Examples)",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/resource-platform",
-      "titleZh": "统一资源平台与 Script Ticket",
-      "titleEn": "Unified Resource Platform and Script Tickets",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/vfs",
-      "titleZh": "虚拟文件系统（VFS）",
-      "titleEn": "Virtual file systems",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/scripting",
-      "titleZh": "Scripting 与 Javet 运行时参考",
-      "titleEn": "Scripting and Javet Runtime Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/formula/README",
-      "titleZh": "Formula 模块",
-      "titleEn": "Formula Module",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/create-integration",
-      "titleZh": "Create 模块集成参考",
-      "titleEn": "Create Module Integration Reference",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/moving-scene-hosts",
-      "titleZh": "移动结构上的场景与 UI",
-      "titleEn": "Scenes and UI on moving structures",
-      "unlisted": false
-    },
-    {
-      "slug": "reference/sable-scene-hosts",
-      "titleZh": "航空学 / Sable 的场景宿主",
-      "titleEn": "Aeronautics / Sable scene hosts",
+      "titleZh": "Javadoc",
+      "titleEn": "Javadoc",
       "unlisted": false
     },
     {
       "slug": "explanation/README",
       "titleZh": "原理与设计",
       "titleEn": "Explanations and Design",
-      "unlisted": false
-    },
-    {
-      "slug": "explanation/threads",
-      "titleZh": "线程模型",
-      "titleEn": "Threading Model",
-      "unlisted": false
-    },
-    {
-      "slug": "explanation/proxy/README",
-      "titleZh": "Proxy：Minecraft 元素与动画系统之间的适配层",
-      "titleEn": "Proxy: An Adapter Between Minecraft Elements and Animation",
       "unlisted": false
     },
     {
@@ -1327,21 +805,21 @@
       "unlisted": false
     },
     {
-      "slug": "explanation/camera-animation",
-      "titleZh": "摄像机与共享动画时间轴原理",
-      "titleEn": "How cameras and the shared animation timeline work",
+      "slug": "explanation/create/carriage-posture",
+      "titleZh": "车厢垂直姿态原理",
+      "titleEn": "How Carriage Posture Works",
       "unlisted": false
     },
     {
-      "slug": "explanation/data-driven-registration",
-      "titleZh": "数据驱动注册原理",
-      "titleEn": "How data-driven registration works",
+      "slug": "explanation/create/multi-bogey-carriage",
+      "titleZh": "多转向架车厢原理",
+      "titleEn": "How Multi-Bogey Carriages Work",
       "unlisted": false
     },
     {
       "slug": "explanation/data-driven/README",
-      "titleZh": "Lattice 数据驱动系统",
-      "titleEn": "Lattice Data-Driven System",
+      "titleZh": "数据驱动系统",
+      "titleEn": "Data-Driven System",
       "unlisted": false
     },
     {
@@ -1393,9 +871,33 @@
       "unlisted": false
     },
     {
+      "slug": "explanation/proxy/README",
+      "titleZh": "Proxy",
+      "titleEn": "Proxy",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/camera-animation",
+      "titleZh": "摄像机与共享动画时间轴原理",
+      "titleEn": "How cameras and the shared animation timeline work",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/data-driven-registration",
+      "titleZh": "数据驱动注册原理",
+      "titleEn": "How data-driven registration works",
+      "unlisted": false
+    },
+    {
       "slug": "explanation/effect-rendering",
       "titleZh": "自定义渲染管线原理",
       "titleEn": "How custom render pipelines work",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/extensions",
+      "titleZh": "扩展点目录",
+      "titleEn": "Extension Point Catalog",
       "unlisted": false
     },
     {
@@ -1408,6 +910,12 @@
       "slug": "explanation/fsm",
       "titleZh": "分层动画状态机原理",
       "titleEn": "How the layered animation state machine works",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/lifecycle",
+      "titleZh": "生命周期与初始化顺序",
+      "titleEn": "Lifecycle and Initialization Order",
       "unlisted": false
     },
     {
@@ -1465,9 +973,27 @@
       "unlisted": false
     },
     {
+      "slug": "explanation/sidedness",
+      "titleZh": "侧边模型",
+      "titleEn": "Sidedness Model",
+      "unlisted": false
+    },
+    {
       "slug": "explanation/skeleton-dynamics",
       "titleZh": "通用骨骼物理、IK 与闭环约束原理",
       "titleEn": "How generic skeleton physics, IK, and closure constraints work",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/testkit",
+      "titleZh": "Testkit：两种执行形态、线程桥与多人屏障",
+      "titleEn": "Testkit: two execution shapes, the thread bridge, and multiplayer barriers",
+      "unlisted": false
+    },
+    {
+      "slug": "explanation/threads",
+      "titleZh": "线程模型",
+      "titleEn": "Threading Model",
       "unlisted": false
     },
     {
@@ -1486,18 +1012,6 @@
       "slug": "explanation/world-ui-input",
       "titleZh": "世界空间 UI 输入设计",
       "titleEn": "World UI Input Design",
-      "unlisted": false
-    },
-    {
-      "slug": "explanation/create/multi-bogey-carriage",
-      "titleZh": "多转向架车厢原理",
-      "titleEn": "How Multi-Bogey Carriages Work",
-      "unlisted": false
-    },
-    {
-      "slug": "explanation/create/carriage-posture",
-      "titleZh": "车厢垂直姿态原理",
-      "titleEn": "How Carriage Posture Works",
       "unlisted": false
     },
     {
@@ -1559,48 +1073,6 @@
       "titleZh": "换装示例验证记录与性能基线",
       "titleEn": "Wardrobe Example Verification Record and Performance Baseline",
       "unlisted": false
-    },
-    {
-      "slug": "explanation/testkit",
-      "titleZh": "Testkit：两种执行形态、线程桥与多人屏障",
-      "titleEn": "Testkit: two execution shapes, the thread bridge, and multiplayer barriers",
-      "unlisted": true
-    },
-    {
-      "slug": "guides/film-capture",
-      "titleZh": "影片录制（官网演示）",
-      "titleEn": "Film capture (website cinematics)",
-      "unlisted": true
-    },
-    {
-      "slug": "guides/testkit",
-      "titleZh": "Testkit 游戏内测试",
-      "titleEn": "Testkit in-game tests",
-      "unlisted": true
-    },
-    {
-      "slug": "json-resource-bindings",
-      "titleZh": "JSON resource bindings",
-      "titleEn": "JSON Resource Bindings",
-      "unlisted": true
-    },
-    {
-      "slug": "reference/game-scripting",
-      "titleZh": "游戏脚本 API",
-      "titleEn": "游戏脚本 API",
-      "unlisted": true
-    },
-    {
-      "slug": "reference/minecraft-model-dimensions-design",
-      "titleZh": "3D 模型方块尺寸接口设计",
-      "titleEn": "3D Model Block Dimensions Interface Design",
-      "unlisted": true
-    },
-    {
-      "slug": "reference/testkit",
-      "titleZh": "Testkit 游戏内测试 API",
-      "titleEn": "Testkit In-Game Test API",
-      "unlisted": true
     }
   ]
 }

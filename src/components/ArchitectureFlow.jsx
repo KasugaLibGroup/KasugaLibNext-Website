@@ -28,7 +28,7 @@ export function ArchitectureFlow({ lang }) {
               y="24"
               width="128"
               height="68"
-              rx="4"
+              rx="12"
               fill={selectedKey === "host" ? "var(--bg-muted)" : "var(--bg-elevated)"}
               stroke={selectedKey === "host" ? "var(--brand)" : "var(--border-subtle)"}
               strokeWidth={selectedKey === "host" ? "2.2" : "1.6"}
@@ -47,7 +47,7 @@ export function ArchitectureFlow({ lang }) {
               y="24"
               width="128"
               height="68"
-              rx="4"
+              rx="12"
               fill={selectedKey === "scope" ? "var(--bg-muted)" : "var(--bg-elevated)"}
               stroke={selectedKey === "scope" ? "var(--brand)" : "var(--border-subtle)"}
               strokeWidth={selectedKey === "scope" ? "2.2" : "1.6"}
@@ -66,7 +66,7 @@ export function ArchitectureFlow({ lang }) {
               y="24"
               width="128"
               height="68"
-              rx="4"
+              rx="12"
               fill={selectedKey === "render" ? "var(--bg-muted)" : "var(--bg-elevated)"}
               stroke={selectedKey === "render" ? "var(--brand)" : "var(--border-subtle)"}
               strokeWidth={selectedKey === "render" ? "2.2" : "1.6"}
@@ -85,7 +85,7 @@ export function ArchitectureFlow({ lang }) {
               y="24"
               width="126"
               height="68"
-              rx="4"
+              rx="12"
               fill={selectedKey === "resources" ? "var(--bg-muted)" : "var(--bg-elevated)"}
               stroke={selectedKey === "resources" ? "var(--brand)" : "var(--border-subtle)"}
               strokeWidth={selectedKey === "resources" ? "2.2" : "1.6"}

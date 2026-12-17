@@ -99,7 +99,6 @@ export function SearchDialog({ lang, isOpen, onClose }) {
         if (controller.signal.aborted) return;
         setLoadedLang(lang);
         for (const item of data) {
-          if (item.section === "API Reference") item.section = lang === "zh" ? "专题参考" : "Topic Guides";
         }
         setIndex(data);
       })

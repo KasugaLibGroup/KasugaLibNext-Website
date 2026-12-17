@@ -1,5 +1,5 @@
-// Extracts the complete bilingual navigation tree from KasugaLib-Documentation/mkdocs.yml
-// (with a deterministic fallback) and registers newly added public pages such as data-driven/shapes.md.
+// Extracts the bilingual navigation tree from KasugaLib-Documentation/mkdocs.yml
+// and falls back to deterministic discovery when the deployment config is unavailable.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -83,24 +83,7 @@ function parseMkdocsConfig(mkdocsPath) {
     }
   }
 
-  // Ensure reference/data-driven/shapes.md is included if missing from mkdocs.yml
-  const ensureShapes = (nodes) => {
-    for (const node of nodes) {
-      if (node.type === "group" && node.indexPath === "reference/data-driven/README.md") {
-        const hasShapes = node.children.some((c) => c.mdPath === "reference/data-driven/shapes.md");
-        if (!hasShapes) {
-          node.children.splice(2, 0, {
-            type: "page",
-            titleZh: "数据驱动形状（shapes）",
-            titleEn: "Data-Driven Shapes",
-            mdPath: "reference/data-driven/shapes.md"
-          });
-        }
-      }
-      if (node.children) ensureShapes(node.children);
-    }
-  };
-  ensureShapes(root);
+
 
   return root;
 }

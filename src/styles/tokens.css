@@ -3,48 +3,63 @@
 @layer theme {
   :root {
     color-scheme: light;
-    --color-ink: #0c0e12;
-    --color-paper: #eff1f4;
-    --color-hover-grey: #e9ecf0;
-    --color-hairline: #cdd2d9;
-    --color-link-blue: #2459e0;
+    --color-ink: #0b0d11;
+    --color-paper: #f2f3f5;
+    --color-hover-grey: #e7eaee;
+    --color-hairline: #d7dce3;
+    --color-link-blue: #1f55e6;
     --color-marker-red: #d93549;
 
     --bg-canvas: var(--color-paper);
-    --bg-subtle: var(--color-paper);
-    --bg-elevated: #fff;
+    --bg-subtle: #eceef1;
+    --bg-elevated: #ffffff;
     --bg-muted: var(--color-hover-grey);
-    --bg-pressed: #dfe3e9;
+    --bg-pressed: #d9dee5;
+    --bg-ink: #090b0e;
+    --bg-ink-elevated: #14171c;
+    --bg-ink-muted: #1d2127;
+
     --text-primary: var(--color-ink);
-    --text-secondary: #303741;
-    --text-muted: #505b69;
-    /* Deeper text blue keeps small links readable on paper. */
+    --text-secondary: #343b45;
+    --text-muted: #5c6674;
+    --text-on-ink: #ffffff;
+    --text-on-ink-muted: #b9c0ca;
     --link-text: #1449c8;
-    --brand: var(--color-link-blue);
+    --brand: var(--color-ink);
     --border-subtle: var(--color-hairline);
+    --border-strong: #b4bdc9;
+    --border-on-ink: #2c3139;
     --error-text: #a82727;
 
-    --code-bg: var(--bg-elevated);
-    --code-text: var(--text-primary);
-    --code-muted: var(--text-muted);
-    --overlay: rgb(10 20 45 / 0.28);
-    --shadow-popover: 0 8px 24px rgb(15 15 15 / 0.12);
+    --code-bg: #0d1014;
+    --code-bg-bar: #14181e;
+    --code-border: #282e36;
+    --code-text: #f4f7fb;
+    --code-muted: #aab4c1;
+    --overlay: rgb(5 7 10 / 0.6);
+    --shadow-popover: 0 18px 50px rgb(5 8 15 / 0.24);
 
     --font-sans: "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
     --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --text-display: 32px;
-    --text-heading: 24px;
+    --text-display: clamp(40px, 5.2vw, 64px);
+    --text-heading: clamp(30px, 3.6vw, 48px);
     --text-subheading: 20px;
-    --text-body-lg: 16px;
-    --text-body: 14px;
+    --text-body-lg: 17px;
+    --text-body: 15px;
     --text-label: 12px;
     --header-height: 64px;
     --container-max: 1200px;
-    --page-max: 708px;
+    --page-max: 760px;
     --page-gutter: 24px;
-    --section-gap: 48px;
-    --radius: 2px;
-    --hover-transition: background-color 150ms ease;
+    --section-gap: clamp(48px, 6.5vw, 104px);
+    --grid-gap: 16px;
+    --radius-control: 999px;
+    --radius-panel: 16px;
+    --radius-card: 12px;
+    --radius-code: 12px;
+    --radius-inline: 6px;
+    --radius: var(--radius-card);
+    --hover-transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     accent-color: var(--link-text);
   }
 
@@ -52,17 +67,23 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
     --color-ink: #f5f7fa;
-    --color-paper: #0c0e11;
-    --color-hover-grey: #22262c;
-    --color-hairline: #383e47;
-    --bg-elevated: #191c21;
-    --bg-pressed: #2c323a;
-    --text-secondary: #ced4dc;
-    --text-muted: #adb6c2;
+    --color-paper: #0b0d10;
+    --color-hover-grey: #20252d;
+    --color-hairline: #2a3039;
+    --bg-canvas: var(--color-paper);
+    --bg-subtle: #13161b;
+    --bg-elevated: #161a20;
+    --bg-muted: var(--color-hover-grey);
+    --bg-pressed: #29303a;
+    --text-secondary: #d2d8e1;
+    --text-muted: #9aa5b5;
     --link-text: #90b6ff;
-    --color-link-blue: #729eff;
+    --brand: #ffffff;
+    --border-subtle: var(--color-hairline);
+    --border-strong: #3b4450;
     --error-text: #ffa6a0;
-    --overlay: rgb(0 0 0 / 0.5);
+    --overlay: rgb(0 0 0 / 0.68);
+    --shadow-popover: 0 20px 60px rgb(0 0 0 / 0.5);
   }
 
   @media (max-width: 639px) {
@@ -76,10 +97,15 @@
       --bg-elevated: Canvas;
       --color-hairline: GrayText;
       --color-hover-grey: ButtonFace;
+      --bg-canvas: Canvas;
+      --bg-subtle: Canvas;
+      --bg-muted: ButtonFace;
+      --bg-pressed: ButtonFace;
       --text-secondary: CanvasText;
       --text-muted: GrayText;
       --link-text: LinkText;
       --color-link-blue: Highlight;
+      --brand: CanvasText;
     }
   }
 }

@@ -1,36 +1,50 @@
 @layer pages {
-  .showcase-page, .modules-page {
-    padding-block: clamp(36px, 5vw, 80px) 72px;
+  .showcase-page,
+  .modules-page {
+    padding-block: clamp(36px, 5vw, 72px) clamp(64px, 7vw, 96px);
   }
 
   .page-heading {
-    border-block-end: 1px solid var(--border-subtle);
-    margin-block-end: 32px;
-    padding-block-end: 28px;
+    margin-block-end: clamp(28px, 3.5vw, 48px);
+    max-inline-size: 860px;
   }
 
   .page-heading h1 {
-    font-size: clamp(32px, 4.25vw, 56px);
+    font-size: var(--text-display);
     font-weight: 700;
     letter-spacing: -0.035em;
-    margin-block-end: 12px;
+    margin-block-end: 14px;
   }
 
-  .page-heading p, .showcase-description {
+  .page-heading p,
+  .page-heading .section-sub,
+  .showcase-description {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: 17px;
+    line-height: 1.7;
+    max-inline-size: 72ch;
   }
 
   .showcase-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 18px;
+    gap: 20px;
   }
 
   .showcase-demo {
     min-inline-size: 0;
-    padding: 0;
+    display: grid;
     grid-template-rows: auto 1fr;
+    padding: 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    transition: var(--hover-transition);
+  }
+
+  .showcase-demo:hover {
+    border-color: var(--border-strong);
   }
 
   .showcase-demo video {
@@ -39,35 +53,37 @@
     block-size: auto;
     aspect-ratio: 16 / 9;
     background: #080a0d;
-    border-radius: var(--radius);
   }
 
   .showcase-details {
     display: grid;
     gap: 8px;
     grid-template-rows: auto auto 1fr auto;
-    padding: 6px 20px 22px;
+    padding: 20px 22px 24px;
   }
 
   .showcase-details h2 {
-    font-size: var(--text-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .showcase-topics {
     color: var(--text-muted);
-    font: 0.875rem var(--font-mono);
+    font: 12px/1.5 var(--font-mono);
   }
-
-
-  .showcase-details a:hover { text-decoration-thickness: 2px; }
 
   .showcase-details a {
     color: var(--link-text);
     justify-self: start;
-    margin-block-start: 4px;
+    margin-block-start: 6px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
+  .showcase-details a:hover {
+    text-decoration-thickness: 2px;
+  }
 }

@@ -95,7 +95,7 @@ export function ShowcaseBackground({ lang, children }) {
                 aria-label={demo[lang].title}
                 onClick={() => selectChapter(index)}
               >
-                <span className="reel-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="reel-number">{String(index + 1)}</span>
                 <span className="reel-title">{demo[lang].title}</span>
               </button>
             ))}

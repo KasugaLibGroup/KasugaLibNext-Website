@@ -69,7 +69,7 @@ export function HomePage({ lang }) {
               </picture>
             </h1>
             <p className="hero-lead">
-              {isZh ? "为 Minecraft 1.21.1 打造的 NeoForge 模组开发库。" : "A modular library for Minecraft 1.21.1 on NeoForge."}
+              {isZh ? "为 Minecraft 1.21.1 NeoForge 打造的模组开发库。" : "A library for Minecraft 1.21.1 on NeoForge."}
               <span>{isZh ? "从方块注册到骨骼动画、实时光照与物理模拟。" : "Register blocks, animate models and bring scenes to life with real-time lighting and physics."}</span>
             </p>
             <div className="hero-cta-group">
@@ -106,8 +106,8 @@ export function HomePage({ lang }) {
             <dd className="hero-stat-value">8+</dd>
           </div>
           <div className="hero-stat">
-            <dt className="hero-stat-label">{isZh ? "依赖注入" : "Dependency injection"}</dt>
-            <dd className="hero-stat-value">Micronaut 4.9</dd>
+            <dt className="hero-stat-label">{isZh ? "支持的模型格式" : "Model formats"}</dt>
+            <dd className="hero-stat-value">6</dd>
           </div>
         </dl>
 
@@ -203,8 +203,8 @@ export function HomePage({ lang }) {
             <h2 id="evidence-heading">{isZh ? "测试结果和使用案例" : "Benchmarks and an example mod"}</h2>
             <p className="section-sub">
               {isZh
-                ? "下面是虚拟文件系统（VFS）、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 Lattice 仓库里。"
-                : "These results come from tests of the virtual file system (VFS), the model cache, and the Nebula demo. The test scripts and examples are in the Lattice repository."}
+                ? "下面是资源包文件系统、模型缓存和 Nebula 演示的测试结果。测试用的脚本和示例都在 Lattice 仓库里。"
+                : "These results come from tests of the resource file system, model cache, and the Nebula demo. The test scripts and examples are in the Lattice repository."}
             </p>
           </header>
 

@@ -212,7 +212,7 @@
   .reel-toggle:hover { background: #ffffff25; }
   .reel-chapter { position: relative; gap: 10px; color: #bac5da; }
   .reel-chapter:is(:hover, [aria-current]) { color: white; }
-  .reel-number { font: 13px var(--font-mono); }
+  .reel-number { font-size: 13px; }
   .reel-chapter[aria-current] .reel-number { color: #91bdff; }
   .reel-chapter[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; block-size: 2px; background: #6097ff; }
   .reel-link { margin-inline-start: auto; gap: 10px; min-block-size: 44px; font-weight: 600; color: #fff; text-decoration: none; }
@@ -326,6 +326,7 @@
   .swiss-home :is(.code-tabs, .arch-diagram-wrap, .starter-controls, .bench-card, .arch-node-btn) {
     border: 0;
     padding-inline: 0;
+    background: transparent;
   }
 
   .swiss-home :is(.code-tablist, .code-panel-bar, .code-surface pre) {

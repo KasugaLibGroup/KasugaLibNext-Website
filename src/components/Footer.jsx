@@ -22,8 +22,8 @@ export function Footer({ lang }) {
             <h2><img className="wordmark" src="/lattice.svg" alt="Lattice" width="104" height="24" /></h2>
             <p>
               {isZh
-                ? `面向 Minecraft ${SITE_META.mcVersion} / NeoForge ${SITE_META.neoVersion}（Java ${SITE_META.javaVersion}）的模块化渲染、骨骼物理、数据驱动与 Create 集成基础库。`
-                : `Modular rendering, skeletal physics, data-driven content, and Create 6 integration toolkit for Minecraft ${SITE_META.mcVersion} / NeoForge ${SITE_META.neoVersion} (Java ${SITE_META.javaVersion}).`}
+                ? `面向 Minecraft ${SITE_META.mcVersion} / NeoForge 的渲染、骨骼动画、物理、数据驱动与 Create 集成基础库。`
+                : `Rendering, skeletal animation, physics, data-driven content, and Create 6 integration for Minecraft ${SITE_META.mcVersion} on NeoForge.`}
             </p>
           </div>
 

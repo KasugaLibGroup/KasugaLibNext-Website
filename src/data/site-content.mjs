@@ -96,7 +96,7 @@ export const PILLARS = {
     {
       id: "core-di",
       title: "注册方块、物品和服务",
-      body: "用 RegistryGroup 把注册项放在一起，方块、流体和网络消息就能共用命名和注册规则。Micronaut 4.9.10 在编译时准备好组件之间的依赖，客户端组件可以用 @BeanOnlyIn.Client 单独加载。",
+      body: "用 RegistryGroup 把注册项放在一起，方块、流体和网络消息就能共用命名和注册规则。客户端和服务端的代码各自加载，不会互相干扰，不需要自己写加载判断。",
       modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
       linkText: "阅读注册参考",
@@ -152,7 +152,7 @@ export const PILLARS = {
     {
       id: "core-di",
       title: "Register blocks, items, and services",
-      body: "Put related entries in a RegistryGroup so blocks, fluids, and network messages can share namespacing and registration rules. Micronaut 4.9.10 wires up components at compile time. Use @BeanOnlyIn.Client for code that only loads on the client.",
+      body: "Put related entries in a RegistryGroup so blocks, fluids, and network messages can share namespacing and registration rules. Client and server code load separately without manual checks.",
       modules: ":modules:core, :modules:inject, :modules:generator",
       docSlug: "reference/core-registration",
       linkText: "Registration Reference",
@@ -458,16 +458,16 @@ export const MODULES_CATALOG = [
 
 export const BENCHMARKS = {
   zh: [
-    { label: "VFS 在 10,000 个文件中提交一次 1 KiB 写入", detail: "34.68 ms → 0.46 ms（Apple M3 Max / Java 21）", metric: "75× 加速", fill: "92%" },
-    { label: "VFS 分块写入 64 MiB 时的临时内存", detail: "峰值从 192 MiB 降到 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
-    { label: "重新接入已挂载的 ZIP（10,000 个文件）", detail: "11.91 ms → 0.0011 ms（同句柄共享索引）", metric: "10,800×", fill: "96%" },
+    { label: "资源包含 10,000 个文件时写入一次 1 KiB 数据", detail: "34.68 ms → 0.46 ms（Apple M3 Max / Java 21）", metric: "75× 加速", fill: "92%" },
+    { label: "分块写入 64 MiB 时的临时内存", detail: "峰值从 192 MiB 降到 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
+    { label: "重新扫描含 10,000 个文件的 ZIP 资源包", detail: "11.91 ms → 0.0011 ms（同句柄共享索引）", metric: "10,800×", fill: "96%" },
     { label: "查询已缓存的 RibbonDress 模型", detail: "模型有 21,397 个顶点和 263 根骨骼。复用已有请求查缓存，只计查询时间，取中位数。", metric: "0.041 µs", fill: "95%" },
     { label: "Nebula 曲速飞行演示（4K60）", detail: "使用 3 张 RGBA16F 渲染缓冲区、体积光散射和共享时钟。", metric: "3840×2160@60", fill: "88%" }
   ],
   en: [
-    { label: "One 1 KiB VFS write in a tree of 10,000 files", detail: "34.68 ms → 0.46 ms (Apple M3 Max / Java 21)", metric: "75× faster", fill: "92%" },
-    { label: "Temporary memory for a 64 MiB chunked VFS write", detail: "Peak allocation fell from 192 MiB to 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
-    { label: "Reusing a mounted ZIP with 10,000 files", detail: "11.91 ms → 0.0011 ms (shared ZipFile index)", metric: "10,800×", fill: "96%" },
+    { label: "One 1 KiB write in a resource tree with 10,000 files", detail: "34.68 ms → 0.46 ms (Apple M3 Max / Java 21)", metric: "75× faster", fill: "92%" },
+    { label: "Temporary memory for a 64 MiB chunked write", detail: "Peak allocation fell from 192 MiB to 0.069 MiB", metric: "99.96% ↓", fill: "98%" },
+    { label: "Rescanning a ZIP resource pack with 10,000 files", detail: "11.91 ms → 0.0011 ms (shared ZipFile index)", metric: "10,800×", fill: "96%" },
     { label: "Looking up a cached RibbonDress model", detail: "The model has 21,397 vertices and 263 bones. This is the median lookup time when reusing the same request.", metric: "0.041 µs", fill: "95%" },
     { label: "Nebula warp flight demo (4K60)", detail: "Uses 3 RGBA16F render buffers, volumetric lighting, and a shared clock.", metric: "3840×2160@60", fill: "88%" }
   ]

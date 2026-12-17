@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer.jsx";
+import { JavadocPage } from "./pages/JavadocPage.jsx";
 import { Header } from "./components/Header.jsx";
 import { SearchDialog } from "./components/SearchDialog.jsx";
 import { useColorScheme } from "./hooks/useColorScheme.js";
@@ -83,6 +84,7 @@ export function App() {
           <Route path="/modules" element={<ModulesPage lang="zh" />} />
           <Route path="/showcase" element={<ShowcasePage lang="zh" />} />
           <Route path="/docs" element={<Navigate to="/docs/README" replace />} />
+          <Route path="/docs/reference/README" element={<JavadocPage lang="zh" />} />
           <Route path="/docs/*" element={<DocsPage lang="zh" resolvedDark={colorScheme.resolvedDark} />} />
 
           <Route path="/en" element={<HomePage lang="en" />} />
@@ -90,6 +92,7 @@ export function App() {
           <Route path="/en/modules" element={<ModulesPage lang="en" />} />
           <Route path="/en/showcase" element={<ShowcasePage lang="en" />} />
           <Route path="/en/docs" element={<Navigate to="/en/docs/README" replace />} />
+          <Route path="/en/docs/reference/README" element={<JavadocPage lang="en" />} />
           <Route path="/en/docs/*" element={<DocsPage lang="en" resolvedDark={colorScheme.resolvedDark} />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />

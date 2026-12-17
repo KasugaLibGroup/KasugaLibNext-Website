@@ -1,25 +1,21 @@
-import { useState } from "react";
+import { useQueryChoice } from "../hooks/useQueryChoice.js";
 import { ARCH_NODES } from "../data/site-content.mjs";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
 export function ArchitectureFlow({ lang }) {
   const isZh = lang === "zh";
   const viewNavigate = useViewNavigate();
-  const [selectedKey, setSelectedKey] = useState("host");
 
   const nodes = ARCH_NODES[lang];
-  const current = nodes[selectedKey] || nodes.host;
+  const [selectedKey, selectNode] = useQueryChoice("stage", Object.keys(nodes));
+  const current = nodes[selectedKey];
   const docsBase = isZh ? "/docs" : "/en/docs";
 
-  const selectNode = (key) => {
-    setSelectedKey(key);
-  };
-
   const buttons = [
-    { key: "host", tag: "01", name: isZh ? "游戏对象" : "Game objects" },
-    { key: "scope", tag: "02", name: isZh ? "动画和物理" : "Animation and physics" },
-    { key: "render", tag: "03", name: isZh ? "绘制画面" : "Drawing a frame" },
-    { key: "resources", tag: "04", name: isZh ? "资源和脚本" : "Resources and scripts" }
+    { key: "host", name: isZh ? "游戏对象" : "Game objects" },
+    { key: "scope", name: isZh ? "动画和物理" : "Animation and physics" },
+    { key: "render", name: isZh ? "绘制画面" : "Drawing a frame" },
+    { key: "resources", name: isZh ? "资源和脚本" : "Resources and scripts" }
   ];
 
   return (
@@ -112,7 +108,6 @@ export function ArchitectureFlow({ lang }) {
                 aria-pressed={selectedKey === b.key}
                 onClick={() => selectNode(b.key)}
               >
-                <span className="arch-node-tag">{b.tag}</span>
                 <span className="arch-node-name">{b.name}</span>
               </button>
             ))}
@@ -121,9 +116,6 @@ export function ArchitectureFlow({ lang }) {
 
         <div className="arch-inspector" aria-live="polite">
           <div>
-            <span className="arch-stage-label">
-              {current.badge}
-            </span>
             <h3>{current.title}</h3>
             <p className="muted" style={{ marginBlock: "0.65rem 0.9rem", fontSize: "0.93rem" }}>
               {current.summary}

@@ -10,6 +10,15 @@
     scroll-padding-top: calc(var(--header-height) + 1.5rem);
   }
 
+  :where(button, a, summary, label, input) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--brand) 14%, transparent);
+  }
+
+  @media (pointer: fine) {
+    html { overscroll-behavior: none; }
+  }
+
   body {
     margin: 0;
   }
@@ -76,7 +85,8 @@
   h1, h2, h3, h4 {
     font-weight: 600;
     color: var(--text-primary);
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   h1 {
@@ -157,8 +167,8 @@
     padding-block: 0.65rem;
     padding-inline: 1.1rem;
     border-radius: var(--radius);
-    background-color: var(--brand);
-    color: var(--text-primary);
+    background-color: var(--text-primary);
+    color: var(--bg-canvas);
     font-weight: 600;
     text-decoration: none;
   }
@@ -183,5 +193,29 @@
 
   .muted {
     color: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes content-enter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    main > :is(.modules-page, .showcase-page, .api-page),
+    .docs-prose, .module-groups, .code-panel:not([hidden]) {
+      animation: content-enter 180ms ease-out;
+    }
+
+    :is(.btn, .filter-pill, .copy-btn, .demo-navigation button, .arch-node-btn, .api-pages button),
+    .module-card svg {
+      transition: transform 140ms ease-out, background-color 140ms ease-out;
+    }
+    :is(.btn, .filter-pill, .copy-btn, .demo-navigation button, .arch-node-btn, .api-pages button:enabled):active {
+      transform: scale(.98);
+    }
+    .module-card:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+    .code-tablist, .module-directory { scroll-behavior: smooth; }
   }
 }

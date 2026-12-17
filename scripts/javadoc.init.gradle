@@ -1,0 +1,16 @@
+// Resolve the same production sources and dependencies as the Lattice build.
+gradle.projectsEvaluated {
+    if (rootProject.name != 'Lattice') return
+    rootProject.tasks.register('websiteApiInputs') {
+        def projects = rootProject.subprojects.findAll { it.plugins.hasPlugin('java') }
+        dependsOn projects.collect { it.tasks.named("classes") }
+        doLast {
+            def inputs = projects.collect { project ->
+                def main = project.sourceSets.main
+                [module: project.path, sources: main.java.files*.absolutePath.sort(),
+                 classpath: (main.output + main.compileClasspath).files*.absolutePath]
+            }
+            new File(System.getProperty('website.api.inputs')).text = groovy.json.JsonOutput.toJson(inputs)
+        }
+    }
+}

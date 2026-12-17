@@ -16,7 +16,7 @@
     --syntax-comment: #64615b;
   }
 
-  :root[data-theme="dark"] {
+  :root[data-theme="dark"], .starter-layout .code-tabs {
     --syntax-keyword: #d9b0fa;
     --syntax-name: #92c5ff;
     --syntax-string: #a1d6a8;

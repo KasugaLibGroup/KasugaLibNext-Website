@@ -32,6 +32,29 @@ npm run sync-docs -- /path/to/KasugaLibNext/doc /path/to/KasugaLib-Documentation
 
 Commit the updated `public/docs-data/`, `public/search-index.*.json`, and `src/generated/nav-data.json` with each snapshot refresh.
 
+## Javadoc
+
+The Chinese and English Javadoc browsers use the existing `/docs/reference/README` and `/en/docs/reference/README` URLs. Type, package, module and search filters are shareable. Existing topic articles keep their individual URLs.
+
+The checked-in `public/javadoc/` snapshot is generated with the JDK doclet API. Use Node 22+, JDK 21+ and a Lattice checkout. The Gradle task builds production classes and generated sources before extraction.
+
+```bash
+npm run sync-javadoc -- ../KasugaLibNext
+node scripts/check-javadoc.mjs
+```
+
+The task reads main Java source sets from the configured Gradle subprojects, excluding internal mixins. It records public and protected declarations and original comments. Inherited members are accessible through linked base types. Normal website builds require no JDK.
+
+### Automatic API refresh
+
+The website checks the public Lattice `master` every six hours at 00:23, 06:23, 12:23 and 18:23 UTC. The first check generates the snapshot. Later checks skip the revision already recorded in `.github/javadoc-source`. No upstream workflow or cross-repository secret is needed.
+
+Enable Actions on the website's default branch `master` and allow the publish job's `GITHUB_TOKEN` to write contents on `master`.
+
+The read-only build job pins both repositories, validates package files against the search index and builds the site. Only the separate publish job can commit `public/javadoc/` and `.github/javadoc-source`. It never force-pushes. If `master` moves during generation, the next scheduled check retries against the latest revision. This updates the repository snapshot, not hosting configuration.
+
+Keep API signatures and member descriptions in Java source. Use Markdown for guides, configuration schemas, lifecycle constraints and examples. The former reference landing page is a Javadoc search entry, not a second Markdown payload. Topic URLs remain available.
+
 ## Brand assets
 
 `public/lattice-humanist-reveal.svg` is the original animated wordmark. `public/lattice.svg` uses the same outlines without motion for navigation, the footer and reduced motion. `public/favicon.svg` uses the joined t glyphs.

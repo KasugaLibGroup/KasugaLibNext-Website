@@ -3,23 +3,23 @@
 @layer theme {
   :root {
     color-scheme: light;
-    --color-ink: #10192d;
-    --color-paper: #fafbfe;
-    --color-hover-grey: #ecf1fb;
-    --color-hairline: #dbe2ef;
-    --color-link-blue: #164ef5;
+    --color-ink: #0c0e12;
+    --color-paper: #eff1f4;
+    --color-hover-grey: #e9ecf0;
+    --color-hairline: #cdd2d9;
+    --color-link-blue: #2459e0;
     --color-marker-red: #d93549;
 
     --bg-canvas: var(--color-paper);
     --bg-subtle: var(--color-paper);
     --bg-elevated: #fff;
     --bg-muted: var(--color-hover-grey);
-    --bg-pressed: #dfe7f8;
+    --bg-pressed: #dfe3e9;
     --text-primary: var(--color-ink);
-    --text-secondary: #374662;
-    --text-muted: #566680;
+    --text-secondary: #303741;
+    --text-muted: #505b69;
     /* Deeper text blue keeps small links readable on paper. */
-    --link-text: #1647da;
+    --link-text: #1449c8;
     --brand: var(--color-link-blue);
     --border-subtle: var(--color-hairline);
     --error-text: #a82727;
@@ -51,14 +51,14 @@
   /* The existing theme menu also offers explicit Dark and System modes. */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-ink: #f4f7ff;
-    --color-paper: #0b1120;
-    --color-hover-grey: #1a2942;
-    --color-hairline: #293850;
-    --bg-elevated: #121c2f;
-    --bg-pressed: #243757;
-    --text-secondary: #c2cde2;
-    --text-muted: #a3b3d0;
+    --color-ink: #f5f7fa;
+    --color-paper: #0c0e11;
+    --color-hover-grey: #22262c;
+    --color-hairline: #383e47;
+    --bg-elevated: #191c21;
+    --bg-pressed: #2c323a;
+    --text-secondary: #ced4dc;
+    --text-muted: #adb6c2;
     --link-text: #90b6ff;
     --color-link-blue: #729eff;
     --error-text: #ffa6a0;

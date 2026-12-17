@@ -21,30 +21,16 @@
     font-size: 1rem;
   }
 
-  .modules-page .modules-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-    gap: 0 40px;
-  }
-
-  .modules-page .module-card {
-    align-content: start;
-    padding: 24px 0;
-    grid-template-rows: auto 1fr auto;
-    font-size: 15px;
-  }
-
-  .modules-page .module-card-head { align-items: baseline; }
-  .modules-page .module-coord { font-size: 1rem; }
-
   .showcase-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 36px 24px;
+    gap: 18px;
   }
 
   .showcase-demo {
     min-inline-size: 0;
-    border-block-end: 1px solid var(--border-subtle);
+    padding: 0;
+    grid-template-rows: auto 1fr;
   }
 
   .showcase-demo video {
@@ -59,7 +45,8 @@
   .showcase-details {
     display: grid;
     gap: 8px;
-    padding-block: 16px 24px;
+    grid-template-rows: auto auto 1fr auto;
+    padding: 6px 20px 22px;
   }
 
   .showcase-details h2 {
@@ -71,13 +58,8 @@
     font: 0.875rem var(--font-mono);
   }
 
-  .showcase-topics span {
-    padding-inline-end: 12px;
-    margin-inline-end: 12px;
-    border-inline-end: 1px solid var(--border-subtle);
-    color: var(--link-text);
-    font-weight: 700;
-  }
+
+  .showcase-details a:hover { text-decoration-thickness: 2px; }
 
   .showcase-details a {
     color: var(--link-text);

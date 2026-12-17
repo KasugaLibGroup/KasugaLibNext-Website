@@ -12,7 +12,7 @@ export function ShowcaseBackground({ lang, children }) {
   const [chapter, setChapter] = useState(0);
   const [failed, setFailed] = useState(false);
   const isZh = lang === "zh";
-  const showVideo = !reducedMotion && !failed;
+  const showVideo = !failed;
   const poster = mediaBase + "showcase-reel.jpg";
 
   useEffect(() => {
@@ -57,7 +57,8 @@ export function ShowcaseBackground({ lang, children }) {
             poster={poster}
             width="960"
             height="540"
-            autoPlay
+            autoPlay={!reducedMotion}
+            preload={reducedMotion ? "none" : "metadata"}
             muted
             playsInline
             disablePictureInPicture
@@ -92,11 +93,10 @@ export function ShowcaseBackground({ lang, children }) {
                 className="reel-chapter"
                 type="button"
                 aria-current={index === chapter ? "true" : undefined}
-                aria-label={demo[lang].title}
                 onClick={() => selectChapter(index)}
               >
-                <span className="reel-number">{String(index + 1)}</span>
-                <span className="reel-title">{demo[lang].title}</span>
+                <span className="reel-number">{String(index + 1).padStart(2, "0")}</span>
+                {" "}<span className="reel-title">{demo[lang].title}</span>
               </button>
             ))}
           </div>

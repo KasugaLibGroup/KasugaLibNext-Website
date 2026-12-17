@@ -209,7 +209,6 @@ export const PILLARS = {
 export const ARCH_NODES = {
   zh: {
     host: {
-      badge: "01 游戏线程",
       title: "游戏对象怎么接入模型",
       summary: "方块实体、Create 转向架和移动结构通过 ProxyAdapter 交给同一套动画系统处理。每个对象有自己的 ProxySession，用来跟踪模型和动画状态。",
       points: [
@@ -221,7 +220,6 @@ export const ARCH_NODES = {
       linkLabel: "阅读 Proxy 系统原理 →"
     },
     scope: {
-      badge: "02 游戏逻辑",
       title: "每个 Tick 怎么更新动画和物理",
       summary: "游戏按固定步长处理动作切换、公式和物理。即使画面帧率变了，游戏逻辑还是按 Tick 更新。",
       points: [
@@ -233,7 +231,6 @@ export const ARCH_NODES = {
       linkLabel: "阅读 AnimationScope 原理 →"
     },
     render: {
-      badge: "03 渲染线程",
       title: "画面怎么交给 GPU",
       summary: "同一帧里，不同机位可以共用算好的模型姿势。渲染线程再把矩阵传给 GPU，同类模型一起画。",
       points: [
@@ -245,7 +242,6 @@ export const ARCH_NODES = {
       linkLabel: "阅读线程模型与渲染环 →"
     },
     resources: {
-      badge: "04 资源和脚本",
       title: "资源怎么更新，脚本怎么运行",
       summary: "MountTableVfs 可以把多个挂载点的写入一起提交或回滚，并用 SHA-256 检查文件变化。主线程把脚本任务交给独立线程，由 V8/Javet 执行。",
       points: [
@@ -259,7 +255,6 @@ export const ARCH_NODES = {
   },
   en: {
     host: {
-      badge: "01 Game thread",
       title: "How game objects connect to models",
       summary: "Block entities, Create bogeys, and moving structures use a ProxyAdapter to connect to the animation system. A ProxySession tracks the model and animation state for each object.",
       points: [
@@ -271,7 +266,6 @@ export const ARCH_NODES = {
       linkLabel: "Read Proxy Architecture →"
     },
     scope: {
-      badge: "02 Game logic",
       title: "What happens during a game tick",
       summary: "The game updates animation, formulas, and physics at fixed intervals. Game logic follows those ticks even when the frame rate changes.",
       points: [
@@ -283,7 +277,6 @@ export const ARCH_NODES = {
       linkLabel: "Read AnimationScope Design →"
     },
     render: {
-      badge: "03 Render thread",
       title: "How the GPU draws the scene",
       summary: "Cameras can reuse the same model pose within a frame. The render thread sends matrices to the GPU and draws compatible models together.",
       points: [
@@ -295,7 +288,6 @@ export const ARCH_NODES = {
       linkLabel: "Read Threading & Upload Rings →"
     },
     resources: {
-      badge: "04 Resources and scripts",
       title: "How resources reload and scripts run",
       summary: "MountTableVfs can commit or roll back writes across multiple mounts together. It uses SHA-256 to check for file changes. The game thread queues scripts for V8/Javet to run on a separate thread.",
       points: [
@@ -309,6 +301,7 @@ export const ARCH_NODES = {
   }
 };
 
+// The first category determines the directory group. Filters match all categories.
 export const MODULES_CATALOG = [
   {
     coord: ":modules:library",
@@ -352,7 +345,7 @@ export const MODULES_CATALOG = [
   },
   {
     coord: ":modules:modelling",
-    categories: ["rendering", "modelling"],
+    categories: ["modelling", "rendering"],
     side: "CLIENT + COLLISION",
     zh: "多格式模型加载（.bbmodel/.gltf/.mmd.zip/.obj/.geo.json）、FSM、Box3D 物理、WorldLights、体积云、世界 UI 与多机位输出。",
     en: "Multi-format model loaders, FSM, Box3D physics, WorldLights, volumetric clouds, world UI, blueprint display, and multi-camera outputs.",
@@ -392,7 +385,7 @@ export const MODULES_CATALOG = [
   },
   {
     coord: ":modules:iris-compat",
-    categories: ["rendering", "ecosystem"],
+    categories: ["ecosystem", "rendering"],
     side: "CLIENT OPT",
     zh: "隔离的 Iris 1.8.14 / Sodium 0.8.14 兼容层，启动期通过 ASM 字节码探测门控并在不兼容时优雅降级。",
     en: "Isolated Iris 1.8.14 / Sodium 0.8.14 adapter using startup ASM ABI probing with graceful fallback when shaders mismatch.",
@@ -448,7 +441,7 @@ export const MODULES_CATALOG = [
   },
   {
     coord: ":external:uip:ldlib*",
-    categories: ["rendering", "ecosystem"],
+    categories: ["ecosystem", "rendering"],
     side: "CLIENT OPT",
     zh: "LDLib2 2.2.44、LDLib2 Compose（Kotlin 2.1）与 ModernUI 的世界空间面板与模型预览适配模组。",
     en: "World-space panel and model preview adapters for LDLib2 2.2.44, LDLib2 Compose (Kotlin 2.1), and ModernUI.",

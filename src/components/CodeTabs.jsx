@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { highlightClientCode } from "../utils/highlightClient.js";
+import { useQueryChoice } from "../hooks/useQueryChoice.js";
 
-const supportsFocusgroup = typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "focusGroup");
-
-export function CodeTabs({ items, ariaLabel, isZh = true }) {
+export function CodeTabs({ items, queryKey, ariaLabel, isZh = true }) {
   const uid = useId().replace(/:/g, "");
-  const [selectedId, setSelectedId] = useState(items[0]?.id);
-  const [copiedId, setCopiedId] = useState(null);
+  const [selectedId, setSelectedId] = useQueryChoice(queryKey, items.map((item) => item.id));
+  const [copyStatus, setCopyStatus] = useState(null);
 
   const tablistRef = useRef(null);
   const tabRefs = useRef([]);
@@ -51,10 +50,9 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
     const container = list.closest("[data-tabs]");
     container?.addEventListener("beforematch", onBeforeMatch);
     return () => container?.removeEventListener("beforematch", onBeforeMatch);
-  }, [items, uid]);
+  }, [items, uid, setSelectedId]);
 
   const handleKeyDown = (event, idx) => {
-    if (supportsFocusgroup) return;
     let nextIdx = -1;
     if (event.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
     else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + items.length) % items.length;
@@ -66,13 +64,18 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
     }
   };
 
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = setTimeout(() => setCopyStatus(null), 2500);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
+
   const handleCopy = async (item) => {
     try {
       await navigator.clipboard.writeText(item.code);
-      setCopiedId(item.id);
-      setTimeout(() => setCopiedId((cur) => (cur === item.id ? null : cur)), 1800);
+      setCopyStatus({ id: item.id, message: isZh ? "已复制 ✓" : "Copied ✓" });
     } catch {
-      // Fallback ignored
+      setCopyStatus({ id: item.id, message: isZh ? "复制失败，请手动复制" : "Select and copy manually" });
     }
   };
 
@@ -81,7 +84,6 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
       <div
         ref={tablistRef}
         className="code-tablist"
-        {...{ focusgroup: "tablist nomemory" }}
         aria-label={ariaLabel}
         role="tablist"
       >
@@ -97,8 +99,9 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
               className="code-tab"
               id={`${uid}-tab-${item.id}`}
               aria-selected={isSelected}
-              tabIndex={!supportsFocusgroup ? (isSelected ? 0 : -1) : undefined}
-              {...(isSelected ? { focusgroupstart: "" } : {})}
+              role="tab"
+              aria-controls={`${uid}-panel-${item.id}`}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => selectTab(item.id)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
             >
@@ -119,6 +122,7 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
               }}
               className="code-panel"
               role="tabpanel"
+              id={`${uid}-panel-${item.id}`}
               aria-labelledby={`${uid}-tab-${item.id}`}
               tabIndex={isSelected ? 0 : undefined}
               hidden={isSelected ? undefined : "until-found"}
@@ -126,12 +130,12 @@ export function CodeTabs({ items, ariaLabel, isZh = true }) {
               <div className="code-panel-inner code-surface">
                 <div className="code-panel-bar">
                   <span>{item.filename}</span>
-                  <button type="button" className="copy-btn" onClick={() => handleCopy(item)}>
-                    {copiedId === item.id ? (isZh ? "已复制 ✓" : "Copied ✓") : isZh ? "复制代码" : "Copy"}
+                  <button type="button" className="copy-btn" aria-live="polite" onClick={() => handleCopy(item)}>
+                    {copyStatus?.id === item.id ? copyStatus.message : isZh ? "复制代码" : "Copy"}
                   </button>
                 </div>
                 <pre role="region" aria-label={item.filename} tabIndex={0}>
-                  <code
+                  <code translate="no"
                     className={`hljs language-${item.lang}`}
                     dangerouslySetInnerHTML={{ __html: highlightClientCode(item.code, item.lang) }}
                   />

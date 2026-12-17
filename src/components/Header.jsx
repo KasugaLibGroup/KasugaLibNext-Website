@@ -37,12 +37,13 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     }
     const stripped = p.replace(/^\/en(?=\/|$)/, "") || "/";
     return stripped;
-  })();
+  })() + location.search + (location.hash === "#starter" || location.pathname.includes("/reference/README") ? location.hash : "");
 
   const activeKey = (() => {
     const path = location.pathname.replace(/\/$/, "");
     if (path === modulesPath) return "modules";
     if (path === showcasePath) return "showcase";
+    if (path === docsBase + "/reference/README") return "javadoc";
     if (path.startsWith(guidesBase + "/")) return "guides";
     if (path.startsWith(docsBase + "/")) return "docs";
     if (location.hash === "#starter") return "starter";
@@ -55,6 +56,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
         { key: "home", label: "概览", to: homePath },
         { key: "showcase", label: "能力展示", to: showcasePath },
         { key: "docs", label: "文档", to: docsPath },
+        { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "指南", to: guidesPath },
         { key: "modules", label: "模块生态", to: modulesPath },
         { key: "starter", label: "快速构建", to: starterPath }
@@ -63,6 +65,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
         { key: "home", label: "Overview", to: homePath },
         { key: "showcase", label: "Showcase", to: showcasePath },
         { key: "docs", label: "Docs", to: docsPath },
+        { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "Guides", to: guidesPath },
         { key: "modules", label: "Modules", to: modulesPath },
         { key: "starter", label: "Starter", to: starterPath }
@@ -165,6 +168,8 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   };
 
   const { mode, setMode, resolvedDark } = colorScheme;
+  const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K";
+  const searchLabel = isZh ? "搜索文档…" : "Search docs…";
   const themeLabel = isZh
     ? mode === "system"
       ? resolvedDark
@@ -233,14 +238,15 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
             type="button"
             className="search-trigger"
             onClick={onOpenSearch}
-            aria-label={isZh ? "搜索文档 (快捷键 Ctrl+K)" : "Search documentation (Ctrl+K)"}
+            aria-keyshortcuts="Meta+k Control+k /"
+            aria-label={`${searchLabel} ${shortcut}`}
           >
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <span className="search-trigger-label">{isZh ? "搜索文档…" : "Search docs…"}</span>
-            <kbd>⌘K</kbd>
+            <span className="search-trigger-label">{searchLabel}</span>
+            <kbd>{shortcut}</kbd>
           </button>
 
           <a

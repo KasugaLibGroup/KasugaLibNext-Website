@@ -1,0 +1,230 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+
+const PAGE_SIZE = 40;
+const kinds = {
+  CLASS: "class", RECORD: "record", INTERFACE: "interface", ENUM: "enum", ANNOTATION_TYPE: "@interface"
+};
+const groups = [
+  ["RECORD_COMPONENT", "记录组件", "Record Components"],
+  ["ENUM_CONSTANT", "枚举常量", "Enum Constants"],
+  ["FIELD", "字段", "Fields"],
+  ["CONSTRUCTOR", "构造器", "Constructors"],
+  ["METHOD", "方法", "Methods"]
+];
+
+function useSnapshot(file) {
+  const [snapshot, setSnapshot] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!file) return;
+    setSnapshot(null);
+    const controller = new AbortController();
+    fetch(import.meta.env.BASE_URL + "javadoc/" + file + ".json", { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(response.statusText);
+        return response.json();
+      })
+      .then(data => setSnapshot({ file, data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setSnapshot({ file, error: true, retry: () => setAttempt(n => n + 1) });
+      });
+    return () => controller.abort();
+  }, [file, attempt]);
+  return snapshot?.file === file ? snapshot : null;
+}
+
+function className(type) {
+  return type.pkg + "." + type.name;
+}
+
+function Signature({ text, types }) {
+  return (
+    <code translate="no">
+      {text.split(/(\b[a-z_$][\w$]*(?:\.[\w$]+)+)/g).map((part, index) => {
+        const type = types.get(part);
+        if (type) return <Link key={index} to={"?type=" + encodeURIComponent(part)} title={part}>{type.name}</Link>;
+        return part.replace(/^java\.lang\.(?=[A-Z])/, "");
+      })}
+    </code>
+  );
+}
+
+function Comment({ text }) {
+  if (!text) return null;
+  const clean = text.replaceAll("\u00b7", "×")
+    .replace(/\{@(?:link|linkplain|code|literal|value)\s+([^}]+)\}/g, "$1")
+    .replace(/<\/?(?:p|br|li|pre)\s*\/?>/gi, "\n")
+    .replace(/<\/?(?:code|b|i|ul|ol|strong|em)>/gi, "");
+  return <p className="api-comment">{clean.trim()}</p>;
+}
+
+function TypeDetail({ type, types, zh }) {
+  const snapshot = useSnapshot(type.module + "/" + type.pkg);
+  const entry = snapshot?.data?.find(item => item.name === type.name);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!entry) return;
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [entry, hash]);
+
+  if (!snapshot) return <p role="status">{zh ? "加载类型…" : "Loading type…"}</p>;
+  if (!entry) return <LoadError zh={zh} retry={snapshot.retry} />;
+
+  const occurrences = new Map();
+  const sections = groups.map(([kind, labelZh, labelEn]) => ({
+    kind, label: zh ? labelZh : labelEn,
+    members: entry.members.filter(member => member.kind === kind).map(member => {
+      const count = (occurrences.get(member.name) || 0) + 1;
+      occurrences.set(member.name, count);
+      const id = "member-" + member.name + (count > 1 ? "-" + count : "");
+      return { ...member, id };
+    })
+  })).filter(section => section.members.length);
+
+  return (
+    <>
+      <nav className="api-path" aria-label={zh ? "当前位置" : "Breadcrumb"}>
+        <Link to="?">Javadoc</Link>
+        <Link to={"?module=" + type.module}>{type.module}</Link>
+        <Link to={"?module=" + type.module + "&pkg=" + type.pkg}>{type.pkg}</Link>
+      </nav>
+      <h1 translate="no">{type.name}</h1>
+      <div className="api-declaration"><Signature text={entry.signature} types={types} /></div>
+      <Comment text={entry.doc} />
+      <nav className="api-sections" aria-label={zh ? "成员分类" : "Member groups"}>
+        {sections.map(section => <a key={section.kind} href={"#" + section.kind}>{section.label} ({section.members.length})</a>)}
+      </nav>
+      {sections.map(({ kind, label, members }) => (
+        <section key={kind}>
+          <h2 id={kind} tabIndex={-1}>{label}</h2>
+          {members.map(member => (
+              <article className="api-member" key={member.id} data-current={hash === "#" + encodeURIComponent(member.id)}>
+                <h3 id={member.id} tabIndex={-1}><a translate="no" href={"#" + encodeURIComponent(member.id)}>{member.name}</a></h3>
+                <Signature text={member.signature} types={types} />
+                <Comment text={member.doc} />
+              </article>
+          ))}
+        </section>
+      ))}
+    </>
+  );
+}
+
+function LoadError({ zh, retry }) {
+  return (
+    <div role="alert" className="api-message">
+      <p>{zh ? "无法加载 Javadoc，请检查网络连接。" : "Could not load Javadoc. Check your connection."}</p>
+      {retry && <button type="button" className="btn btn-primary" onClick={retry}>{zh ? "重新加载" : "Retry"}</button>}
+      <Link to="?">{zh ? "返回索引" : "Return to index"}</Link>
+    </div>
+  );
+}
+
+function TypeList({ entries, zh, lang }) {
+  const [params, setParams] = useSearchParams();
+  const module = params.get("module") || "";
+  const pkg = params.get("pkg") || "";
+  const query = params.get("q") || "";
+  const modules = [...new Set(entries.map(type => type.module))].sort();
+  const scoped = entries.filter(type => !module || type.module === module);
+  const packages = [...new Set(scoped.map(type => type.pkg))].sort();
+  const [typeQuery, memberQuery] = query.toLowerCase().split("#").map(part => part.trim());
+  const terms = typeQuery.split(/\s+/).filter(Boolean);
+  const results = scoped.filter(type => {
+    if (pkg && type.pkg !== pkg) return false;
+    if (memberQuery && !type.names.some(name => name.toLowerCase().includes(memberQuery))) return false;
+    if (!terms.length) return true;
+    const text = (className(type) + " " + type.names.join(" ")).toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const page = Math.max(1, Math.min(pages, Number.parseInt(params.get("page"), 10) || 1));
+  const memberTerms = memberQuery ? [memberQuery] : terms;
+  const offset = (page - 1) * PAGE_SIZE;
+
+  function change(name, value) {
+    const next = new URLSearchParams(params);
+    next.delete("page");
+    if (name === "module") next.delete("pkg");
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: name === "q" });
+    if (name === "page") window.scrollTo(0, 0);
+  }
+
+  return (
+    <>
+      <h1>Lattice Javadoc</h1>
+      <div className="api-filters">
+        <label>{zh ? "查询类型或成员" : "Find a type or member"}
+          <input name="q" type="search" autoComplete="off" spellCheck={false} value={query}
+            placeholder="WorldLights#spawn…" onChange={e => change("q", e.target.value)} />
+        </label>
+        <label>{zh ? "模块" : "Module"}
+          <select name="module" value={module} onChange={e => change("module", e.target.value)}>
+            <option value="">{zh ? "全部模块" : "All modules"}</option>
+            {modules.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+        <label>{zh ? "包" : "Package"}
+          <select name="pkg" value={pkg} onChange={e => change("pkg", e.target.value)}>
+            <option value="">{zh ? "全部包" : "All packages"}</option>
+            {packages.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="api-summary">
+        <p role="status">{zh ? "类型数" : "Types"} {results.length.toLocaleString(lang)}</p>
+        <Link to="?">{zh ? "清除筛选" : "Clear filters"}</Link>
+      </div>
+      {!results.length && <p className="api-message">{zh ? "没有匹配的类型，请尝试其他名称或清除筛选。" : "No matching types. Try another name or clear filters."}</p>}
+      {results.slice(offset, offset + PAGE_SIZE).map(type => {
+        const matched = memberTerms.length ? type.names.filter(name => memberTerms.some(term => name.toLowerCase().includes(term))) : [];
+        const member = matched.find(name => name.toLowerCase() === memberQuery);
+        const hash = member ? "#member-" + encodeURIComponent(member) : "";
+        return (
+          <Link className="api-row" translate="no" key={className(type)} to={"?type=" + encodeURIComponent(className(type)) + hash}>
+            <span>{kinds[type.kind]}</span>
+            <strong>{type.name}</strong>
+            <span>{type.module}</span>
+            <span>{type.pkg}</span>
+            {!!matched.length && <small>{matched.slice(0, 6).join(", ")}</small>}
+          </Link>
+        );
+      })}
+      {pages > 1 && <nav className="api-pages" aria-label={zh ? "分页" : "Pagination"}>
+        <button type="button" disabled={page === 1} onClick={() => change("page", page - 1)}>{zh ? "上一页" : "Previous"}</button>
+        <span>{page} / {pages}</span>
+        <button type="button" disabled={page === pages} onClick={() => change("page", page + 1)}>{zh ? "下一页" : "Next"}</button>
+      </nav>}
+    </>
+  );
+}
+
+export function JavadocPage({ lang }) {
+  const zh = lang === "zh";
+  const snapshot = useSnapshot("index");
+  const [params] = useSearchParams();
+  const name = params.get("type");
+  const types = useMemo(() => new Map(snapshot?.data?.map(type => [className(type), type])), [snapshot]);
+  const type = types.get(name);
+  useEffect(() => {
+    document.title = type ? type.name + " — Lattice Javadoc" : "Lattice Javadoc";
+  }, [type]);
+  return (
+    <section className="container api-page">
+      {snapshot?.error ? <LoadError zh={zh} retry={snapshot.retry} /> :
+        !snapshot ? <p className="api-message" role="status">{zh ? "加载 Javadoc…" : "Loading Javadoc…"}</p> :
+        type ? <TypeDetail type={type} types={types} zh={zh} /> :
+        name ? <Link to="?">{zh ? "找不到类型，返回 Javadoc" : "Type not found. Return to Javadoc"}</Link> :
+        <TypeList entries={snapshot.data} lang={lang} zh={zh} />}
+    </section>
+  );
+}

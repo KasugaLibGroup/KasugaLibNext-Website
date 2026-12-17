@@ -42,7 +42,7 @@ export function Footer({ lang }) {
               </li>
               <li>
                 <a href={`${docsBase}/reference/README`} onClick={(e) => onNav(e, `${docsBase}/reference/README`)}>
-                  API Reference
+                  Javadoc
                 </a>
               </li>
               <li>

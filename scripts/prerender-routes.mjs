@@ -52,6 +52,11 @@ writeRouteShell("/en/docs", {
 });
 
 for (const doc of navData.slugs) {
+  if (doc.slug === "reference/README") {
+    writeRouteShell("/docs/reference/README", { lang: "zh-CN", title: "Lattice Javadoc" });
+    writeRouteShell("/en/docs/reference/README", { lang: "en", title: "Lattice Javadoc" });
+    continue;
+  }
   writeRouteShell(`/docs/${doc.slug}`, {
     lang: "zh-CN",
     title: doc.slug === "README" ? doc.titleZh : `${doc.titleZh} — Lattice 文档`

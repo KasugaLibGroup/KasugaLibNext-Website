@@ -39,6 +39,13 @@ export function DocsPage({ lang, resolvedDark }) {
       })
       .then((data) => {
         if (!cancelled) {
+          // Synced docs use middle dots for navigation, version lists and multiplication.
+          for (const link of [...data.breadcrumbs, data.prev, data.next]) {
+            if (link?.slug === "reference/README") link.title = "Javadoc";
+          }
+          data.html = data.html.replaceAll("</a> \u00b7 <a", "</a> / <a")
+            .replace(/ \u00b7 (?=NeoForge|Parchment|Java 21)/g, ", ")
+            .replaceAll("\u00b7", "×");
           setDocumentResult({ key: documentKey, data });
           document.title = currentSlug === "README" ? data.title : `${data.title} — ${isZh ? "Lattice 文档" : "Lattice Documentation"}`;
         }
@@ -53,6 +60,19 @@ export function DocsPage({ lang, resolvedDark }) {
       cancelled = true;
     };
   }, [lang, currentSlug, isZh, documentKey]);
+
+  useEffect(() => {
+    if (!doc) return;
+    const prose = proseRef.current;
+    for (const link of prose.querySelectorAll(".heading-anchor")) {
+      link.removeAttribute("aria-hidden");
+      const heading = link.parentElement.textContent.replace(/#$/, "").trim();
+      link.setAttribute("aria-label", isZh ? `链接到${heading}` : `Link to ${heading}`);
+    }
+    for (const button of prose.querySelectorAll(".copy-btn")) {
+      button.setAttribute("aria-live", "polite");
+    }
+  }, [doc, isZh]);
 
   // Handle #hash scrolling after doc loads
   useEffect(() => {
@@ -153,17 +173,17 @@ export function DocsPage({ lang, resolvedDark }) {
       const figure = copyBtn.closest(".doc-code-figure");
       const codeEl = figure?.querySelector("pre code");
       if (codeEl) {
+        const orig = copyBtn.dataset.origLabel || copyBtn.textContent;
+        copyBtn.dataset.origLabel = orig;
         try {
           await navigator.clipboard.writeText(codeEl.textContent || "");
-          const orig = copyBtn.dataset.origLabel || copyBtn.textContent;
-          copyBtn.dataset.origLabel = orig;
           copyBtn.textContent = isZh ? "已复制 ✓" : "Copied ✓";
-          setTimeout(() => {
-            copyBtn.textContent = orig;
-          }, 1800);
         } catch {
-          // Ignore
+          copyBtn.textContent = isZh ? "复制失败，请手动复制" : "Select and copy manually";
         }
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 2500);
       }
       return;
     }

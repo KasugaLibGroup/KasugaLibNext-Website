@@ -329,17 +329,26 @@
   }
 
   .inline-input {
+    appearance: none;
     min-inline-size: 0;
-    padding: 4px 8px;
-    border: 0;
-    border-block-end: 1px solid transparent;
-    background: transparent;
+    inline-size: 100%;
+    border: 1px solid var(--text-muted);
+    border-radius: 5px;
+    padding: 10px 12px;
+    background: var(--bg-muted);
+    font-size: 16px;
+    min-block-size: 48px;
     color: var(--text-primary);
+    transition: border-color 140ms ease-out, background-color 140ms ease-out;
   }
 
+  .inline-input:hover { border-color: var(--text-primary); }
+
   .inline-input:focus {
-    border-block-end-color: var(--border-subtle);
-    outline: none;
+    border-color: var(--link-text);
+    background: var(--bg-elevated);
+    outline: 2px solid var(--link-text);
+    outline-offset: 2px;
   }
 
   .inline-input::placeholder {
@@ -426,6 +435,7 @@
   }
 
   .search-dialog-head search {
+    min-inline-size: 0;
     flex: 1;
     display: flex;
     align-items: center;
@@ -463,6 +473,8 @@
   }
 
   .search-result-item {
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -474,8 +486,12 @@
   }
 
   .search-result-item:hover,
-  .search-result-item[aria-selected="true"] {
+  .search-result-item[data-active="true"] {
     background-color: var(--bg-muted);
+  }
+
+  .search-result-item[data-active="true"] {
+    box-shadow: inset 3px 0 var(--brand);
   }
 
   .search-result-top {
@@ -531,7 +547,6 @@
     min-inline-size: 0;
     border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
     background-color: var(--code-bg);
   }
 
@@ -560,6 +575,10 @@
     color: var(--code-muted);
     white-space: nowrap;
     transition: var(--hover-transition);
+  }
+
+  .code-tab:focus-visible, .code-panel:focus-visible, .code-surface pre:focus-visible {
+    outline-offset: -3px;
   }
 
   .code-tab:hover {
@@ -616,7 +635,6 @@
     min-block-size: 1.9rem;
     padding-inline: 0.65rem;
     border-radius: var(--radius);
-    border: 1px solid var(--border-subtle);
     color: var(--code-text);
     font-size: 0.76rem;
     font-weight: 600;

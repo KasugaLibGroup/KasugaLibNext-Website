@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { ArchitectureFlow } from "../components/ArchitectureFlow.jsx";
+import { DemoGallery } from "../components/DemoGallery.jsx";
 import { CodeTabs } from "../components/CodeTabs.jsx";
 import { ModStarter } from "../components/ModStarter.jsx";
 import { ShowcaseBackground } from "../components/ShowcaseBackground.jsx";
@@ -38,14 +39,14 @@ export function HomePage({ lang }) {
     ? [
         { title: "入门", count: `${docStats.gettingStarted} 篇`, desc: "准备开发环境，用 Gradle 接入 Lattice，跑起来一个最小模组。", slug: "getting-started/README" },
         { title: "使用指南", count: `${docStats.guides} 篇`, desc: "跟着示例加光源、显示蓝图、接入 Proxy 或制作 Create 车厢。也可以试试 Nebula 4K60 演示。", slug: "guides/README" },
-        { title: "API 参考", count: `${docStats.reference} 篇`, desc: "查注册、着色器、模型、物理、资源文件、脚本和 Create 的接口。", slug: "reference/README" },
+        { title: "Javadoc", desc: "按模块和包浏览 Java 类型，查询构造器、字段、方法签名和源码注释。", slug: "reference/README" },
         { title: "实现原理", count: `${docStats.explanation} 篇`, desc: "看游戏线程、动画和渲染怎么配合，以及 Proxy 如何接入模型。", slug: "explanation/README" },
         { title: "项目说明", count: `${docStats.meta} 篇`, desc: "查版本兼容性、许可证、已知限制、测试结果和 KuaYue 的接入方式。", slug: "meta/README" }
       ]
     : [
         { title: "Getting started", count: `${docStats.gettingStarted} pages`, desc: "Set up your tools, add Lattice in Gradle, and run a minimal mod.", slug: "getting-started/README" },
         { title: "Guides", count: `${docStats.guides} pages`, desc: "Add lights, display blueprints, use Proxy, or build a Create carriage. You can also try the Nebula 4K60 demo.", slug: "guides/README" },
-        { title: "API reference", count: `${docStats.reference} pages`, desc: "Look up APIs for registration, shaders, models, physics, resources, scripts, and Create.", slug: "reference/README" },
+        { title: "Javadoc", desc: "Browse Java types by module and package. Look up constructors, fields, methods and source comments.", slug: "reference/README" },
         { title: "How it works", count: `${docStats.explanation} pages`, desc: "See how the game thread, animation, and rendering work together, and how Proxy connects models to the game.", slug: "explanation/README" },
         { title: "Project notes", count: `${docStats.meta} pages`, desc: "Check compatible versions, licenses, known limits, test results, and how KuaYue uses the library.", slug: "meta/README" }
       ];
@@ -68,8 +69,8 @@ export function HomePage({ lang }) {
               </picture>
             </h1>
             <p className="hero-lead">
-              {isZh ? "为 Minecraft 1.21.1 NeoForge 打造的模组开发库。" : "A library for Minecraft 1.21.1 on NeoForge."}
-              <span>{isZh ? "从方块注册到骨骼动画、实时光照与物理模拟。" : "Register blocks, animate models and bring scenes to life with real-time lighting and physics."}</span>
+              {isZh ? "面向 Minecraft 1.21.1 的 NeoForge 模组开发库。" : "A modding library for Minecraft 1.21.1 on NeoForge."}
+              <span>{isZh ? "从方块注册到骨骼动画、实时光照与物理模拟。" : "Register blocks, animate models and build scenes with real-time lighting and physics."}</span>
             </p>
             <div className="hero-cta-group">
               <a
@@ -84,23 +85,30 @@ export function HomePage({ lang }) {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" /></svg>
                 {isZh ? "阅读文档" : "Read the docs"}
               </a>
-              <a className="btn gradle-link" href="#starter">{isZh ? "配置 Gradle" : "Configure Gradle"} ↓</a>
+              <a className="btn gradle-link" href="#starter">{isZh ? "配置 Gradle" : "Configure Gradle"}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" /></svg></a>
             </div>
           </div>
         </ShowcaseBackground>
       </section>
 
-      <div className="container home-intro">
-        <section className="home-code" aria-label={isZh ? "Lattice 代码示例" : "Lattice code examples"}>
+      <DemoGallery lang={lang} />
+
+      <section className="home-section home-code" aria-labelledby="code-heading">
+        <div className="container">
+          <header className="section-head">
+            <h2 id="code-heading">{isZh ? "代码示例" : "Code examples"}</h2>
+          </header>
           <CodeTabs
+            queryKey="example"
             items={heroTabItems}
             ariaLabel={isZh ? "Lattice 代码示例切换" : "Lattice code examples"}
             isZh={isZh}
           />
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <section className="home-section" aria-labelledby="pillars-heading">
+      <section className="home-section capabilities" aria-labelledby="pillars-heading">
         <div className="container">
           <header className="section-head">
             <h2 id="pillars-heading">{isZh ? "能用它做什么" : "What you can build"}</h2>
@@ -139,8 +147,8 @@ export function HomePage({ lang }) {
             <h2 id="starter-heading">{isZh ? "快速接入" : "Get started"}</h2>
             <p className="section-sub">
               {isZh
-                ? "填好模组 ID，选一下怎么接入 Lattice，再勾选要用的功能。生成的配置文件和入口类会跟着更新。"
-                : "Enter your mod ID, pick how to add Lattice, and choose the features you need. The config files and entry point update as you go."}
+                ? "填写模组信息，选择接入方式和功能，实时预览 Gradle 配置与 Java 入口类。"
+                : "Choose how to add Lattice and preview the Gradle files and Java entry point as you edit."}
             </p>
           </header>
 
@@ -148,22 +156,22 @@ export function HomePage({ lang }) {
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="ecosystem-heading">
+      <section className="home-section module-section" aria-labelledby="ecosystem-heading">
         <div className="container">
           <header className="section-head">
             <h2 id="ecosystem-heading">{isZh ? "模块" : "Modules"}</h2>
             <p className="section-sub">
               {isZh
-                ? "纯 Java 模块可以不启动游戏单独跑测试。发布时打入同一个 jar。"
-                : "Pure-Java modules can run tests without starting Minecraft. The release bundles them into one jar."}
+                ? "按功能查找模块和接入文档。纯 Java 模块可独立测试，发布时合并到同一个 JAR。"
+                : "Browse modules by function. Pure Java modules can be tested separately and ship in a single JAR."}
             </p>
           </header>
 
-          <ModuleExplorer lang={lang} />
+          <ModuleExplorer lang={lang} embedded />
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="evidence-heading">
+      <section className="home-section case-study" aria-labelledby="evidence-heading">
         <div className="container">
           <header className="section-head">
             <h2 id="evidence-heading">{isZh ? "使用案例" : "In the wild"}</h2>
@@ -192,8 +200,8 @@ export function HomePage({ lang }) {
             <h2 id="docs-portal-heading">{isZh ? "文档" : "Docs"}</h2>
             <p className="section-sub">
               {isZh
-                ? `${docStats.total} 篇，中英双语。按 ⌘K 搜索，或在同一篇文档里切换语言。`
-                : `${docStats.total} pages in Chinese and English. Press ⌘K to search, or switch languages on any page.`}
+                ? `${docStats.total} 篇，中英双语。按 / 搜索，或在同一篇文档里切换语言。`
+                : `${docStats.total} pages in Chinese and English. Press / to search, or switch languages on any page.`}
             </p>
           </header>
 
@@ -203,6 +211,7 @@ export function HomePage({ lang }) {
               return (
                 <a key={d.slug} className="docs-entry-card" href={href} onClick={(e) => onNavClick(e, href)}>
                   <h3>{d.title}</h3>
+                  {d.count && <span className="docs-entry-count">{d.count}</span>}
                   <p className="muted" style={{ fontSize: "0.9rem" }}>
                     {d.desc}
                   </p>

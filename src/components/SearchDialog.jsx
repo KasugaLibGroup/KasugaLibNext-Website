@@ -41,7 +41,8 @@ export function SearchDialog({ lang, isOpen, onClose }) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState([]);
   const [activeIdx, setActiveIdx] = useState(0);
-  const loadedLangRef = useRef(null);
+  const [loadedLang, setLoadedLang] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const closeWithAnimation = useCallback(async () => {
     const dialog = dialogRef.current;
@@ -84,16 +85,29 @@ export function SearchDialog({ lang, isOpen, onClose }) {
 
   // Lazy load search index for active language when opened
   useEffect(() => {
-    if (!isOpen || loadedLangRef.current === lang) return;
+    if (!isOpen || loadedLang === lang) return;
+    const controller = new AbortController();
+    setLoadFailed(false);
+    setIndex([]);
     const base = import.meta.env.BASE_URL || "/";
-    fetch(`${base}search-index.${lang}.json`)
-      .then((res) => (res.ok ? res.json() : []))
+    fetch(`${base}search-index.${lang}.json`, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Search index unavailable");
+        return res.json();
+      })
       .then((data) => {
-        loadedLangRef.current = lang;
+        if (controller.signal.aborted) return;
+        setLoadedLang(lang);
+        for (const item of data) {
+          if (item.section === "API Reference") item.section = lang === "zh" ? "专题参考" : "Topic Guides";
+        }
         setIndex(data);
       })
-      .catch(() => setIndex([]));
-  }, [isOpen, lang]);
+      .catch(() => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      });
+    return () => controller.abort();
+  }, [isOpen, lang, loadedLang]);
 
   // Wire dialog native cancel / close + closedby="any" light-dismiss fallback
   useEffect(() => {
@@ -206,7 +220,19 @@ export function SearchDialog({ lang, isOpen, onClose }) {
 
   useEffect(() => {
     setActiveIdx(0);
-  }, [query, lang]);
+  }, [query, lang, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      dialogRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: "nearest" });
+    }
+  }, [isOpen, activeIdx, results]);
+
+  const status = loadFailed
+    ? (isZh ? "搜索加载失败，请关闭后重试。" : "Search failed to load. Close and reopen to retry.")
+    : loadedLang !== lang
+      ? (isZh ? "正在加载文档索引…" : "Loading documentation index…")
+      : null;
 
   const selectResult = (event, url) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -216,6 +242,7 @@ export function SearchDialog({ lang, isOpen, onClose }) {
   };
 
   const onInputKeyDown = (event) => {
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "Escape") {
       event.preventDefault();
       closeWithAnimation();
@@ -261,13 +288,17 @@ export function SearchDialog({ lang, isOpen, onClose }) {
               id="search-input"
               className="search-dialog-input inline-input"
               type="search"
+              name="q"
+              autoComplete="off"
+              spellCheck={false}
+              aria-controls="search-results"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onInputKeyDown}
               placeholder={
                 isZh
-                  ? "搜索 120+ 篇双语文档：Shader DSL、WorldLights、ProxySession、VFS…"
-                  : "Search 120+ bilingual docs: Shader DSL, WorldLights, ProxySession, VFS…"
+                  ? "搜索文档，如 WorldLights…"
+                  : "Search docs, e.g. WorldLights…"
               }
             />
           </search>
@@ -275,24 +306,25 @@ export function SearchDialog({ lang, isOpen, onClose }) {
             type="button"
             className="search-dialog-close"
             onClick={closeWithAnimation}
-            aria-label={isZh ? "关闭搜索框" : "Close search"}
+            aria-label={isZh ? "Esc 关闭搜索框" : "Esc Close search"}
           >
             Esc
           </button>
         </div>
 
         <div id="search-status" className="visually-hidden" aria-live="polite">
-          {results.length === 0
+          {status ?? (results.length === 0
             ? isZh
               ? "未找到匹配文档"
               : "No matching docs found"
             : isZh
               ? `找到 ${results.length} 条相关文档`
-              : `${results.length} matching documents`}
+              : `${results.length} matching documents`)}
+          {results[activeIdx] && ` ${activeIdx + 1} / ${results.length} — ${results[activeIdx].title}`}
         </div>
 
         <div id="search-results" className="search-results">
-          {results.length === 0 ? (
+          {status ? <p className="search-empty">{status}</p> : results.length === 0 ? (
             <p className="search-empty">
               {isZh
                 ? "未找到匹配文档。试试搜索：Shader DSL、WorldLights、ProxySession、Box3D、VFS 或 Create。"
@@ -304,14 +336,14 @@ export function SearchDialog({ lang, isOpen, onClose }) {
                 key={item.url}
                 href={item.url}
                 className="search-result-item"
-                aria-selected={i === activeIdx}
+                data-active={i === activeIdx}
                 onClick={(e) => selectResult(e, item.url)}
               >
                 <div className="search-result-top">
                   <span className="search-result-title">{renderHighlighted(item.title, terms)}</span>
                   <span className="search-result-section">{item.section}</span>
                 </div>
-                <div className="search-result-snippet">{renderHighlighted(item.snippet, terms)}</div>
+                <div className="search-result-snippet">{renderHighlighted(item.snippet.replaceAll("\u00b7", "/"), terms)}</div>
               </a>
             ))
           )}

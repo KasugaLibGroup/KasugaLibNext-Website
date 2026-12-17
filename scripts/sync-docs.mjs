@@ -106,6 +106,16 @@ for (const lang of ["zh", "en"]) {
   for (let idx = 0; idx < allDocPages.length; idx++) {
     const entry = allDocPages[idx];
     const slug = mdPathToSlug(entry.mdPath);
+    // The Javadoc browser owns this route. Keep it searchable without shipping
+    // a second, unreachable Markdown directory in both languages.
+    if (slug === 'reference/README') {
+      searchIndex[lang].push({
+        slug, title: 'Lattice Javadoc', section: 'Javadoc', headings: [],
+        url: `${lang === 'zh' ? '' : '/en'}/docs/${slug}`,
+        summary: lang === 'zh' ? '查询 Java 类型、构造器、字段和方法。' : 'Search Java types, constructors, fields and methods.'
+      });
+      continue;
+    }
     const enCandidate = entry.mdPath.slice(0, -3) + ".en.md";
     const sourceFile = lang === "en" && fs.existsSync(path.join(docRoot, enCandidate)) ? enCandidate : entry.mdPath;
     // The brand changed, but the companion repositories kept their GitHub names.

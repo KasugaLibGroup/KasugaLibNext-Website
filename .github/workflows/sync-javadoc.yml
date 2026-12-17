@@ -1,0 +1,103 @@
+name: Sync Lattice Javadoc
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: lattice-javadoc
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    outputs:
+      source: ${{ steps.head.outputs.source }}
+      site: ${{ steps.head.outputs.site }}
+      refresh: ${{ steps.head.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+      - id: head
+        run: |
+          source=$(git ls-remote --exit-code https://github.com/KasugaLibGroup/KasugaLibNext.git refs/heads/master | cut -f1)
+          [[ "$source" =~ ^[0-9a-f]{40}$ ]]
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          echo "site=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [[ "$source" != "$(cat .github/javadoc-source 2>/dev/null || true)" ]]; then
+            echo 'refresh=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  generate:
+    needs: check
+    if: needs.check.outputs.refresh == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.site }}
+          path: website
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: KasugaLibGroup/KasugaLibNext
+          ref: ${{ needs.check.outputs.source }}
+          path: lattice
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile production sources and extract declarations
+        working-directory: website
+        run: |
+          chmod +x ../lattice/gradlew
+          npm ci
+          npm run sync-javadoc -- ../lattice --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g
+          node scripts/check-javadoc.mjs
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: javadoc
+          path: website/public/javadoc/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [check, generate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.site }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: javadoc
+          path: snapshot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish only the validated snapshot and source revision
+        env:
+          SOURCE: ${{ needs.check.outputs.source }}
+        run: |
+          node scripts/check-javadoc.mjs snapshot
+          rsync -a --delete snapshot/ public/javadoc/
+          echo "$SOURCE" > .github/javadoc-source
+          git add -A -- public/javadoc .github/javadoc-source
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync Lattice Javadoc from $SOURCE"
+          git push origin HEAD:master

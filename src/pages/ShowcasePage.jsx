@@ -19,7 +19,7 @@ export function ShowcasePage({ lang }) {
         <p>{copy.description}</p>
       </header>
       <div className="showcase-grid">
-        {SHOWCASE_DEMOS.map((demo, index) => {
+        {SHOWCASE_DEMOS.map((demo) => {
           const { id, guide, width, height } = demo;
           const { title, description, link, topics } = demo[lang];
           return (
@@ -36,8 +36,8 @@ export function ShowcasePage({ lang }) {
                 aria-describedby={id + "-description"}
               />
               <div className="showcase-details">
-                <p className="showcase-topics"><span>{String(index + 1).padStart(2, "0")}</span>{topics}</p>
                 <h2 id={id}>{title}</h2>
+                <p className="showcase-topics">{topics}</p>
                 <p id={id + "-description"} className="showcase-description">{description}</p>
                 <Link to={docsBase + "/" + guide}>{link} →</Link>
               </div>

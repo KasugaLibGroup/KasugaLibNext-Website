@@ -286,6 +286,15 @@
   /* ---------------- Main Article Prose ---------------- */
   .docs-article {
     min-inline-size: 0;
+    overflow-wrap: anywhere;
+    background: var(--bg-elevated);
+    padding: clamp(16px, 2.2vw, 32px);
+  }
+
+  @media (max-width: 639px) {
+    .docs-article {
+      margin-inline: calc(-1 * var(--page-gutter));
+    }
   }
 
   .docs-error h1 {
@@ -332,18 +341,18 @@
 
   .docs-prose h2 {
     margin-block: var(--section-gap) 12px;
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    scroll-margin-top: 8px;
   }
 
   .docs-prose h3 {
     margin-block: 1.65rem 0.65rem;
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    scroll-margin-top: 8px;
   }
 
   .docs-prose h4 {
     font-size: 1rem;
     margin-block: 1.35rem 0.5rem;
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    scroll-margin-top: 8px;
   }
 
   .heading-anchor {
@@ -413,7 +422,6 @@
     margin-block: 1.35rem;
     overflow-x: auto;
     border-radius: var(--radius);
-    border: 1px solid var(--border-subtle);
     background-color: var(--bg-elevated);
   }
 
@@ -473,10 +481,10 @@
 
   /* Doc code block figure */
   .doc-code-figure {
+    --code-bg: var(--bg-canvas);
     margin-block: 1.35rem;
     border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
     background-color: var(--code-bg);
   }
 
@@ -485,7 +493,6 @@
     margin-block: 1.5rem;
     padding: 1.15rem;
     border-radius: var(--radius);
-    border: 1px solid var(--border-subtle);
     background-color: var(--bg-subtle);
     color: var(--text-primary);
     overflow-x: auto;
@@ -526,8 +533,7 @@
     gap: 0.25rem;
     padding: 1rem 1.15rem;
     border-radius: var(--radius);
-    border: 1px solid var(--border-subtle);
-    background-color: var(--bg-elevated);
+    background-color: var(--bg-canvas);
     text-decoration: none;
     transition: var(--hover-transition);
   }
@@ -638,7 +644,6 @@
     min-block-size: 2.5rem;
     padding-inline: 0.95rem;
     border-radius: var(--radius);
-    border: 1px solid var(--border-subtle);
     background-color: var(--bg-elevated);
     color: var(--link-text);
     font-size: 0.82rem;

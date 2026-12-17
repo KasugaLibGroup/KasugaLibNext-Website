@@ -2,13 +2,14 @@ import { useMemo, useState } from "react";
 import { CodeTabs } from "./CodeTabs.jsx";
 
 function sanitizeModId(val) {
-  const cleaned = (val || "examplemod").toLowerCase().replace(/[^a-z0-9_]/g, "");
+  const cleaned = val.toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!cleaned) return "examplemod";
   return /^[a-z]/.test(cleaned) ? cleaned.slice(0, 32) : `mod_${cleaned.slice(0, 28)}`;
 }
 
 function sanitizeGroup(val) {
   const cleaned = (val || "com.example.examplemod").toLowerCase().replace(/[^a-z0-9_.]/g, "");
-  return cleaned || "com.example.examplemod";
+  return /^[a-z_][a-z0-9_]*(\.[a-z_][a-z0-9_]*)*$/.test(cleaned) ? cleaned : "com.example.examplemod";
 }
 
 export function ModStarter({ lang }) {
@@ -27,9 +28,10 @@ export function ModStarter({ lang }) {
     });
   };
 
+  const modId = sanitizeModId(rawModId);
+  const groupId = sanitizeGroup(rawGroupId);
+
   const tabItems = useMemo(() => {
-    const modId = sanitizeModId(rawModId);
-    const groupId = sanitizeGroup(rawGroupId);
 
     const usesDi = features.has("inject");
     const usesShaderGraal = features.has("shader-graal");
@@ -136,9 +138,9 @@ export function ModStarter({ lang }) {
     return [
       { id: "settings", label: "settings.gradle", lang: "groovy", filename: "settings.gradle", code: settingsText },
       { id: "build", label: "build.gradle", lang: "groovy", filename: "build.gradle", code: buildText },
-      { id: "java", label: "ExampleMod.java", lang: "java", filename: `${className}.java`, code: javaText }
+      { id: "java", label: `${className}.java`, lang: "java", filename: `${className}.java`, code: javaText }
     ];
-  }, [rawModId, rawGroupId, buildMode, features]);
+  }, [modId, groupId, buildMode, features]);
 
   const capabilityOptions = [
     { id: "inject", name: "Micronaut 4.9.10", desc: isZh ? "自动把依赖传给组件。" : "Pass dependencies to components automatically." },
@@ -152,32 +154,56 @@ export function ModStarter({ lang }) {
   return (
     <div className="starter-layout">
       <form className="starter-controls" onSubmit={(e) => e.preventDefault()}>
-        <div>
-          <div className="starter-group-title">{isZh ? "模组信息" : "Mod details"}</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))", gap: "0.75rem" }}>
-            <label style={{ display: "flex", flexDirection: "column", gap: "0.35rem", fontSize: "0.84rem", fontWeight: 600 }}>
+        <fieldset>
+          <legend>{isZh ? "模组信息" : "Mod details"}</legend>
+          <div className="starter-fields">
+            <label>
               <span>Mod ID</span>
               <input
                 type="text"
+                name="modId"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="examplemod…"
                 value={rawModId}
                 onChange={(e) => setRawModId(e.target.value)}
+                aria-invalid={modId !== rawModId}
+                aria-describedby="mod-id-note"
                 className="inline-input"
               />
+              <small id="mod-id-note" aria-live="polite">
+                {rawModId !== modId
+                  ? (isZh ? `请检查 ID，预览使用 ${modId}` : `Check the ID. Preview uses ${modId}`)
+                  : (isZh ? "小写字母开头，可含数字和下划线。" : "Start with a letter. Use lowercase letters, digits or underscores.")}
+              </small>
             </label>
-            <label style={{ display: "flex", flexDirection: "column", gap: "0.35rem", fontSize: "0.84rem", fontWeight: 600 }}>
+            <label>
               <span>Group ID</span>
               <input
                 type="text"
+                name="groupId"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="com.example.examplemod…"
                 value={rawGroupId}
                 onChange={(e) => setRawGroupId(e.target.value)}
+                aria-invalid={groupId !== rawGroupId}
+                aria-describedby="group-id-note"
                 className="inline-input"
               />
+              <small id="group-id-note" aria-live="polite">
+                {rawGroupId !== groupId
+                  ? (isZh ? `请输入有效包名，预览使用 ${groupId}` : `Check the package name. Preview uses ${groupId}`)
+                  : (isZh ? "同时用作 Gradle 组名和 Java 包名。" : "Used for the Gradle group and Java package.")}
+              </small>
             </label>
           </div>
-        </div>
+        </fieldset>
 
-        <div>
-          <div className="starter-group-title">{isZh ? "怎么接入 Lattice" : "How to add Lattice"}</div>
+        <fieldset>
+          <legend>{isZh ? "接入方式" : "Integration"}</legend>
           <div className="starter-radio-row">
             <label className="starter-chip-label">
               <input
@@ -187,7 +213,7 @@ export function ModStarter({ lang }) {
                 checked={buildMode === "composite"}
                 onChange={() => setBuildMode("composite")}
               />
-              <span>{isZh ? "使用源码（includeBuild）" : "Build from source (includeBuild)"}</span>
+              <span>{isZh ? "源码 includeBuild" : "Source (includeBuild)"}</span>
             </label>
             <label className="starter-chip-label">
               <input
@@ -197,18 +223,20 @@ export function ModStarter({ lang }) {
                 checked={buildMode === "local"}
                 onChange={() => setBuildMode("local")}
               />
-              <span>{isZh ? "使用本地 Maven 包" : "Use a local Maven package"}</span>
+              <span>{isZh ? "本地 Maven" : "Local Maven"}</span>
             </label>
           </div>
-        </div>
+        </fieldset>
 
-        <div>
-          <div className="starter-group-title">{isZh ? "选你要用的功能" : "Choose features"}</div>
+        <fieldset>
+          <legend>{isZh ? "可选功能" : "Features"}</legend>
           <div className="starter-feature-grid">
             {capabilityOptions.map((opt) => (
               <label key={opt.id} className="starter-feature-item">
                 <input
                   type="checkbox"
+                  name="features"
+                  value={opt.id}
                   checked={features.has(opt.id)}
                   onChange={() => toggleFeature(opt.id)}
                 />
@@ -219,16 +247,16 @@ export function ModStarter({ lang }) {
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
-        <p className="muted" style={{ fontSize: "0.82rem" }}>
+        <p className="muted" aria-live="polite">
           {isZh
             ? `已选 ${features.size} 项功能。需要 Java 21、Minecraft 1.21.1 和 NeoForge 21.1.268。`
             : `${features.size} features selected. Requires Java 21, Minecraft 1.21.1, and NeoForge 21.1.268.`}
         </p>
       </form>
 
-      <CodeTabs items={tabItems} ariaLabel={isZh ? "生成的配置文件" : "Generated configuration files"} isZh={isZh} />
+      <CodeTabs queryKey="file" items={tabItems} ariaLabel={isZh ? "生成的配置文件" : "Generated configuration files"} isZh={isZh} />
     </div>
   );
 }

@@ -52,7 +52,7 @@ scene.transform(new Matrix4f().translation(3, 0, 0).rotateY(0.5f));`
     id: "shader",
     label: { zh: "Shader DSL", en: "Shader DSL" },
     lang: "javascript",
-    filename: "prism-scan.js — modules/shader-graal",
+    filename: "prism-scan.js — modules/shader-v8",
     code: `const strength = ShaderParameter.floatParameter(
         "Strength", "Prism scan strength", 0.8, 0, 1);
 
@@ -105,8 +105,8 @@ export const PILLARS = {
     {
       id: "rendering",
       title: "写着色器和加光源",
-      body: "用 Java 写着色器，编译时检查类型。场景里可以放点光源、面光源和体积光，支持后处理、体积云和半透明合成。",
-      modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
+      body: "用 Java 或 JavaScript（V8）写着色器，编译时检查类型。场景里可以放点光源、面光源和体积光，支持后处理、体积云和半透明合成。",
+      modules: ":modules:shader, :modules:shader-v8, :modules:render-core, :modules:render-opengl",
       docSlug: "guides/world-lights",
       linkText: "文档",
       icon: "prism"
@@ -161,8 +161,8 @@ export const PILLARS = {
     {
       id: "rendering",
       title: "Write shaders and add lighting",
-      body: "Write shaders in Java or GraalJS and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights. The renderer handles post-processing, volumetric clouds, and transparency.",
-      modules: ":modules:shader, :modules:render-core, :modules:render-opengl",
+      body: "Write shaders in Java or JavaScript (V8) and compile them to GLSL 150 with type checks. Add point, area, or volumetric lights. The renderer handles post-processing, volumetric clouds, and transparency.",
+      modules: ":modules:shader, :modules:shader-v8, :modules:render-core, :modules:render-opengl",
       docSlug: "guides/world-lights",
       linkText: "Docs",
       icon: "prism"
@@ -234,7 +234,7 @@ export const ARCH_NODES = {
       title: "画面怎么交给 GPU",
       summary: "同一帧里，不同机位可以共用算好的模型姿势。渲染线程再把矩阵传给 GPU，同类模型一起画。",
       points: [
-        "Java 或 GraalJS 写的着色器在后台由 CPU 编译成 GLSL 150。",
+        "用 Java 或 JavaScript（V8）写的着色器在后台由 CPU 编译成 GLSL 150。",
         "GlobalModelBatcher 把能一起画的模型分组，减少单独发给 GPU 的绘制命令。",
         "光源和体积云共用后处理流程。运行时会检查 Iris 接口是否兼容。"
       ],
@@ -280,7 +280,7 @@ export const ARCH_NODES = {
       title: "How the GPU draws the scene",
       summary: "Cameras can reuse the same model pose within a frame. The render thread sends matrices to the GPU and draws compatible models together.",
       points: [
-        "The CPU compiles shaders written in Java or GraalJS to GLSL 150 in the background.",
+        "The CPU compiles shaders written in Java or JavaScript (V8) to GLSL 150 in the background.",
         "GlobalModelBatcher groups compatible models so the GPU gets fewer draw calls.",
         "Lights and volumetric clouds share the post-processing pipeline. The library checks the Iris interfaces at runtime."
       ],
@@ -376,11 +376,11 @@ export const MODULES_CATALOG = [
     docSlug: "guides/shader-dsl"
   },
   {
-    coord: ":modules:shader-graal",
+    coord: ":modules:shader-v8",
     categories: ["rendering", "data"],
-    side: "JVM + GRAALJS",
-    zh: "可选 GraalJS 24.1.2 脚本化 Shader 前端，在沙箱执行预算内构建完全一致的类型化 ShaderProgram。",
-    en: "Optional GraalJS 24.1.2 Shader DSL frontend compiling JavaScript shader definitions with statement-budget sandboxing.",
+    side: "JVM + V8",
+    zh: "通过 Javet 在 V8 中执行 JavaScript，构建与 Java DSL 相同的类型化 ShaderProgram。执行超时可配置。",
+    en: "Runs JavaScript on V8 via Javet to build the same typed ShaderProgram as the Java DSL, with a configurable timeout.",
     docSlug: "guides/shader-dsl"
   },
   {

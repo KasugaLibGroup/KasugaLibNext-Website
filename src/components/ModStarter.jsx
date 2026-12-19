@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CodeTabs } from "./CodeTabs.jsx";
+import { SITE_META } from "../data/site-content.mjs";
 
 function sanitizeModId(val) {
   const cleaned = val.toLowerCase().replace(/[^a-z0-9_]/g, "");
@@ -34,7 +35,7 @@ export function ModStarter({ lang }) {
   const tabItems = useMemo(() => {
 
     const usesDi = features.has("inject");
-    const usesShaderGraal = features.has("shader-graal");
+    const usesShaderV8 = features.has("shader-v8");
     const usesCreate = features.has("create");
     const usesDataDriven = features.has("data-driven");
     const usesWorldLights = features.has("world-lights");
@@ -42,33 +43,45 @@ export function ModStarter({ lang }) {
 
     const subs = [`        substitute module('cn.kycraft.lattice:lattice') using project(':modules:library')`];
     if (usesDi) subs.push(`        substitute module('cn.kycraft.lattice:inject') using project(':modules:inject')`);
-    if (usesShaderGraal) subs.push(`        substitute module('cn.kycraft.lattice:shader-graal') using project(':modules:shader-graal')`);
+    if (usesShaderV8) subs.push(`        substitute module('cn.kycraft.lattice:shader-v8') using project(':modules:shader-v8')`);
 
     const settingsText =
       buildMode === "composite"
         ? `pluginManagement {\n    repositories {\n        gradlePluginPortal()\n    }\n}\n\nrootProject.name = '${modId}'\n\nincludeBuild('../KasugaLibNext') {\n    dependencySubstitution {\n${subs.join("\n")}\n    }\n}\nincludeBuild('../KasugaLibNext/modules/gradle-plugin')`
         : `pluginManagement {\n    repositories {\n        gradlePluginPortal()\n    }\n}\n\nrootProject.name = '${modId}'`;
 
+    const latticeVersion = buildMode === "local" ? `${SITE_META.version}-nightly-local` : SITE_META.version;
     const extraDeps = [];
     if (usesDi) {
       extraDeps.push(
         `\n    // Micronaut 4.9.10 DI (optional, for @Context / @BeanOnlyIn / @Configurable)`,
-        `    implementation('cn.kycraft.lattice:inject:1.0.0') { transitive = false }`,
+        `    implementation('cn.kycraft.lattice:inject:${latticeVersion}') { transitive = false }`,
         `    implementation('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
         `    additionalRuntimeClasspath('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
         `    additionalRuntimeClasspath('io.micronaut:micronaut-aop:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }`,
         `    annotationProcessor 'io.micronaut:micronaut-inject-java:4.9.10'`
       );
     }
-    if (usesShaderGraal) {
-      extraDeps.push(`\n    // GraalJS Shader DSL frontend (optional)`, `    implementation 'cn.kycraft.lattice:shader-graal:1.0.0'`);
+    if (usesShaderV8) {
+      extraDeps.push(
+        `\n    // V8 Shader DSL. The aggregate already contains the Java shader classes.`,
+        ...(buildMode === "local" ? [`    // In KasugaLibNext: ./gradlew :modules:shader-v8:publishMavenJavaPublicationToMavenLocal`] : []),
+        `    def shaderV8 = 'cn.kycraft.lattice:shader-v8:${latticeVersion}'`,
+        `    implementation(shaderV8) { exclude group: 'cn.kycraft.lattice', module: 'shader' }`,
+        `    additionalRuntimeClasspath(shaderV8) { exclude group: 'cn.kycraft.lattice', module: 'shader' }`,
+        `    def osName = System.getProperty('os.name').toLowerCase(Locale.ROOT)`,
+        `    def os = osName.startsWith('windows') ? 'windows' : osName.startsWith('mac') ? 'macos' : osName.startsWith('linux') ? 'linux' : null`,
+        `    def arch = [aarch64: 'arm64', arm64: 'arm64', amd64: 'x86_64', x86_64: 'x86_64'][System.getProperty('os.arch')]`,
+        `    if (!os || !arch || (os == 'windows' && arch != 'x86_64')) throw new GradleException('Unsupported Javet V8 platform')`,
+        `    additionalRuntimeClasspath "com.caoccao.javet:javet-v8-\${os}-\${arch}:5.0.1"`
+      );
     }
     if (usesJavet) {
       extraDeps.push(`\n    // Optional companion mod at runtime: lattice_javet (:external:slp:javet)`);
     }
 
     const repoNote = buildMode === "local" ? `    mavenLocal()\n` : "";
-    const buildText = `plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.107'\n}\n\nversion = '1.0.0'\ngroup = '${groupId}'\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\n\nrepositories {\n${repoNote}    mavenCentral()\n    maven { url = 'https://maven.createmod.net' }\n    maven { url = 'https://maven.ithundxr.dev/snapshots' }\n}\n\ndependencies {\n    implementation('cn.kycraft.lattice:lattice:1.0.0') {\n        attributes {\n            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.SHADOWED))\n        }\n        transitive = false\n    }\n\n    // Create 6 companion runtime (required by lattice-library-all mixins)\n    implementation('com.simibubi.create:create-1.21.1:6.0.11-346') { transitive = false }\n    implementation('net.createmod.ponder:ponder-neoforge:1.0.92+mc1.21.1')\n    compileOnly('dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.7')\n    runtimeOnly('dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.7')\n    implementation('com.tterrag.registrate:Registrate:MC1.21-1.3.0+67')${extraDeps.join("\n")}\n}`;
+    const buildText = `plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.107'\n}\n\nversion = '1.0.0'\ngroup = '${groupId}'\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge { version = '${SITE_META.neoVersion}' }\n\nrepositories {\n${repoNote}    mavenCentral()\n    maven { url = 'https://maven.createmod.net' }\n    maven { url = 'https://maven.ithundxr.dev/snapshots' }\n}\n\ndependencies {\n    implementation('cn.kycraft.lattice:lattice:${latticeVersion}') {\n        attributes {\n            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.SHADOWED))\n        }\n        transitive = false\n    }\n\n    // Create 6 companion runtime (required by lattice-library-all mixins)\n    implementation('com.simibubi.create:create-1.21.1:6.0.11-346') { transitive = false }\n    implementation('net.createmod.ponder:ponder-neoforge:1.0.92+mc1.21.1')\n    compileOnly('dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.7')\n    runtimeOnly('dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.7')\n    implementation('com.tterrag.registrate:Registrate:MC1.21-1.3.0+67')${extraDeps.join("\n")}\n}`;
 
     const className =
       modId
@@ -145,7 +158,7 @@ export function ModStarter({ lang }) {
   const capabilityOptions = [
     { id: "inject", name: "Micronaut 4.9.10", desc: isZh ? "自动把依赖传给组件。" : "Pass dependencies to components automatically." },
     { id: "world-lights", name: isZh ? "场景光源" : "Scene lighting", desc: isZh ? "添加点光源、面光源或体积光。" : "Add point, area, or volumetric lights." },
-    { id: "shader-graal", name: "GraalJS 24.1.2", desc: isZh ? "用 JavaScript 写着色器。" : "Write shaders in JavaScript." },
+    { id: "shader-v8", name: "Shader DSL · V8", desc: isZh ? "用 JavaScript 写着色器。" : "Write shaders in JavaScript." },
     { id: "data-driven", name: "Data-Driven v2", desc: isZh ? "用 JSON 配置模组内容。" : "Define mod content in JSON." },
     { id: "create", name: "Create 6", desc: isZh ? "注册轨道和转向架。" : "Register tracks and bogeys." },
     { id: "javet", name: "Javet V8", desc: isZh ? "通过 lattice_javet 运行 JavaScript。" : "Run JavaScript with lattice_javet." }
